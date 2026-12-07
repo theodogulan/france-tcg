@@ -17,8 +17,16 @@ import "./carte-heros.css";
 
 export interface Heros {
   id: string;
-  prenom: string;
+  /** Nom d'usage, affiché en grand. */
   nom: string;
+  /** État civil dans la série, quand il est connu (Bécassine : Annaïk Labornez). */
+  etatCivil?: string;
+  statut: "domaine-public" | "invente";
+  createur: string;
+  premierePublication: string | null;
+  /** Pourquoi le personnage est dans le domaine public (auteurs morts depuis plus de 70 ans). */
+  domainePublic?: string;
+  aRelire: boolean;
   genre: string;
   premiereApparition: number;
   origine: string;
@@ -43,7 +51,7 @@ export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: 
       className={`titre titre--${version} carte-heros`}
       style={{ ["--famille" as string]: h.couleur, ["--accent" as string]: h.couleur }}
       role="img"
-      aria-label={`Carte ${LIBELLES_VERSION[version]} de ${h.prenom} ${h.nom}, héros inventé. ${BANDEAU_BD}.`}
+      aria-label={`Carte ${LIBELLES_VERSION[version]} de ${h.nom}, ${h.statut === "invente" ? "héros inventé" : `personnage de ${h.createur}`}. ${BANDEAU_BD}.`}
     >
       <div className="titre__carte ch">
         <div className="titre__bandeau">{BANDEAU_BD}</div>
@@ -61,15 +69,17 @@ export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: 
 
           <div className="ch__haut">
             <div className="ch__photo">
-              <PortraitHeros initiales={`${h.prenom[0]}${h.nom[0]}`} couleur={version === "commune" ? undefined : h.couleur} />
+              <PortraitHeros initiales={initiales(h.nom)} couleur={version === "commune" ? undefined : h.couleur} />
             </div>
             <div className="ch__identite">
               <Champ libelle="Nom">
                 <span className="ch__nom">{h.nom}</span>
               </Champ>
-              <Champ libelle="Prénom">{h.prenom}</Champ>
-              <Champ libelle="Genre">{h.genre}</Champ>
-              <Champ libelle="1re apparition">{h.premiereApparition}</Champ>
+              {h.etatCivil ? <Champ libelle="État civil">{h.etatCivil}</Champ> : null}
+              <Champ libelle="Créé par">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
+              <Champ libelle="Genre, 1re apparition">
+                {h.genre}, {h.premiereApparition}
+              </Champ>
             </div>
           </div>
 
@@ -105,6 +115,11 @@ export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: 
       </div>
     </div>
   );
+}
+
+function initiales(nom: string): string {
+  const mots = nom.split(/\s+/).filter((m) => !["le", "la", "les", "de"].includes(m.toLowerCase()));
+  return mots.map((m) => m[0]).join("").slice(0, 2).toUpperCase();
 }
 
 function Champ({ libelle, children }: { libelle: string; children: React.ReactNode }) {

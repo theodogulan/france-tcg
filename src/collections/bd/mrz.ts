@@ -14,6 +14,6 @@ export function enLigne(texte: string, longueur = LONGUEUR_LIGNE): string {
   return brut.slice(0, longueur).padEnd(longueur, "<");
 }
 
-export function bandeHumoristique(h: { nom: string; prenom: string; blagueMrz: string }): [string, string] {
-  return [enLigne(`HEROS BD ${h.nom}  ${h.prenom}`), enLigne(h.blagueMrz)];
+export function bandeHumoristique(h: { nom: string; blagueMrz: string }): [string, string] {
+  return [enLigne(`HEROS BD ${h.nom}`), enLigne(h.blagueMrz)];
 }

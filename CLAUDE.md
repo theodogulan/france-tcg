@@ -106,7 +106,7 @@ Réglages par défaut appliqués à l'étape 8, faute de réponse (à confirmer 
 
 Collection « Héros de BD » (branche `collection-bd`, prototype du 7 décembre 2026) :
 
-- Héros entièrement inventés : aucun personnage existant de BD (droits des éditeurs).
+- 15 héros : 9 personnages du domaine public dans leur version d'origine (Bécassine, Croquignol, Filochard, Ribouldingue, Bibi Fricotin, Agénor Fenouillard, le sapeur Camember, le savant Cosinus, Gédéon), auteurs crédités et statut justifié dans `heros.json`, et 6 héros inventés. Aucun personnage sous droits, aucune reprise récente, aucun dessin d'origine reproduit (portraits génériques).
 - Carte qui s'inspire de l'allure d'un titre moderne sans en reprendre aucun élément (portrait, pas de bandes tricolores, de Marianne, de « République française », de puce, de portrait fantôme ni de libellés bilingues).
 - Exception à la règle « pas de bande MRZ », pour cette collection seulement, à la demande de Guillaume : une bande humoristique façon MRZ, hors de tout format officiel (pas de type de document ni de code pays, pas de chiffres de contrôle, lignes de 28 caractères). Testée dans `src/collections/bd/mrz.test.ts`.
 

@@ -30,7 +30,7 @@ Maquette web jouable sur mobile, destinée à une démo devant France Titres (ex
 - Animations : uniquement `transform` et `opacity` (le canvas est autorisé pour les éclats de cire et les particules). Viser 60 images par seconde sur un téléphone de milieu de gamme. Avec `prefers-reduced-motion` : fondus simples, sans tremblement ni particules.
 - Sons coupés par défaut, générés en Web Audio (aucun fichier son tiers). Vibration courte via `navigator.vibrate` quand le navigateur la propose (Android).
 - Mobile d'abord : référence 375 px de large. Contrastes AA. Interface DSFR visant le RGAA.
-- Mode démo : `?demo=1` (avant ou après le `#`) ou 5 appuis sur le logo ouvrent le panneau `/#/demo`. Activer le mode démo remet le hasard sur la graine fixe 1885.
+- Mode démo : `?demo=1` (avant ou après le `#`) ou 5 appuis sur le logo ouvrent le panneau `/#/demo`. Activer le mode démo remet le hasard sur la graine fixe 1885. En mode démo, chaque rechargement de la page remet au moins un booster à ouvrir (`merge` du `persist` dans `store.ts`).
 
 ## Stack
 

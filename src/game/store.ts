@@ -358,6 +358,11 @@ export function creerMagasin(options: OptionsMagasin = {}) {
       {
         name: options.nom ?? "pantheon-jeu",
         version: 1,
+        // Démo : chaque rechargement de la page remet au moins un booster à ouvrir.
+        merge: (sauvegarde, courant) => {
+          const fusion = { ...courant, ...(sauvegarde as Partial<EtatJeu>) };
+          return fusion.demo.actif ? { ...fusion, plisDisponibles: Math.max(fusion.plisDisponibles, 1) } : fusion;
+        },
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
           const { ouvrirPli, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;

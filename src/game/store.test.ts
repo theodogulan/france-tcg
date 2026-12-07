@@ -201,4 +201,14 @@ describe("magasin du jeu", () => {
     expect(s.rngEtat).toBe(GRAINE_DEMO);
     expect(s.demo.actif).toBe(true);
   });
+
+  it("démo : un rechargement remet un booster à ouvrir, hors démo non", () => {
+    const { m, recharger } = magasin();
+    m.getState().activerDemo(true);
+    m.getState().ouvrirPli();
+    expect(recharger().getState().plisDisponibles).toBeGreaterThanOrEqual(1);
+    m.getState().activerDemo(false);
+    m.setState({ plisDisponibles: 0 });
+    expect(recharger().getState().plisDisponibles).toBe(0);
+  });
 });

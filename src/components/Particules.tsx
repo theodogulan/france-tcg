@@ -61,13 +61,13 @@ export const Particules = forwardRef<ApiParticules>(function Particules(_, ref) 
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       particules.current = particules.current.filter((p) => (p.vie += dt) < p.duree);
       for (const p of particules.current) {
-        const gravite = p.forme === "paillette" ? 60 : p.forme === "eclat" ? 900 : 120;
+        const gravite = p.forme === "paillette" ? 60 : p.forme === "eclat" ? 1500 : 120;
         p.vy += gravite * dt;
         if (p.forme === "paillette") p.vx = Math.sin(p.vie * 4 + p.taille) * 30;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         p.rotation += p.vr * dt;
-        const alpha = 1 - Math.max(0, (p.vie - p.duree * 0.6) / (p.duree * 0.4));
+        const alpha = 1 - Math.max(0, (p.vie - p.duree * 0.45) / (p.duree * 0.55));
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.translate(p.x, p.y);
@@ -97,22 +97,23 @@ export const Particules = forwardRef<ApiParticules>(function Particules(_, ref) 
 
   useImperativeHandle(ref, () => ({
     eclats(x, y, couleurs = ["#b3122e", "#8f0e25"]) {
-      const nombre = 9;
+      // Gerbe vers le haut, depuis toute la largeur de la bande : rien ne retombe sur le sachet.
+      const nombre = 22;
       for (let i = 0; i < nombre; i++) {
-        const angle = (i / nombre) * Math.PI * 2 + hasard(-0.3, 0.3);
-        const vitesse = hasard(260, 520);
+        const angle = -Math.PI / 2 + hasard(-0.95, 0.95);
+        const vitesse = hasard(380, 780);
         const t = hasard(7, 14);
         particules.current.push({
           forme: "eclat",
-          x,
-          y,
+          x: x + hasard(-90, 90),
+          y: y - 6,
           vx: Math.cos(angle) * vitesse,
-          vy: Math.sin(angle) * vitesse - 200,
+          vy: Math.sin(angle) * vitesse,
           rotation: hasard(0, 6),
           vr: hasard(-12, 12),
           taille: t,
           vie: 0,
-          duree: hasard(0.8, 1.1),
+          duree: hasard(0.75, 1.0),
           couleur: couleurs[i % couleurs.length]!,
           points: Array.from({ length: 5 }, (_, k) => {
             const a = (k / 5) * Math.PI * 2;

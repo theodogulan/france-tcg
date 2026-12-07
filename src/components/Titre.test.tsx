@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { PERSONNALITES } from "../data/personnalites";
 import { VERSIONS } from "../game/config";
 import { initiales } from "./Portrait";
-import { BANDEAU, Titre } from "./Titre";
+import { BANDEAU, BANDEAU_DOS, Titre } from "./Titre";
 
 const INTERDITS: [string, RegExp][] = [
   ["mention République française", /R[ée]publique\s+fran[çc]aise/i],
@@ -53,8 +53,8 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     expect(sansBalises(renderToStaticMarkup(<Titre p={hugo} version="holo" face="verso" />))).not.toContain(hugo.anecdote.texte.slice(0, 30));
   });
 
-  it("porte aussi le bandeau sur le dos commun", () => {
-    expect(sansBalises(renderToStaticMarkup(<Titre p={PERSONNALITES[0]!} version="commune" face="dos" />))).toContain(BANDEAU);
+  it("porte aussi le bandeau générique France TCG sur le dos commun", () => {
+    expect(sansBalises(renderToStaticMarkup(<Titre p={PERSONNALITES[0]!} version="commune" face="dos" />))).toContain(BANDEAU_DOS);
   });
 
   it("n'affiche aucun trait de signalement inventé", () => {

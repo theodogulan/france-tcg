@@ -77,7 +77,7 @@
 }
 
 .titre--dos {
-  background: #2b2b40;
+  background: #0c1240;
 }
 
 /* ---------- Carte intérieure ---------- */
@@ -628,42 +628,45 @@
 /* ---------- Dos commun ---------- */
 
 .titre__carte--dos {
-  background: radial-gradient(ellipse at 50% 40%, #2c2c46, #1e1e2f 70%);
-  color: var(--or);
+  background: radial-gradient(ellipse at 50% 38%, #1a2570, #0c1240 72%);
+  color: #e8c95a;
   align-items: center;
   justify-content: center;
 }
 
-.dos__motif {
+.dos__trame {
   position: absolute;
   inset: 0;
-  background: var(--or);
-  opacity: 0.14;
-  mask-size: 11cqw 11cqw;
-  -webkit-mask-size: 11cqw 11cqw;
+  background: radial-gradient(circle, rgba(232, 201, 90, 0.22) 0.5cqw, transparent 0.6cqw) 0 0 / 5cqw 5cqw;
 }
 
 .dos__cadre {
   position: absolute;
   inset: 4cqw 4cqw 12cqw;
-  border: 0.6cqw solid var(--or);
+  border: 0.6cqw solid #e8c95a;
   border-radius: 2cqw;
-  box-shadow: inset 0 0 0 1.4cqw #1e1e2f, inset 0 0 0 1.8cqw var(--or);
+  box-shadow: inset 0 0 0 1.4cqw #0c1240, inset 0 0 0 1.8cqw rgba(232, 201, 90, 0.7);
 }
 
-.dos__couronne {
+.dos__embleme {
   position: relative;
-  width: 52cqw;
+  width: 30cqw;
   margin-top: -10cqw;
+  filter: drop-shadow(0 1cqw 1.6cqw rgba(0, 0, 0, 0.45));
 }
 
 .dos__collection {
   position: relative;
-  margin-top: 2cqw;
+  margin-top: 4cqw;
+  font-weight: 700;
+  font-size: 7cqw;
+  letter-spacing: 0.04em;
+  color: #fffdf6;
+}
+
+.dos__collection span {
+  color: #e8c95a;
   font-weight: 900;
-  font-size: 5cqw;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .titre__bandeau--dos {
@@ -671,8 +674,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #c9a227;
-  color: #1e1e2f;
+  background: #e8c95a;
+  color: #0c1240;
 }
 
 /* ---------- Mouvement réduit ---------- */

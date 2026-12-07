@@ -1,3 +1,4 @@
+import { EmblemeFranceTCG } from "./LogoFranceTCG";
 import { useRef, type CSSProperties } from "react";
 import { dateLongue, GABARITS, type FamilleId, type GabaritId, type Personnalite } from "../data/personnalites";
 import { LIBELLES_VERSION, type Version } from "../game/config";
@@ -6,7 +7,7 @@ import { AvantGuerre } from "../gabarits/AvantGuerre";
 import { Cartonnee } from "../gabarits/Cartonnee";
 import type { PropsGabarit } from "../gabarits/communs";
 import { PasseportSignalement } from "../gabarits/PasseportSignalement";
-import { Couronne, MOTIF_LAURIER } from "./ornements";
+import { MOTIF_LAURIER } from "./ornements";
 import { Portrait } from "./Portrait";
 import { useReflet } from "./useReflet";
 import "../styles/titre.css";
@@ -28,6 +29,8 @@ const GABARIT: Record<GabaritId, (props: PropsGabarit) => React.JSX.Element> = {
 };
 
 export const BANDEAU = "Document fictif · Collection Panthéon";
+/** Le dos est commun à toutes les collections : bandeau générique. */
+export const BANDEAU_DOS = "Document fictif · France TCG";
 
 export type Face = "recto" | "verso" | "dos";
 
@@ -63,7 +66,7 @@ export function Titre({ p, version, face = "recto", reflet = false, miniature = 
     .join(" ");
   const libelle =
     face === "dos"
-      ? "Titre face cachée, Collection Panthéon"
+      ? `Carte face cachée, France TCG. ${BANDEAU_DOS}.`
       : `Titre ${LIBELLES_VERSION[version]} de ${p.nom}, ${face === "recto" ? "recto" : "verso"}. ${BANDEAU}.`;
 
   return (
@@ -166,17 +169,17 @@ function minusculeInitiale(texte: string): string {
   return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(texte) ? texte.charAt(0).toLowerCase() + texte.slice(1) : texte;
 }
 
-/** Dos commun à tous les titres : motif de laurier, couronne et P. */
+/** Dos générique France TCG, identique pour toutes les collections : il ne laisse deviner ni la carte ni la version. */
 export function Dos() {
   return (
     <div className="titre__carte titre__carte--dos">
-      <div className="dos__motif" aria-hidden="true" style={{ maskImage: MOTIF_LAURIER, WebkitMaskImage: MOTIF_LAURIER }} />
+      <div className="dos__trame" aria-hidden="true" />
       <div className="dos__cadre" aria-hidden="true" />
-      <div className="dos__couronne" aria-hidden="true">
-        <Couronne couleur="#c9a227" />
+      <EmblemeFranceTCG className="dos__embleme" />
+      <div className="dos__collection">
+        France <span>TCG</span>
       </div>
-      <div className="dos__collection">Collection Panthéon</div>
-      <div className="titre__bandeau titre__bandeau--dos">{BANDEAU}</div>
+      <div className="titre__bandeau titre__bandeau--dos">{BANDEAU_DOS}</div>
     </div>
   );
 }

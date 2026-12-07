@@ -1,6 +1,7 @@
 import { useId, useRef } from "react";
 import "@fontsource/bangers/400.css";
 import { MOTIF_LAURIER } from "../../components/ornements";
+import { BANDEAU_DOS, Dos } from "../../components/Titre";
 import { useReflet } from "../../components/useReflet";
 import { LIBELLES_VERSION, type Version } from "../../game/config";
 import { bandeHumoristique } from "./mrz";
@@ -63,8 +64,8 @@ export function CarteHeros({
   // Le dos est commun à toutes les cartes : il ne laisse deviner ni le héros ni la version.
   if (face === "dos") {
     return (
-      <div className="titre titre--dos carte-heros" role="img" aria-label="Carte face cachée, Collection Héros de BD">
-        <DosHeros />
+      <div className="titre titre--dos carte-heros" role="img" aria-label={`Carte face cachée, France TCG. ${BANDEAU_DOS}.`}>
+        <Dos />
       </div>
     );
   }
@@ -195,24 +196,6 @@ function VersoHeros({ h }: { h: Heros }) {
         </div>
       )}
       <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit.</p>
-    </div>
-  );
-}
-
-/** Dos commun : trame de points, grande bulle et nom de la collection. */
-function DosHeros() {
-  return (
-    <div className="titre__carte titre__carte--dos ch-dos">
-      <div className="ch-dos__bulle" aria-hidden="true">
-        <svg viewBox="0 0 40 36">
-          <path d="M4 4 h32 a3 3 0 0 1 3 3 v16 a3 3 0 0 1 -3 3 h-18 l-8 7 v-7 h-6 a3 3 0 0 1 -3 -3 v-16 a3 3 0 0 1 3 -3 z" fill="#ffd23f" stroke="#1e1e2f" strokeWidth="2" />
-          <text x="20" y="21" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="17" fill="#1e1e2f">
-            H
-          </text>
-        </svg>
-      </div>
-      <div className="ch-dos__collection">Héros de BD</div>
-      <div className="titre__bandeau titre__bandeau--dos ch-dos__bandeau">{BANDEAU_BD}</div>
     </div>
   );
 }

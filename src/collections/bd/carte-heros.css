@@ -229,37 +229,3 @@
   width: 14cqw;
 }
 
-/* ---------- Dos commun ---------- */
-
-.ch-dos {
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.12) 0.6cqw, transparent 0.7cqw) 0 0 / 4cqw 4cqw,
-    radial-gradient(ellipse at 50% 40%, #e2483a, #a8231b 75%);
-  color: #fff;
-}
-
-.ch-dos__bulle {
-  position: relative;
-  width: 56cqw;
-  margin-top: -10cqw;
-  filter: drop-shadow(1.2cqw 1.6cqw 0 rgba(30, 30, 47, 0.55));
-}
-
-.ch-dos__bulle svg {
-  display: block;
-  width: 100%;
-}
-
-.ch-dos__collection {
-  position: relative;
-  margin-top: 3cqw;
-  font-family: Bangers, Impact, sans-serif;
-  font-size: 9cqw;
-  letter-spacing: 0.06em;
-  text-shadow: 0.6cqw 0.6cqw 0 #1e1e2f;
-}
-
-.ch-dos__bandeau {
-  background: #1e1e2f;
-  color: #ffd23f;
-}

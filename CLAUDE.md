@@ -1,0 +1,85 @@
+# Panthéon : maquette de jeu de titres d'identité imaginaires à collectionner
+
+Maquette web jouable sur mobile, destinée à une démo devant France Titres (ex-ANTS). Chaque carte est le titre d'identité imaginaire d'une personnalité entrée au Panthéon, dans le style de son époque.
+
+## Source de vérité
+
+- Les specs complètes sont dans `docs/SPECS.md`. Les relire avant chaque étape. En cas de doute, elles font foi.
+- Si les specs sont muettes ou contradictoires : poser la question à Guillaume, ne jamais deviner.
+- Les arbitrages déjà rendus sont consignés dans la section « Décisions » ci-dessous, qui complète les specs.
+
+## Règles non négociables
+
+1. **Pastiche, jamais fac-similé.** Aucun format encore en circulation (CNIe 2021, carte plastifiée 1988-2021, passeport actuel), pas de carte de 1940. Sur un titre : pas de bande MRZ, pas de puce, pas de Marianne, pas de bloc-marque, pas de mention « République française », aucun guillochis, hologramme ou motif copié des titres réels. Format portrait 63 × 88, jamais paysage.
+2. **Bandeau « Document fictif · Collection Panthéon »** visible et lisible sur chaque titre, dans chaque version.
+3. **Portraits stylisés en SVG.** Aucune photo, aucune signature imitée.
+4. **La rareté porte sur la version** (Commune, Illustrée, Holographique, Légendaire), jamais sur la personne. Personnalité tirée uniformément parmi 27.
+5. **Aucun argent réel.** Les tampons se gagnent seulement en jouant (quiz, fonte), servent seulement à enchérir, ne s'achètent pas, ne se convertissent pas, ne sortent pas du jeu. Aucun pli ne s'achète.
+6. **DSFR pour l'interface uniquement** (react-dsfr : en-tête, accueil, album, fiche, quiz, hôtel des ventes, panneau démo). La scène d'ouverture du pli et les titres sont plein écran, hors DSFR, avec leur propre CSS.
+7. **Aucun backend, aucun appel réseau tiers, aucun tracker, aucun cookie tiers.** Polices servies localement (DSFR et `@fontsource`), aucun CDN.
+8. **Contenus.** Chaque bio et chaque question de quiz porte `"aRelire": true`. Aucun trait de signalement inventé : écrire « non renseigné ».
+9. **Interface en français.**
+10. **Ne pas publier en ligne.** Le DSFR est réservé aux sites de l'État : démo en local ou sur une préproduction protégée par mot de passe.
+
+## Conventions
+
+- Rédaction : français, pas de demi-cadratin ni de tiret cadratin comme ponctuation (virgules, points ou phrases séparées), pas d'écriture inclusive.
+- Vocabulaire du code aligné sur les specs : `pli`, `titre`, `version`, `tirage`, `fusion`, `fonte`, `tampons`, `enchere`, `lot`.
+- Versions : identifiants `commune`, `illustree`, `holo`, `legendaire`.
+- `src/game/` est de la logique pure : aucun import de React ni du DOM. Le hasard (générateur mulberry32) et l'horloge sont injectés en paramètre, pour des tests déterministes et une réutilisation côté serveur en V2.
+- Animations : uniquement `transform` et `opacity` (le canvas est autorisé pour les éclats de cire et les particules). Viser 60 images par seconde sur un téléphone de milieu de gamme. Avec `prefers-reduced-motion` : fondus simples, sans tremblement ni particules.
+- Sons coupés par défaut, générés en Web Audio (aucun fichier son tiers). Vibration courte via `navigator.vibrate` quand le navigateur la propose (Android).
+- Mobile d'abord : référence 375 px de large. Contrastes AA. Interface DSFR visant le RGAA.
+- Mode démo : `?demo=1` (avant ou après le `#`) ou 5 appuis sur le logo.
+
+## Stack
+
+| Besoin | Choix |
+| --- | --- |
+| Base | Vite, React, TypeScript |
+| Interface | `@codegouvfr/react-dsfr` |
+| Scène de jeu | CSS dédié, Framer Motion, petit canvas pour les particules |
+| État et sauvegarde | Zustand avec `persist` dans le `localStorage` |
+| Navigation | React Router en mode hash |
+| Polices | Marianne et Spectral fournies par le DSFR, Courier Prime via `@fontsource/courier-prime` |
+| Hasard | mulberry32 à graine, graine fixe en mode démo |
+| Tests | Vitest (logique), Playwright (captures à 375 px avec le Chrome système `/usr/bin/google-chrome`) |
+
+## Structure
+
+```text
+docs/SPECS.md                 specs de référence
+src/data/personnalites.json   les 27 personnalités
+src/game/                     rng.ts, tirage.ts, fusion.ts, encheres.ts, quiz.ts, store.ts (+ *.test.ts)
+src/gabarits/                 AncienRegime.tsx, PasseportSignalement.tsx, AvantGuerre.tsx, Cartonnee.tsx
+src/components/               Titre.tsx, Pli.tsx, Revelation.tsx, Lot.tsx, Portrait.tsx
+src/pages/                    Accueil, Ouverture, Album, Fiche, Fusion, Quiz, HotelDesVentes, Demo, Planche
+scripts/captures.mjs          captures Playwright à 375 px dans captures/
+```
+
+## Commandes
+
+Disponibles à partir de l'étape 1.
+
+| Commande | Rôle |
+| --- | --- |
+| `npm install` | Installe les dépendances et copie les ressources statiques du DSFR |
+| `npm run dev` | Serveur de développement (`--host` pour tester depuis un téléphone du réseau local) |
+| `npm run build` | Vérification TypeScript puis build de production dans `dist/` |
+| `npm test` | Tests Vitest, une passe |
+| `npm run test:watch` | Tests Vitest en continu |
+| `npm run captures` | Captures Playwright à 375 px des pages clés dans `captures/` (serveur de dev lancé) |
+
+## Méthode de travail
+
+- Une étape = un commit. S'arrêter à la fin de chaque étape pour montrer le résultat et attendre le feu vert.
+- À chaque étape : `npm run build` et `npm test` passent.
+- À partir de l'étape 4 : lancer le serveur de dev, prendre les captures à 375 px, les regarder soi-même et signaler tout ce qui déborde, se chevauche ou contredit les règles non négociables.
+- À la fin : reprendre les critères d'acceptation des specs un par un, avec la preuve pour chacun.
+- Messages de commit en français : `Étape N : résumé`.
+
+## Décisions
+
+Arbitrages rendus par Guillaume en complément des specs. À compléter au fil des réponses.
+
+- Corpus : l'entrée de Marc et Simonne Bloch (née Vidal, 1894-1944) au Panthéon le 23 juin 2026 est confirmée par des sources officielles (elysee.fr, culture.gouv.fr, paris.fr).

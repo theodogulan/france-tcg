@@ -107,7 +107,7 @@ export function Accueil() {
     <>
       <h1 className="accueil__titre">Jouez. Ouvrez. Collectionnez.</h1>
       <p className="fr-text--lg accueil__accroche">
-        Gagnez des boosters et collectionnez des cartes d'identité imaginaires.
+        Collectionnez des titres d'identité de personnages émérites !
       </p>
 
       <section className="accueil__action" aria-labelledby="action-titre">

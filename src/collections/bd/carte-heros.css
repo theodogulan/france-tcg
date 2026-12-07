@@ -66,7 +66,7 @@
 
 .ch__haut {
   display: grid;
-  grid-template-columns: 36cqw 1fr;
+  grid-template-columns: 32cqw 1fr;
   gap: 3cqw;
   align-items: start;
 }
@@ -116,8 +116,8 @@
 
 .ch__devise {
   position: relative;
-  margin: auto 0 1.8cqw;
-  padding: 1.8cqw 3cqw;
+  margin: auto 0 2.4cqw;
+  padding: 1.4cqw 3cqw;
   border: 0.5cqw solid #1e1e2f;
   border-radius: 4cqw;
   background: #fff;
@@ -144,4 +144,26 @@
 
 .ch__pied {
   background: color-mix(in srgb, var(--accent) 10%, #ffffff);
+}
+
+/* Bande humoristique façon MRZ : deux lignes de 28 caractères, hors de tout format officiel. */
+.ch__mrz {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4cqw 3cqw 1.2cqw;
+  border-top: 0.3cqw dashed rgba(30, 30, 47, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 4.6cqw;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  color: #2b2b3a;
+}
+
+.ch__pied {
+  padding-top: 1.2cqw;
+  padding-bottom: 1.6cqw;
 }

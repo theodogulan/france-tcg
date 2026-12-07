@@ -104,6 +104,12 @@ Réglages par défaut appliqués à l'étape 8, faute de réponse (à confirmer 
 - **Prolongation.** Les specs disent « relance le compte à rebours de 10 secondes » (règles) et « rajoute 10 secondes » (prompt). Retenu : une offre dans les 10 dernières secondes ramène le compte à rebours à 10 secondes (lecture de la section des règles, qui fait foi).
 - **Salle trop tôt silencieuse.** À la lettre, les enchérisseurs fictifs épuisent leurs plafonds en 11 s en médiane sur une vente de 90 s. Retenu : un enchérisseur tiré au sort ouvre la vente, les trois autres n'entrent en jeu que dans les 15 dernières secondes (`ENCHERES.reveilMs`). La fenêtre de 30 s proposée d'abord ne donnait une offre de dernière minute que dans 2 % des ventes ; 15 s en donne 91 %.
 
+Collection « Héros de BD » (branche `collection-bd`, prototype du 7 décembre 2026) :
+
+- Héros entièrement inventés : aucun personnage existant de BD (droits des éditeurs).
+- Carte qui s'inspire de l'allure d'un titre moderne sans en reprendre aucun élément (portrait, pas de bandes tricolores, de Marianne, de « République française », de puce, de portrait fantôme ni de libellés bilingues).
+- Exception à la règle « pas de bande MRZ », pour cette collection seulement, à la demande de Guillaume : une bande humoristique façon MRZ, hors de tout format officiel (pas de type de document ni de code pays, pas de chiffres de contrôle, lignes de 28 caractères). Testée dans `src/collections/bd/mrz.test.ts`.
+
 Autres faits établis :
 
 - Corpus : l'entrée de Marc et Simonne Bloch (née Vidal, 1894-1944) au Panthéon le 23 juin 2026 est confirmée par des sources officielles (elysee.fr, culture.gouv.fr, paris.fr).

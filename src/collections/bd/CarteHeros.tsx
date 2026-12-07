@@ -3,6 +3,7 @@ import "@fontsource/bangers/400.css";
 import { MOTIF_LAURIER } from "../../components/ornements";
 import { useReflet } from "../../components/useReflet";
 import { LIBELLES_VERSION, type Version } from "../../game/config";
+import { bandeHumoristique } from "./mrz";
 import "../../styles/titre.css";
 import "./carte-heros.css";
 
@@ -26,6 +27,7 @@ export interface Heros {
   devise: string;
   couleur: string;
   numero: string;
+  blagueMrz: string;
 }
 
 export const BANDEAU_BD = "Document fictif · Collection Héros de BD";
@@ -80,6 +82,12 @@ export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: 
           <p className="ch__devise">
             <span>{h.devise}</span>
           </p>
+        </div>
+
+        <div className="ch__mrz" aria-label={`Bande humoristique : ${h.blagueMrz.toLowerCase()}`}>
+          {bandeHumoristique(h).map((ligne, i) => (
+            <span key={i}>{ligne}</span>
+          ))}
         </div>
 
         <footer className="titre__pied ch__pied">

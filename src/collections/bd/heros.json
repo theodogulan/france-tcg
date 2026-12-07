@@ -12,7 +12,8 @@
       "atout": "Pose son hydravion sur n'importe quel lac",
       "devise": "Plus haut que les nuages !",
       "couleur": "#d9534f",
-      "numero": "HB-1934-FARANDOLE"
+      "numero": "HB-1934-FARANDOLE",
+      "blagueMrz": "ATTACHEZ VOS CEINTURES SVP"
     },
     {
       "id": "barnabe-tambouille",
@@ -25,7 +26,8 @@
       "atout": "Transforme un grille-pain en fusée, sans le vouloir",
       "devise": "Ça devait marcher !",
       "couleur": "#e8a317",
-      "numero": "HB-1961-TAMBOUILLE"
+      "numero": "HB-1961-TAMBOUILLE",
+      "blagueMrz": "CA DEVAIT MARCHER BOUM"
     },
     {
       "id": "zenaide-brume",
@@ -38,7 +40,8 @@
       "atout": "Ne lâche jamais une piste",
       "devise": "La vérité finit toujours par sortir du brouillard.",
       "couleur": "#7b5ea7",
-      "numero": "HB-1977-BRUME"
+      "numero": "HB-1977-BRUME",
+      "blagueMrz": "LE COUPABLE EST LE MAJORDOME"
     }
   ]
 }

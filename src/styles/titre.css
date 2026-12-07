@@ -1,0 +1,683 @@
+/*
+ * Titres d'identité imaginaires : univers propre, hors DSFR.
+ * Format portrait 63 × 88. Mesures internes en cqw (largeur du titre = 100cqw).
+ * Animations : uniquement transform et opacity.
+ */
+
+.titre {
+  --encre: #1e1e2f;
+  --papier: #f6f1e7;
+  --or: #c9a227;
+  --cire: #b3122e;
+  --rx: -0.35;
+  --ry: -0.2;
+
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  border-radius: 4.5% / 3.2%;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.18);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Remise à zéro locale des styles globaux du DSFR. */
+.titre :where(p, h3, dl, dt, dd, figure, figcaption, blockquote, header, footer, strong) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.titre :where(blockquote)::before,
+.titre :where(blockquote)::after {
+  content: none;
+}
+
+/* ---------- Cadres selon la version ---------- */
+
+.titre--commune {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.35), transparent 60%),
+    #cdb995;
+}
+
+.titre--illustree,
+.titre--holo {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0 1.5%, transparent 1.5% 3%),
+    var(--famille);
+}
+
+.titre--legendaire {
+  background: #8a6d1a;
+}
+
+.titre--legendaire::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, #c9a227, #fff3b0, #a67c00, #f5d76e, #8a6d1a, #fff3b0, #c9a227);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: titre-tourne 6s linear infinite;
+  z-index: -1;
+}
+
+@keyframes titre-tourne {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.titre--dos {
+  background: #2b2b40;
+}
+
+/* ---------- Carte intérieure ---------- */
+
+.titre__carte {
+  position: absolute;
+  inset: 3cqw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: Spectral, Georgia, serif;
+  font-size: 3.6cqw;
+  line-height: 1.25;
+}
+
+.titre--commune .titre__carte {
+  filter: sepia(0.85) saturate(0.75) contrast(0.95) brightness(0.98);
+}
+
+.titre__bandeau {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 1.5cqw 2cqw;
+  background: var(--encre);
+  color: var(--papier);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 3.5cqw;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.titre__corps {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.titre--verso .titre__corps {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.titre__pied {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqw;
+  padding: 1.6cqw 3cqw 2cqw;
+  border-top: 0.35cqw solid rgba(30, 30, 47, 0.5);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.titre__numero {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 3.6cqw;
+  letter-spacing: 0.04em;
+}
+
+.titre__delivrance {
+  font-style: italic;
+  font-size: 3.2cqw;
+}
+
+.titre--legendaire .titre__numero {
+  background: linear-gradient(90deg, #8a6d1a, #c9a227 40%, #7a5c0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Usure du papier, version Commune. */
+.titre__usure {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(120, 85, 40, 0.18), transparent 22%),
+    radial-gradient(circle at 12% 78%, rgba(120, 85, 40, 0.14), transparent 18%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(90, 60, 25, 0.28) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Reflets (Holographique et Légendaire) ---------- */
+
+.titre__holo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-size: 13cqw 13cqw;
+  -webkit-mask-size: 13cqw 13cqw;
+  mask-repeat: repeat;
+  -webkit-mask-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.titre__holo-lumiere {
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(115deg, #ff6ad5, #c774e8 14%, #ad8cff 28%, #8795e8 42%, #94d0ff 56%, #8ff7a7 70%, #fff07a 84%, #ff6ad5);
+  transform: translate(calc(var(--rx) * 28%), calc(var(--ry) * 28%));
+  transition: transform 0.12s linear;
+}
+
+.titre--legendaire .titre__holo {
+  opacity: 0.35;
+}
+
+.titre--legendaire .titre__holo-lumiere {
+  background: linear-gradient(115deg, #a67c00, #fff3b0 20%, #c9a227 40%, #fff3b0 60%, #8a6d1a 80%, #fff3b0);
+}
+
+.titre__eclat {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55), transparent 35%);
+  mix-blend-mode: soft-light;
+  transform: translate(calc(var(--rx) * 30%), calc(var(--ry) * 30%));
+  transition: transform 0.12s linear;
+}
+
+.titre--legendaire .titre__eclat {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 228, 140, 0.6), transparent 35%);
+}
+
+/* ---------- Champs de formulaire ---------- */
+
+.champ {
+  display: grid;
+  grid-template-columns: var(--largeur-libelle, 24cqw) 1fr;
+  column-gap: 1.5cqw;
+  align-items: baseline;
+  padding: 0.5cqw 0;
+}
+
+.champ__libelle {
+  font-style: italic;
+  font-size: 3cqw;
+  opacity: 0.85;
+}
+
+.champ__valeur {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 3.5cqw;
+  line-height: 1.2;
+  border-bottom: 0.3cqw dotted rgba(30, 30, 47, 0.45);
+  overflow-wrap: anywhere;
+}
+
+.doc {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- Gabarit 1 : passeport d'Ancien Régime ---------- */
+
+.doc--ancien-regime {
+  align-items: center;
+  gap: 2cqw;
+  padding: 3cqw 5cqw 3cqw;
+  background-color: #efe4c8;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(120, 90, 40, 0.1) 0 0.25cqw, transparent 0.25cqw 7cqw),
+    repeating-linear-gradient(0deg, rgba(120, 90, 40, 0.06) 0 0.15cqw, transparent 0.15cqw 0.9cqw);
+  text-align: center;
+}
+
+.ar__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ar__orne {
+  font-size: 5cqw;
+  line-height: 1;
+  color: #6b4a1f;
+}
+
+.ar__titre {
+  font-weight: 900;
+  font-size: 9cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.titre--legendaire .ar__titre,
+.titre--legendaire .ps__titre,
+.titre--legendaire .ag__titre,
+.titre--legendaire .ca__titre {
+  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ar__sous-titre {
+  font-style: italic;
+  font-size: 4cqw;
+}
+
+.ar__portrait {
+  width: 36cqw;
+  flex: none;
+}
+
+.ar__formule {
+  font-style: italic;
+  font-size: 4.3cqw;
+  line-height: 1.3;
+}
+
+.ar__formule strong {
+  font-weight: 900;
+  font-style: normal;
+}
+
+.ar__signalement {
+  font-style: italic;
+  font-size: 3.2cqw;
+  opacity: 0.8;
+}
+
+.ar__cachet {
+  position: absolute;
+  right: 3cqw;
+  bottom: 1cqw;
+  width: 19cqw;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 0.6cqw 0.5cqw rgba(60, 10, 20, 0.35));
+}
+
+/* ---------- Gabarit 2 : passeport à signalement ---------- */
+
+.doc--passeport-signalement {
+  gap: 1.6cqw;
+  margin: 2cqw;
+  padding: 2.4cqw 3cqw;
+  border: 0.9cqw double var(--encre);
+  background-color: #f4ecd6;
+  --largeur-libelle: 20cqw;
+}
+
+.ps__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1.2cqw;
+  border-bottom: 0.3cqw solid var(--encre);
+}
+
+.ps__titre {
+  font-weight: 900;
+  font-size: 8cqw;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ps__sous-titre {
+  font-variant: small-caps;
+  font-size: 3.6cqw;
+  letter-spacing: 0.08em;
+}
+
+.ps__haut {
+  display: grid;
+  grid-template-columns: 28cqw 1fr;
+  gap: 2.5cqw;
+  align-items: center;
+  --largeur-libelle: 100%;
+}
+
+.ps__haut .champ {
+  grid-template-columns: 1fr;
+}
+
+.ps__portrait {
+  width: 28cqw;
+}
+
+.ps__signalement {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3cqw;
+  padding: 1.2cqw 2cqw 1.6cqw;
+  border: 0.3cqw solid rgba(30, 30, 47, 0.6);
+  --largeur-libelle: 100%;
+}
+
+.ps__signalement .champ {
+  grid-template-columns: 1fr;
+}
+
+.ps__signalement .champ__valeur {
+  font-size: 3cqw;
+}
+
+.ps__signalement-titre {
+  grid-column: 1 / -1;
+  font-variant: small-caps;
+  font-weight: 900;
+  font-size: 3.6cqw;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.ps__tampon {
+  position: absolute;
+  right: 2cqw;
+  bottom: 1cqw;
+  width: 23cqw;
+  transform: rotate(-14deg);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Gabarit 3 : carte d'avant-guerre ---------- */
+
+.doc--avant-guerre {
+  background-color: #dfe3d3;
+  background-image: repeating-linear-gradient(0deg, rgba(60, 70, 50, 0.05) 0 0.2cqw, transparent 0.2cqw 1.2cqw);
+  --largeur-libelle: 21cqw;
+}
+
+.doc--etranger {
+  background-color: #e8dccb;
+}
+
+.ag__volet {
+  position: relative;
+  padding: 2.4cqw 4cqw;
+}
+
+.ag__volet--haut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.ag__volet--bas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4cqw;
+}
+
+.ag__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ag__titre {
+  font-weight: 900;
+  font-size: 6.2cqw;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.doc--etranger .ag__titre {
+  font-size: 5.2cqw;
+}
+
+.ag__sous-titre {
+  font-style: italic;
+  font-size: 3.4cqw;
+}
+
+.ag__photo {
+  position: relative;
+  width: 30cqw;
+}
+
+.ag__portrait {
+  display: block;
+  width: 100%;
+  box-shadow: 0.5cqw 0.8cqw 1cqw rgba(0, 0, 0, 0.25);
+}
+
+.ag__tampon {
+  position: absolute;
+  right: -10cqw;
+  bottom: -2cqw;
+  width: 19cqw;
+  transform: rotate(18deg);
+  mix-blend-mode: multiply;
+}
+
+.ag__pli {
+  flex: none;
+  height: 1.6cqw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.5) 45%, rgba(0, 0, 0, 0.1));
+}
+
+/* ---------- Gabarit 4 : carte cartonnée ---------- */
+
+.doc--cartonnee {
+  gap: 1.6cqw;
+  padding: 2.6cqw 4cqw 2cqw;
+  background-color: #f1dfcd;
+  background-image:
+    radial-gradient(rgba(140, 90, 60, 0.07) 0.3cqw, transparent 0.35cqw),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent);
+  background-size: 2.2cqw 2.2cqw, 100% 100%;
+  --largeur-libelle: 23cqw;
+}
+
+.ca__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1cqw 0 1.4cqw;
+  border-bottom: 0.4cqw solid rgba(30, 30, 47, 0.7);
+}
+
+.ca__titre {
+  font-weight: 900;
+  font-size: 6.4cqw;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ca__sous-titre {
+  font-style: italic;
+  font-size: 3.4cqw;
+}
+
+.ca__haut {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.ca__portrait {
+  width: 30cqw;
+}
+
+.ca__timbre {
+  position: absolute;
+  right: 3cqw;
+  bottom: 1cqw;
+  width: 15cqw;
+  transform: rotate(4deg);
+}
+
+.ca__champs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqw;
+}
+
+/* ---------- Verso ---------- */
+
+.verso {
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  padding: 3.5cqw 4.5cqw;
+}
+
+.verso__nom {
+  font-weight: 900;
+  font-size: 6cqw;
+  line-height: 1.1;
+}
+
+.verso__vie {
+  margin-top: -1.2cqw;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 3.4cqw;
+}
+
+.verso__bio {
+  font-size: 3.7cqw;
+  line-height: 1.35;
+}
+
+.verso__faits {
+  display: grid;
+  gap: 1.2cqw;
+}
+
+.verso__faits dt {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 2.9cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.verso__faits dd {
+  font-size: 3.6cqw;
+}
+
+.verso__legendaire {
+  display: grid;
+  gap: 1.6cqw;
+  padding-top: 2cqw;
+  border-top: 0.5cqw solid var(--or);
+}
+
+.verso__archive blockquote {
+  padding-left: 2.4cqw;
+  border-left: 0.8cqw solid var(--or);
+  font-style: italic;
+  font-size: 3.6cqw;
+  line-height: 1.3;
+}
+
+.verso__archive figcaption {
+  margin-top: 0.8cqw;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 2.8cqw;
+}
+
+.verso__anecdote {
+  font-size: 3.5cqw;
+  line-height: 1.3;
+}
+
+/* ---------- Dos commun ---------- */
+
+.titre__carte--dos {
+  background: radial-gradient(ellipse at 50% 40%, #2c2c46, #1e1e2f 70%);
+  color: var(--or);
+  align-items: center;
+  justify-content: center;
+}
+
+.dos__motif {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  opacity: 0.14;
+  mask-size: 11cqw 11cqw;
+  -webkit-mask-size: 11cqw 11cqw;
+}
+
+.dos__cadre {
+  position: absolute;
+  inset: 4cqw 4cqw 12cqw;
+  border: 0.6cqw solid var(--or);
+  border-radius: 2cqw;
+  box-shadow: inset 0 0 0 1.4cqw #1e1e2f, inset 0 0 0 1.8cqw var(--or);
+}
+
+.dos__couronne {
+  position: relative;
+  width: 52cqw;
+  margin-top: -10cqw;
+}
+
+.dos__collection {
+  position: relative;
+  margin-top: 2cqw;
+  font-weight: 900;
+  font-size: 5cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.titre__bandeau--dos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #c9a227;
+  color: #1e1e2f;
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .titre--legendaire::before {
+    animation: none;
+  }
+  .titre__holo-lumiere,
+  .titre__eclat {
+    transition: none;
+  }
+}

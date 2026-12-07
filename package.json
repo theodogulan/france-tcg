@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "captures": "node scripts/captures.mjs"
+    "captures": "node scripts/captures.mjs",
+    "captures:planche": "node scripts/captures-planche.mjs"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "^1.36.2",

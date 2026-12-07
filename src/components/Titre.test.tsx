@@ -1,0 +1,70 @@
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { PERSONNALITES } from "../data/personnalites";
+import { VERSIONS } from "../game/config";
+import { initiales } from "./Portrait";
+import { BANDEAU, Titre } from "./Titre";
+
+const INTERDITS: [string, RegExp][] = [
+  ["mention République française", /R[ée]publique\s+fran[çc]aise/i],
+  ["Marianne", /Marianne/i],
+  ["sigle RF", /\bRF\b/],
+  ["bande MRZ", /<<|[A-Z0-9]{5,}<[A-Z0-9<]/],
+  ["puce", /\bpuce\b/i],
+  ["photo", /<img\b/i],
+  ["signature", /signature/i],
+];
+
+const sansBalises = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
+
+describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
+  for (const p of PERSONNALITES) {
+    for (const version of VERSIONS) {
+      for (const face of ["recto", "verso"] as const) {
+        it(`${p.id} ${version} ${face}`, () => {
+          const html = renderToStaticMarkup(<Titre p={p} version={version} face={face} />);
+          const texte = sansBalises(html);
+          expect(texte).toContain(BANDEAU);
+          expect(texte).toContain(p.numero);
+          expect(texte).toMatch(/Délivré par le Panthéon le \d/);
+          for (const [nom, motif] of INTERDITS) expect(texte, nom).not.toMatch(motif);
+          expect(html, "photo").not.toMatch(/<img\b/i);
+        });
+      }
+    }
+  }
+
+  it("affiche l'archive et l'anecdote au verso des seules Légendaires", () => {
+    const hugo = PERSONNALITES.find((p) => p.id === "victor-hugo")!;
+    expect(sansBalises(renderToStaticMarkup(<Titre p={hugo} version="legendaire" face="verso" />))).toContain(hugo.anecdote.texte.slice(0, 30));
+    expect(sansBalises(renderToStaticMarkup(<Titre p={hugo} version="holo" face="verso" />))).not.toContain(hugo.anecdote.texte.slice(0, 30));
+  });
+
+  it("porte aussi le bandeau sur le dos commun", () => {
+    expect(sansBalises(renderToStaticMarkup(<Titre p={PERSONNALITES[0]!} version="commune" face="dos" />))).toContain(BANDEAU);
+  });
+
+  it("n'affiche aucun trait de signalement inventé", () => {
+    const hugo = PERSONNALITES.find((p) => p.id === "victor-hugo")!;
+    const texte = sansBalises(renderToStaticMarkup(<Titre p={hugo} version="illustree" />));
+    expect(texte.match(/non renseigné/g)?.length).toBe(6);
+  });
+});
+
+describe("format", () => {
+  it("impose le format portrait 63 × 88", () => {
+    const css = readFileSync(new URL("../styles/titre.css", import.meta.url), "utf8");
+    expect(css).toMatch(/aspect-ratio:\s*63\s*\/\s*88/);
+  });
+});
+
+describe("initiales du portrait", () => {
+  it.each([
+    ["Victor Hugo", "VH"],
+    ["Voltaire", "V"],
+    ["Jean-Jacques Rousseau", "JJR"],
+    ["Geneviève de Gaulle-Anthonioz", "GA"],
+    ["Émile Zola", "ÉZ"],
+  ])("%s donne %s", (nom, attendu) => expect(initiales(nom)).toBe(attendu));
+});

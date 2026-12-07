@@ -1,0 +1,24 @@
+.planche__section {
+  margin-top: 2.5rem;
+}
+
+.planche__periode {
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.planche__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.planche__case {
+  margin: 0;
+}
+
+.planche__case > figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  text-align: center;
+}

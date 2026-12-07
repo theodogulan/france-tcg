@@ -6,7 +6,7 @@ import { Particules, type ApiParticules } from "../components/Particules";
 import { Booster, type Lumiere, type PhaseBooster } from "../components/Booster";
 import { demanderInclinaison } from "../components/useReflet";
 import { RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
-import { nomDe, useCollection } from "../collections/registre";
+import { nomDe } from "../collections/registre";
 import { LIBELLES_VERSION } from "../game/config";
 import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
@@ -49,7 +49,6 @@ function formaterDuree(ms: number): string {
 
 export function Ouverture() {
   const naviguer = useNavigate();
-  const collection = useCollection();
   const reduit = useReducedMotion() ?? false;
   const sons = useJeu((e) => e.sons);
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
@@ -124,7 +123,7 @@ export function Ouverture() {
     setFlash((n) => n + 1);
     sonDechirure();
     vibrer([20, 30, 40]);
-    if (!reduit) particules.current?.eclats(centre.x, centre.y, collection.id === "bd" ? ["#ef5a2b", "#ffd23f", "#fff7d6"] : ["#2a3a9c", "#e8c95a", "#f7ecc4"]);
+    if (!reduit) particules.current?.eclats(centre.x, centre.y, ["#1d2bb8", "#fffdf6", "#e1102f", "#e8c95a"]);
     plus(DUREES.rupture, () => setPhase("ouverture"));
     plus(DUREES.rupture + DUREES.ouverture, () => setPhase("eventail"));
     plus(DUREES.rupture + DUREES.ouverture + DUREES.eventail, () => setPhase("revelation"));

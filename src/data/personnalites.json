@@ -1,0 +1,1896 @@
+{
+  "avertissement": "Contenus rédigés pour une maquette. Chaque texte porte aRelire: true tant qu'un humain ne l'a pas relu. Aucun trait de signalement n'est renseigné.",
+  "familles": [
+    {
+      "id": "lumieres",
+      "libelle": "Lumières"
+    },
+    {
+      "id": "lettres",
+      "libelle": "Lettres"
+    },
+    {
+      "id": "sciences",
+      "libelle": "Sciences et savoirs"
+    },
+    {
+      "id": "republique",
+      "libelle": "République et droits"
+    },
+    {
+      "id": "resistance",
+      "libelle": "Résistance"
+    }
+  ],
+  "gabarits": [
+    {
+      "id": "ancien-regime",
+      "libelle": "Passeport d'Ancien Régime",
+      "periode": "Avant 1789"
+    },
+    {
+      "id": "passeport-signalement",
+      "libelle": "Passeport à signalement",
+      "periode": "XIXe siècle"
+    },
+    {
+      "id": "avant-guerre",
+      "libelle": "Carte d'avant-guerre",
+      "periode": "Années 1920 et 1930"
+    },
+    {
+      "id": "cartonnee",
+      "libelle": "Carte cartonnée",
+      "periode": "1955 à 1988"
+    }
+  ],
+  "personnalites": [
+    {
+      "id": "voltaire",
+      "nom": "Voltaire",
+      "vie": "1694-1778",
+      "entreePantheon": 1791,
+      "dateEntree": "1791-07-11",
+      "famille": "lumieres",
+      "gabarit": "ancien-regime",
+      "numero": "PAN-1791-VOLTAIRE",
+      "etatCivil": {
+        "nom": "AROUET",
+        "prenoms": "François-Marie",
+        "dit": "Voltaire",
+        "naissance": {
+          "date": "1694-11-21",
+          "lieu": "Paris"
+        },
+        "qualite": "Homme de lettres",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Le philosophe qui fit de l'ironie une arme contre l'intolérance.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Écrivain, philosophe et dramaturge, Voltaire est l'une des grandes figures des Lumières. Il combat l'intolérance religieuse et l'arbitraire, notamment en obtenant la réhabilitation de Jean Calas. Il est le premier grand écrivain transféré au Panthéon, en 1791.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Embastillé en 1717 pour des vers satiriques, il en sort l'année suivante et signe désormais du nom de Voltaire.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Candide, ou l'Optimisme (1759)",
+        "extrait": "Il faut cultiver notre jardin.",
+        "source": "Voltaire, Candide, chapitre XXX",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quel conte philosophique Voltaire publie-t-il en 1759 ?",
+          "choix": [
+            "Zadig",
+            "Candide",
+            "Micromégas",
+            "L'Ingénu"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Dans l'affaire Calas, que réclame Voltaire ?",
+          "choix": [
+            "La réhabilitation d'un protestant exécuté à tort",
+            "La libération d'un imprimeur",
+            "La grâce d'un déserteur",
+            "L'abolition de la gabelle"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "jean-jacques-rousseau",
+      "nom": "Jean-Jacques Rousseau",
+      "vie": "1712-1778",
+      "entreePantheon": 1794,
+      "dateEntree": "1794-10-11",
+      "famille": "lumieres",
+      "gabarit": "ancien-regime",
+      "numero": "PAN-1794-ROUSSEAU",
+      "etatCivil": {
+        "nom": "ROUSSEAU",
+        "prenoms": "Jean-Jacques",
+        "naissance": {
+          "date": "1712-06-28",
+          "lieu": "Genève"
+        },
+        "qualite": "Citoyen de Genève, écrivain",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Il pensa le contrat qui lie les citoyens entre eux.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Philosophe et écrivain né à Genève, Rousseau est l'auteur du Contrat social, de l'Émile et de La Nouvelle Héloïse. Sa réflexion sur la souveraineté du peuple inspire les révolutionnaires. La Convention fait transférer ses cendres au Panthéon le 11 octobre 1794.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il signait ses ouvrages « J.-J. Rousseau, citoyen de Genève ».",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Du contrat social (1762)",
+        "extrait": "L'homme est né libre, et partout il est dans les fers.",
+        "source": "Jean-Jacques Rousseau, Du contrat social, livre I, chapitre 1",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quelle phrase ouvre le premier chapitre du Contrat social ?",
+          "choix": [
+            "Je pense, donc je suis.",
+            "Il faut cultiver notre jardin.",
+            "Liberté, égalité, fraternité.",
+            "L'homme est né libre, et partout il est dans les fers."
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle ville Rousseau est-il né ?",
+          "choix": [
+            "Lausanne",
+            "Lyon",
+            "Genève",
+            "Chambéry"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "victor-hugo",
+      "nom": "Victor Hugo",
+      "vie": "1802-1885",
+      "entreePantheon": 1885,
+      "dateEntree": "1885-06-01",
+      "famille": "lettres",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1885-HUGO",
+      "etatCivil": {
+        "nom": "HUGO",
+        "prenoms": "Victor Marie",
+        "naissance": {
+          "date": "1802-02-26",
+          "lieu": "Besançon"
+        },
+        "qualite": "Homme de lettres",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Poète, romancier, exilé, il fit de sa plume une tribune.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Poète, dramaturge et romancier, Victor Hugo est l'auteur des Misérables et de Notre-Dame de Paris. Opposé au Second Empire, il vit en exil à Jersey puis à Guernesey de 1852 à 1870. Il plaide toute sa vie contre la peine de mort et pour l'instruction de tous.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Selon sa volonté, il est conduit au Panthéon en 1885 dans le corbillard des pauvres.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Discours à l'Assemblée constituante (15 septembre 1848)",
+        "extrait": "Je vote l'abolition pure, simple et définitive de la peine de mort.",
+        "source": "Victor Hugo, discours du 15 septembre 1848",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "En quelle année paraissent Les Misérables ?",
+          "choix": [
+            "1831",
+            "1862",
+            "1848",
+            "1874"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Sur quelle île Victor Hugo vit-il en exil de 1855 à 1870 ?",
+          "choix": [
+            "Guernesey",
+            "Corse",
+            "Sicile",
+            "Île de Ré"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "emile-zola",
+      "nom": "Émile Zola",
+      "vie": "1840-1902",
+      "entreePantheon": 1908,
+      "dateEntree": "1908-06-04",
+      "famille": "lettres",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1908-ZOLA",
+      "etatCivil": {
+        "nom": "ZOLA",
+        "prenoms": "Émile",
+        "naissance": {
+          "date": "1840-04-02",
+          "lieu": "Paris"
+        },
+        "qualite": "Homme de lettres",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "L'écrivain qui osa écrire « J'accuse ».",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Romancier naturaliste, Émile Zola est l'auteur du cycle des Rougon-Macquart, dont Germinal et L'Assommoir. En 1898, il publie « J'accuse… ! » pour défendre le capitaine Dreyfus, condamné à tort. Cet engagement lui vaut un procès et un exil en Angleterre.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Aux obsèques de Zola, en 1902, Anatole France le salue comme « un moment de la conscience humaine ».",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Article du Figaro (25 novembre 1897)",
+        "extrait": "La vérité est en marche, et rien ne l'arrêtera.",
+        "source": "Émile Zola, « M. Scheurer-Kestner », Le Figaro, 25 novembre 1897",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Dans quel journal paraît « J'accuse… ! » en 1898 ?",
+          "choix": [
+            "Le Figaro",
+            "Le Temps",
+            "Le Petit Journal",
+            "L'Aurore"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Comment s'appelle le cycle de vingt romans écrit par Zola ?",
+          "choix": [
+            "La Comédie humaine",
+            "Les Thibault",
+            "Les Rougon-Macquart",
+            "Les Hommes de bonne volonté"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "andre-malraux",
+      "nom": "André Malraux",
+      "vie": "1901-1976",
+      "entreePantheon": 1996,
+      "dateEntree": "1996-11-23",
+      "famille": "lettres",
+      "gabarit": "cartonnee",
+      "numero": "PAN-1996-MALRAUX",
+      "etatCivil": {
+        "nom": "MALRAUX",
+        "prenoms": "André",
+        "naissance": {
+          "date": "1901-11-03",
+          "lieu": "Paris"
+        },
+        "qualite": "Écrivain",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Écrivain de l'aventure et premier ministre de la Culture.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Romancier engagé, André Malraux reçoit le prix Goncourt en 1933 pour La Condition humaine. Il combat en Espagne puis dans la Résistance. Ministre des Affaires culturelles de 1959 à 1969, il crée les maisons de la culture.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "En 1964, c'est lui qui prononce l'oraison funèbre de Jean Moulin lors de son entrée au Panthéon.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel roman vaut à Malraux le prix Goncourt en 1933 ?",
+          "choix": [
+            "L'Espoir",
+            "La Condition humaine",
+            "Les Conquérants",
+            "La Voie royale"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quel ministère Malraux dirige-t-il de 1959 à 1969 ?",
+          "choix": [
+            "Les Affaires culturelles",
+            "L'Éducation nationale",
+            "L'Information",
+            "Les Affaires étrangères"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "alexandre-dumas",
+      "nom": "Alexandre Dumas",
+      "vie": "1802-1870",
+      "entreePantheon": 2002,
+      "dateEntree": "2002-11-30",
+      "famille": "lettres",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-2002-DUMAS",
+      "etatCivil": {
+        "nom": "DUMAS",
+        "prenoms": "Alexandre",
+        "naissance": {
+          "date": "1802-07-24",
+          "lieu": "Villers-Cotterêts"
+        },
+        "qualite": "Homme de lettres",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Le romancier qui fit galoper l'Histoire.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Romancier et dramaturge, Alexandre Dumas est l'auteur des Trois Mousquetaires et du Comte de Monte-Cristo. Petit-fils d'une femme esclave de Saint-Domingue, il est le fils du général Thomas-Alexandre Dumas. Ses romans, publiés en feuilleton, connaissent un immense succès populaire.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Son père, Thomas-Alexandre Dumas, fut le premier général noir de l'armée française.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Les Trois Mousquetaires (1844)",
+        "extrait": "Tous pour un, un pour tous.",
+        "source": "Alexandre Dumas, Les Trois Mousquetaires",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quel roman de Dumas met en scène d'Artagnan ?",
+          "choix": [
+            "Le Comte de Monte-Cristo",
+            "La Tulipe noire",
+            "La Dame de Monsoreau",
+            "Les Trois Mousquetaires"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle ville Alexandre Dumas est-il né ?",
+          "choix": [
+            "Compiègne",
+            "Soissons",
+            "Villers-Cotterêts",
+            "Senlis"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "maurice-genevoix",
+      "nom": "Maurice Genevoix",
+      "vie": "1890-1980",
+      "entreePantheon": 2020,
+      "dateEntree": "2020-11-11",
+      "famille": "lettres",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2020-GENEVOIX",
+      "etatCivil": {
+        "nom": "GENEVOIX",
+        "prenoms": "Maurice",
+        "naissance": {
+          "date": "1890-11-29",
+          "lieu": "Decize"
+        },
+        "qualite": "Écrivain",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Il donna une voix aux combattants de 14.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Normalien mobilisé en 1914, Maurice Genevoix raconte la guerre des tranchées dans les récits réunis sous le titre Ceux de 14. Il reçoit le prix Goncourt en 1925 pour Raboliot. Secrétaire perpétuel de l'Académie française de 1958 à 1973, il entre au Panthéon un 11 novembre.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Grièvement blessé en avril 1915, il est réformé et se consacre à l'écriture.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel roman vaut à Maurice Genevoix le prix Goncourt en 1925 ?",
+          "choix": [
+            "Ceux de 14",
+            "Raboliot",
+            "La Dernière Harde",
+            "Le Roman de Renard"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle fonction Genevoix exerce-t-il à l'Académie française de 1958 à 1973 ?",
+          "choix": [
+            "Secrétaire perpétuel",
+            "Directeur du dictionnaire",
+            "Chancelier",
+            "Bibliothécaire"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "louis-braille",
+      "nom": "Louis Braille",
+      "vie": "1809-1852",
+      "entreePantheon": 1952,
+      "dateEntree": "1952-06-22",
+      "famille": "sciences",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1952-BRAILLE",
+      "etatCivil": {
+        "nom": "BRAILLE",
+        "prenoms": "Louis",
+        "naissance": {
+          "date": "1809-01-04",
+          "lieu": "Coupvray"
+        },
+        "qualite": "Professeur",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Six points en relief, et la lecture s'ouvre à tous.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Devenu aveugle dans son enfance, Louis Braille entre à l'Institution royale des jeunes aveugles de Paris, où il deviendra professeur. Il y invente un système d'écriture en points saillants, lisible du bout des doigts. Son alphabet est aujourd'hui utilisé dans le monde entier.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il met au point les bases de son système à l'âge de 15 ans.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Ouvrage de 1829",
+        "extrait": "Procédé pour écrire les paroles, la musique et le plain-chant au moyen de points, à l'usage des aveugles et disposé pour eux.",
+        "source": "Louis Braille, titre de l'ouvrage publié en 1829",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Combien de points compte une cellule braille ?",
+          "choix": [
+            "4",
+            "8",
+            "12",
+            "6"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle école parisienne Louis Braille étudie-t-il puis enseigne-t-il ?",
+          "choix": [
+            "L'École normale supérieure",
+            "Le Conservatoire de Paris",
+            "L'Institution royale des jeunes aveugles",
+            "Le Collège de France"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "marie-curie",
+      "nom": "Marie Curie",
+      "vie": "1867-1934",
+      "entreePantheon": 1995,
+      "dateEntree": "1995-04-20",
+      "famille": "sciences",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-1995-CURIE-M",
+      "etatCivil": {
+        "nom": "CURIE",
+        "prenoms": "Marie",
+        "nomNaissance": "SKŁODOWSKA",
+        "naissance": {
+          "date": "1867-11-07",
+          "lieu": "Varsovie"
+        },
+        "qualite": "Physicienne",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Deux prix Nobel, deux sciences, une seule Marie Curie.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Née à Varsovie, Marie Curie découvre avec Pierre Curie le polonium et le radium en 1898. Elle reçoit le prix Nobel de physique en 1903 puis celui de chimie en 1911. Elle est la première femme à entrer au Panthéon pour ses propres mérites.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Elle reste la seule personne récompensée par un prix Nobel dans deux disciplines scientifiques différentes.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Thèse de doctorat (1903)",
+        "extrait": "Recherches sur les substances radioactives.",
+        "source": "Marie Curie, titre de sa thèse soutenue à la Sorbonne en 1903",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quels éléments Marie et Pierre Curie découvrent-ils en 1898 ?",
+          "choix": [
+            "L'uranium et le thorium",
+            "Le polonium et le radium",
+            "L'hélium et le néon",
+            "Le radon et le césium"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle discipline Marie Curie reçoit-elle seule le prix Nobel de 1911 ?",
+          "choix": [
+            "La chimie",
+            "La physique",
+            "La médecine",
+            "La paix"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "pierre-curie",
+      "nom": "Pierre Curie",
+      "vie": "1859-1906",
+      "entreePantheon": 1995,
+      "dateEntree": "1995-04-20",
+      "famille": "sciences",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1995-CURIE-P",
+      "etatCivil": {
+        "nom": "CURIE",
+        "prenoms": "Pierre",
+        "naissance": {
+          "date": "1859-05-15",
+          "lieu": "Paris"
+        },
+        "qualite": "Physicien",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Physicien des cristaux, du magnétisme et du radium.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Physicien, Pierre Curie découvre la piézoélectricité avec son frère Jacques, puis étudie le magnétisme. Avec Marie Curie, il découvre le polonium et le radium. Il partage avec elle et Henri Becquerel le prix Nobel de physique de 1903.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il meurt en 1906 à Paris, renversé par une voiture à cheval.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Note à l'Académie des sciences (18 juillet 1898)",
+        "extrait": "Sur une substance nouvelle radio-active, contenue dans la pechblende.",
+        "source": "P. Curie et Mme S. Curie, Comptes rendus de l'Académie des sciences, 1898",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Avec qui Pierre Curie partage-t-il le prix Nobel de physique de 1903 ?",
+          "choix": [
+            "Marie Curie et Paul Langevin",
+            "Henri Becquerel et Wilhelm Röntgen",
+            "Marie Curie et Ernest Rutherford",
+            "Marie Curie et Henri Becquerel"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quel phénomène Pierre et Jacques Curie découvrent-ils en 1880 ?",
+          "choix": [
+            "La radioactivité",
+            "L'effet photoélectrique",
+            "La piézoélectricité",
+            "La supraconductivité"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "marc-bloch",
+      "nom": "Marc Bloch",
+      "vie": "1886-1944",
+      "entreePantheon": 2026,
+      "dateEntree": "2026-06-23",
+      "famille": "sciences",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-2026-BLOCH-M",
+      "etatCivil": {
+        "nom": "BLOCH",
+        "prenoms": "Marc",
+        "naissance": {
+          "date": "1886-07-06",
+          "lieu": "Lyon"
+        },
+        "qualite": "Professeur d'université",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "L'historien qui fit de l'histoire une science des hommes.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Historien médiéviste, Marc Bloch fonde en 1929 avec Lucien Febvre la revue des Annales, qui renouvelle l'écriture de l'histoire. Après la défaite de 1940, il écrit L'Étrange Défaite puis entre dans la Résistance au sein du mouvement Franc-Tireur. Arrêté par la Gestapo, il est fusillé le 16 juin 1944.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il est le premier historien universitaire à entrer au Panthéon.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quelle revue Marc Bloch fonde-t-il en 1929 avec Lucien Febvre ?",
+          "choix": [
+            "La Revue historique",
+            "Les Annales",
+            "Esprit",
+            "Combat"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quel livre Marc Bloch écrit-il en 1940 sur la défaite française ?",
+          "choix": [
+            "L'Étrange Défaite",
+            "La Société féodale",
+            "Les Rois thaumaturges",
+            "Apologie pour l'histoire"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "jean-jaures",
+      "nom": "Jean Jaurès",
+      "vie": "1859-1914",
+      "entreePantheon": 1924,
+      "dateEntree": "1924-11-23",
+      "famille": "republique",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1924-JAURES",
+      "etatCivil": {
+        "nom": "JAURÈS",
+        "prenoms": "Jean",
+        "naissance": {
+          "date": "1859-09-03",
+          "lieu": "Castres"
+        },
+        "qualite": "Député",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "La voix de la paix, réduite au silence à la veille de la guerre.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Philosophe et député du Tarn, Jean Jaurès est une figure majeure du socialisme français. Il fonde le journal L'Humanité en 1904 et défend Dreyfus. Partisan de la paix, il est assassiné le 31 juillet 1914, trois jours avant l'entrée de la France dans la guerre.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il est assassiné au café du Croissant, à Paris, par Raoul Villain.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Discours à la jeunesse, Albi (1903)",
+        "extrait": "Le courage, c'est de chercher la vérité et de la dire.",
+        "source": "Jean Jaurès, discours au lycée d'Albi, 30 juillet 1903",
+        "licence": "domaine public",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quel journal Jean Jaurès fonde-t-il en 1904 ?",
+          "choix": [
+            "Le Populaire",
+            "Libération",
+            "Le Canard enchaîné",
+            "L'Humanité"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Où Jean Jaurès est-il assassiné le 31 juillet 1914 ?",
+          "choix": [
+            "À la Chambre des députés",
+            "À la gare de l'Est",
+            "Au café du Croissant, à Paris",
+            "À Carmaux"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "victor-schoelcher",
+      "nom": "Victor Schœlcher",
+      "vie": "1804-1893",
+      "entreePantheon": 1949,
+      "dateEntree": "1949-05-20",
+      "famille": "republique",
+      "gabarit": "passeport-signalement",
+      "numero": "PAN-1949-SCHOELCHER",
+      "etatCivil": {
+        "nom": "SCHŒLCHER",
+        "prenoms": "Victor",
+        "naissance": {
+          "date": "1804-07-22",
+          "lieu": "Paris"
+        },
+        "qualite": "Publiciste",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Il fit abolir l'esclavage dans les colonies françaises.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Journaliste et homme politique, Victor Schœlcher consacre sa vie au combat contre l'esclavage. Sous-secrétaire d'État à la Marine et aux Colonies en 1848, il prépare le décret du 27 avril 1848 qui l'abolit. Il est ensuite élu député de la Martinique et de la Guadeloupe.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Son père, Marc Schœlcher, repose à ses côtés au Panthéon, comme il l'avait souhaité.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Décret d'abolition de l'esclavage (27 avril 1848)",
+        "extrait": "L'esclavage sera entièrement aboli dans toutes les colonies et possessions françaises, deux mois après la promulgation du présent décret dans chacune d'elles.",
+        "source": "Décret du gouvernement provisoire du 27 avril 1848, article 1er",
+        "licence": "texte officiel",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quelle mesure Victor Schœlcher fait-il adopter en 1848 ?",
+          "choix": [
+            "L'école gratuite et obligatoire",
+            "L'abolition de l'esclavage dans les colonies",
+            "Le droit de vote des femmes",
+            "La création du franc"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle fonction occupe-t-il dans le gouvernement provisoire de 1848 ?",
+          "choix": [
+            "Sous-secrétaire d'État à la Marine et aux Colonies",
+            "Ministre de la Justice",
+            "Préfet de la Seine",
+            "Président de l'Assemblée"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "felix-eboue",
+      "nom": "Félix Éboué",
+      "vie": "1884-1944",
+      "entreePantheon": 1949,
+      "dateEntree": "1949-05-20",
+      "famille": "republique",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-1949-EBOUE",
+      "etatCivil": {
+        "nom": "ÉBOUÉ",
+        "prenoms": "Félix",
+        "naissance": {
+          "date": "1884-12-26",
+          "lieu": "Cayenne"
+        },
+        "qualite": "Gouverneur des colonies",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Le premier à rallier un territoire à la France libre.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Né à Cayenne, Félix Éboué fait carrière dans l'administration coloniale et devient gouverneur de la Guadeloupe en 1936. Gouverneur du Tchad, il rallie ce territoire à la France libre dès août 1940. Nommé gouverneur général de l'Afrique-Équatoriale française, il meurt au Caire en 1944.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il est le premier homme noir inhumé au Panthéon.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel territoire Félix Éboué rallie-t-il à la France libre en 1940 ?",
+          "choix": [
+            "Le Sénégal",
+            "Madagascar",
+            "L'Indochine",
+            "Le Tchad"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle ville Félix Éboué est-il né ?",
+          "choix": [
+            "Fort-de-France",
+            "Pointe-à-Pitre",
+            "Cayenne",
+            "Saint-Denis de La Réunion"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "rene-cassin",
+      "nom": "René Cassin",
+      "vie": "1887-1976",
+      "entreePantheon": 1987,
+      "dateEntree": "1987-10-05",
+      "famille": "republique",
+      "gabarit": "cartonnee",
+      "numero": "PAN-1987-CASSIN",
+      "etatCivil": {
+        "nom": "CASSIN",
+        "prenoms": "René",
+        "naissance": {
+          "date": "1887-10-05",
+          "lieu": "Bayonne"
+        },
+        "qualite": "Professeur de droit",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Il prêta sa plume aux droits de tous les êtres humains.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Juriste et grand blessé de la Première Guerre mondiale, René Cassin rejoint le général de Gaulle à Londres dès juin 1940. Il participe à la rédaction de la Déclaration universelle des droits de l'homme, adoptée en 1948. Il reçoit le prix Nobel de la paix en 1968.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il entre au Panthéon le jour du centenaire de sa naissance.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Déclaration universelle des droits de l'homme (1948)",
+        "extrait": "Tous les êtres humains naissent libres et égaux en dignité et en droits.",
+        "source": "Déclaration universelle des droits de l'homme, article premier",
+        "licence": "texte officiel",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "À la rédaction de quel texte de 1948 René Cassin participe-t-il ?",
+          "choix": [
+            "La Constitution de la Ve République",
+            "La Déclaration universelle des droits de l'homme",
+            "Le traité de Rome",
+            "La Charte de l'Atlantique"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quel prix René Cassin reçoit-il en 1968 ?",
+          "choix": [
+            "Le prix Nobel de la paix",
+            "Le prix Goncourt",
+            "Le prix Nobel de littérature",
+            "Le prix Sakharov"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "jean-monnet",
+      "nom": "Jean Monnet",
+      "vie": "1888-1979",
+      "entreePantheon": 1988,
+      "dateEntree": "1988-11-09",
+      "famille": "republique",
+      "gabarit": "cartonnee",
+      "numero": "PAN-1988-MONNET",
+      "etatCivil": {
+        "nom": "MONNET",
+        "prenoms": "Jean",
+        "naissance": {
+          "date": "1888-11-09",
+          "lieu": "Cognac"
+        },
+        "qualite": "Homme d'affaires",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "L'Europe, pas à pas, par des réalisations concrètes.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Né dans une famille de négociants en cognac, Jean Monnet dirige à partir de 1946 le premier plan de modernisation et d'équipement de la France. Inspirateur de la déclaration Schuman du 9 mai 1950, il préside la Haute Autorité de la Communauté européenne du charbon et de l'acier. Il est considéré comme l'un des pères de l'Europe.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il est le premier à recevoir le titre de citoyen d'honneur de l'Europe, en 1976.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Déclaration du 9 mai 1950",
+        "extrait": "L'Europe ne se fera pas d'un coup, ni dans une construction d'ensemble : elle se fera par des réalisations concrètes créant d'abord une solidarité de fait.",
+        "source": "Déclaration du gouvernement français, 9 mai 1950",
+        "licence": "texte officiel",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "De quelle communauté Jean Monnet préside-t-il la Haute Autorité à partir de 1952 ?",
+          "choix": [
+            "La Communauté économique européenne",
+            "Euratom",
+            "Le Conseil de l'Europe",
+            "La Communauté européenne du charbon et de l'acier"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quel plan Jean Monnet dirige-t-il à partir de 1946 ?",
+          "choix": [
+            "Le plan Marshall",
+            "Le plan Freycinet",
+            "Le premier plan de modernisation et d'équipement",
+            "Le plan Calcul"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "simone-veil",
+      "nom": "Simone Veil",
+      "vie": "1927-2017",
+      "entreePantheon": 2018,
+      "dateEntree": "2018-07-01",
+      "famille": "republique",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2018-VEIL",
+      "etatCivil": {
+        "nom": "VEIL",
+        "prenoms": "Simone",
+        "nomNaissance": "JACOB",
+        "naissance": {
+          "date": "1927-07-13",
+          "lieu": "Nice"
+        },
+        "qualite": "Magistrate",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Rescapée d'Auschwitz, elle porta la loi et l'Europe.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Déportée à Auschwitz-Birkenau à 16 ans, Simone Veil survit à la Shoah et devient magistrate. Ministre de la Santé, elle défend en 1974 la loi dépénalisant l'interruption volontaire de grossesse. Elle est la première présidente du Parlement européen élu au suffrage universel, de 1979 à 1982.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Son matricule d'Auschwitz, 78651, est gravé sur son épée d'académicienne.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Loi du 17 janvier 1975",
+        "extrait": "La loi garantit le respect de tout être humain dès le commencement de la vie.",
+        "source": "Loi n° 75-17 du 17 janvier 1975, article 1er",
+        "licence": "texte officiel",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quelle loi Simone Veil défend-elle comme ministre de la Santé en 1974 ?",
+          "choix": [
+            "La loi abaissant la majorité à 18 ans",
+            "La loi dépénalisant l'IVG",
+            "La loi créant le RMI",
+            "La loi sur la parité"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle institution Simone Veil préside-t-elle de 1979 à 1982 ?",
+          "choix": [
+            "Le Parlement européen",
+            "Le Conseil constitutionnel",
+            "L'Assemblée nationale",
+            "La Commission européenne"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "robert-badinter",
+      "nom": "Robert Badinter",
+      "vie": "1928-2024",
+      "entreePantheon": 2025,
+      "dateEntree": "2025-10-09",
+      "famille": "republique",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2025-BADINTER",
+      "etatCivil": {
+        "nom": "BADINTER",
+        "prenoms": "Robert",
+        "naissance": {
+          "date": "1928-03-30",
+          "lieu": "Paris"
+        },
+        "qualite": "Avocat",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "L'avocat qui obtint l'abolition de la peine de mort.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Avocat, Robert Badinter s'engage contre la peine de mort. Garde des Sceaux, il fait adopter la loi du 9 octobre 1981 qui l'abolit. Il préside ensuite le Conseil constitutionnel de 1986 à 1995.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il entre au Panthéon le 9 octobre 2025, 44 ans jour pour jour après la promulgation de la loi d'abolition.",
+        "aRelire": true
+      },
+      "archive": {
+        "titre": "Loi du 9 octobre 1981",
+        "extrait": "La peine de mort est abolie.",
+        "source": "Loi n° 81-908 du 9 octobre 1981, article 1er",
+        "licence": "texte officiel",
+        "aRelire": true
+      },
+      "quiz": [
+        {
+          "question": "Quelle loi Robert Badinter fait-il adopter en 1981 ?",
+          "choix": [
+            "La décentralisation",
+            "La retraite à 60 ans",
+            "Le prix unique du livre",
+            "L'abolition de la peine de mort"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle institution Robert Badinter préside-t-il de 1986 à 1995 ?",
+          "choix": [
+            "La Cour de cassation",
+            "Le Sénat",
+            "Le Conseil constitutionnel",
+            "Le Conseil d'État"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "jean-moulin",
+      "nom": "Jean Moulin",
+      "vie": "1899-1943",
+      "entreePantheon": 1964,
+      "dateEntree": "1964-12-19",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-1964-MOULIN",
+      "etatCivil": {
+        "nom": "MOULIN",
+        "prenoms": "Jean",
+        "naissance": {
+          "date": "1899-06-20",
+          "lieu": "Béziers"
+        },
+        "qualite": "Préfet",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Il unifia la Résistance intérieure.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Préfet d'Eure-et-Loir en 1940, Jean Moulin refuse de céder aux exigences de l'occupant. Envoyé du général de Gaulle, il unifie les mouvements de résistance et préside la première réunion du Conseil national de la Résistance, le 27 mai 1943. Arrêté à Caluire le 21 juin 1943, il meurt des suites des tortures subies.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Sous le pseudonyme de Romanin, il dessine et expose des caricatures et des gravures.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel organisme Jean Moulin préside-t-il lors de sa première réunion, le 27 mai 1943 ?",
+          "choix": [
+            "Le Comité français de libération nationale",
+            "Le Conseil national de la Résistance",
+            "Les Forces françaises de l'intérieur",
+            "Le Bureau central de renseignements et d'action"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Où Jean Moulin est-il arrêté le 21 juin 1943 ?",
+          "choix": [
+            "À Caluire",
+            "Au Mont-Valérien",
+            "Dans le Vercors",
+            "À Marseille"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "pierre-brossolette",
+      "nom": "Pierre Brossolette",
+      "vie": "1903-1944",
+      "entreePantheon": 2015,
+      "dateEntree": "2015-05-27",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-2015-BROSSOLETTE",
+      "etatCivil": {
+        "nom": "BROSSOLETTE",
+        "prenoms": "Pierre",
+        "naissance": {
+          "date": "1903-06-25",
+          "lieu": "Paris"
+        },
+        "qualite": "Journaliste",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Une voix de la France libre, jusqu'au bout.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Normalien, agrégé d'histoire et journaliste, Pierre Brossolette entre dans la Résistance dès 1940. Il rejoint Londres et devient l'un des responsables du Bureau central de renseignements et d'action de la France libre. Arrêté en 1944 et torturé, il meurt le 22 mars 1944 sans avoir parlé.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il prend la parole à la BBC sur les ondes de la France libre.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Dans quel service de la France libre Pierre Brossolette exerce-t-il des responsabilités ?",
+          "choix": [
+            "Le Special Operations Executive",
+            "Résistance-Fer",
+            "Le Comité d'action socialiste",
+            "Le Bureau central de renseignements et d'action"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quel métier Pierre Brossolette exerce-t-il avant la guerre ?",
+          "choix": [
+            "Médecin",
+            "Ingénieur",
+            "Journaliste",
+            "Notaire"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "jean-zay",
+      "nom": "Jean Zay",
+      "vie": "1904-1944",
+      "entreePantheon": 2015,
+      "dateEntree": "2015-05-27",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-2015-ZAY",
+      "etatCivil": {
+        "nom": "ZAY",
+        "prenoms": "Jean",
+        "naissance": {
+          "date": "1904-08-06",
+          "lieu": "Orléans"
+        },
+        "qualite": "Avocat, député",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Le ministre qui voulait l'école et la culture pour tous.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Avocat et député du Loiret, Jean Zay devient ministre de l'Éducation nationale et des Beaux-Arts du Front populaire en 1936, à 31 ans. Il démocratise l'école et prépare la création du CNRS. Emprisonné par le régime de Vichy, il est assassiné par des miliciens le 20 juin 1944.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Il est à l'origine du projet de festival de cinéma de Cannes, dont la première édition était prévue en 1939.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel ministère Jean Zay dirige-t-il de 1936 à 1939 ?",
+          "choix": [
+            "La Justice",
+            "L'Éducation nationale et les Beaux-Arts",
+            "Les Affaires étrangères",
+            "La Défense"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Quel festival Jean Zay a-t-il contribué à créer ?",
+          "choix": [
+            "Le festival de Cannes",
+            "Le festival d'Avignon",
+            "Le festival d'Angoulême",
+            "Le festival d'Annecy"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "germaine-tillion",
+      "nom": "Germaine Tillion",
+      "vie": "1907-2008",
+      "entreePantheon": 2015,
+      "dateEntree": "2015-05-27",
+      "famille": "resistance",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2015-TILLION",
+      "etatCivil": {
+        "nom": "TILLION",
+        "prenoms": "Germaine",
+        "naissance": {
+          "date": "1907-05-30",
+          "lieu": "Allègre"
+        },
+        "qualite": "Ethnologue",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Ethnologue, résistante, témoin.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Ethnologue spécialiste des Aurès algériens, Germaine Tillion s'engage dans la Résistance dès 1940, au sein du réseau du musée de l'Homme. Arrêtée, elle est déportée à Ravensbrück en 1943. Après la guerre, elle témoigne sur les camps et s'engage contre la torture pendant la guerre d'Algérie.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "À Ravensbrück, elle écrit en cachette une opérette, Le Verfügbar aux Enfers.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Dans quel camp Germaine Tillion est-elle déportée en 1943 ?",
+          "choix": [
+            "Auschwitz",
+            "Dachau",
+            "Buchenwald",
+            "Ravensbrück"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle discipline Germaine Tillion pratique-t-elle, notamment dans les Aurès ?",
+          "choix": [
+            "L'archéologie",
+            "La géologie",
+            "L'ethnologie",
+            "La médecine"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "genevieve-de-gaulle-anthonioz",
+      "nom": "Geneviève de Gaulle-Anthonioz",
+      "vie": "1920-2002",
+      "entreePantheon": 2015,
+      "dateEntree": "2015-05-27",
+      "famille": "resistance",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2015-ANTHONIOZ",
+      "etatCivil": {
+        "nom": "ANTHONIOZ",
+        "prenoms": "Geneviève",
+        "nomNaissance": "DE GAULLE",
+        "naissance": {
+          "date": "1920-10-25",
+          "lieu": "Saint-Jean-de-Valériscle"
+        },
+        "qualite": "Présidente d'association",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "De la Résistance au combat contre la misère.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Nièce du général de Gaulle, Geneviève de Gaulle entre dans la Résistance dès 1940. Arrêtée en 1943, elle est déportée à Ravensbrück. Elle préside ATD Quart Monde de 1964 à 1998 et contribue à l'adoption de la loi de 1998 contre les exclusions.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Elle rencontre Germaine Tillion à Ravensbrück ; elles entrent ensemble au Panthéon en 2015.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quelle association Geneviève de Gaulle-Anthonioz préside-t-elle de 1964 à 1998 ?",
+          "choix": [
+            "Les Restos du cœur",
+            "ATD Quart Monde",
+            "Emmaüs",
+            "La Croix-Rouge française"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "De qui Geneviève de Gaulle-Anthonioz est-elle la nièce ?",
+          "choix": [
+            "Du général de Gaulle",
+            "De Georges Pompidou",
+            "De Jean Moulin",
+            "De Léon Blum"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "josephine-baker",
+      "nom": "Joséphine Baker",
+      "vie": "1906-1975",
+      "entreePantheon": 2021,
+      "dateEntree": "2021-11-30",
+      "famille": "resistance",
+      "gabarit": "cartonnee",
+      "numero": "PAN-2021-BAKER",
+      "etatCivil": {
+        "nom": "BAKER",
+        "prenoms": "Joséphine",
+        "naissance": {
+          "date": "1906-06-03",
+          "lieu": "Saint-Louis (Missouri, États-Unis)"
+        },
+        "qualite": "Artiste",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Artiste, résistante, militante contre le racisme.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Née aux États-Unis, Joséphine Baker devient une vedette du music-hall parisien dans les années 1920 et prend la nationalité française en 1937. Pendant la guerre, elle s'engage pour la France libre comme agent de renseignement. Militante des droits civiques, elle adopte douze enfants de différentes origines.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Elle transmet des renseignements pour la France libre, parfois dissimulés sur ses partitions.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Dans quelle ville Joséphine Baker est-elle née ?",
+          "choix": [
+            "La Nouvelle-Orléans",
+            "Chicago",
+            "New York",
+            "Saint-Louis"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Quelle chanson de 1930 est restée associée à Joséphine Baker ?",
+          "choix": [
+            "La Vie en rose",
+            "Le Temps des cerises",
+            "J'ai deux amours",
+            "Douce France"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "missak-manouchian",
+      "nom": "Missak Manouchian",
+      "vie": "1906-1944",
+      "entreePantheon": 2024,
+      "dateEntree": "2024-02-21",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "variante": "etranger",
+      "numero": "PAN-2024-MANOUCHIAN-MI",
+      "etatCivil": {
+        "nom": "MANOUCHIAN",
+        "prenoms": "Missak",
+        "naissance": {
+          "date": "1906-09-01",
+          "lieu": "Adıyaman (Empire ottoman)"
+        },
+        "qualite": "Ouvrier, poète",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Poète, ouvrier, résistant, mort pour la France.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Rescapé du génocide arménien, Missak Manouchian arrive en France en 1925, où il travaille comme ouvrier et écrit des poèmes. Il dirige en 1943 les groupes de combat des FTP-MOI de la région parisienne. Arrêté avec ses camarades, il est fusillé au Mont-Valérien le 21 février 1944.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Les nazis placardent son portrait sur l'Affiche rouge pour discréditer son groupe ; elle en fait un symbole.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Quel document de propagande de 1944 a rendu célèbre le groupe Manouchian ?",
+          "choix": [
+            "Le Manifeste des 121",
+            "L'Affiche rouge",
+            "L'Appel du 18 juin",
+            "Le Chant des partisans"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "À quelle organisation de résistance appartient Missak Manouchian ?",
+          "choix": [
+            "Les FTP-MOI",
+            "Combat",
+            "Libération-Sud",
+            "Défense de la France"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "melinee-manouchian",
+      "nom": "Mélinée Manouchian",
+      "vie": "1913-1989",
+      "entreePantheon": 2024,
+      "dateEntree": "2024-02-21",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "variante": "etranger",
+      "numero": "PAN-2024-MANOUCHIAN-ME",
+      "etatCivil": {
+        "nom": "MANOUCHIAN",
+        "prenoms": "Mélinée",
+        "nomNaissance": "SOUKÉMIAN, dite ASSADOURIAN",
+        "naissance": {
+          "date": "1913-11-13",
+          "lieu": "Constantinople (Empire ottoman)"
+        },
+        "qualite": "non renseigné",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Orpheline du génocide, résistante, gardienne de la mémoire.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Orpheline du génocide arménien, Mélinée arrive en France en 1926 et épouse Missak Manouchian en 1936. Elle participe avec lui à la Résistance. Après la guerre, elle fait vivre la mémoire de son mari et de ses camarades.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Née Soukémian, elle a été rebaptisée Assadourian à la suite d'une erreur d'état civil.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "Dans quelle ville Mélinée Manouchian est-elle née en 1913 ?",
+          "choix": [
+            "Erevan",
+            "Beyrouth",
+            "Marseille",
+            "Constantinople"
+          ],
+          "reponse": 3,
+          "aRelire": true
+        },
+        {
+          "question": "Qui adresse à Mélinée une célèbre dernière lettre le 21 février 1944 ?",
+          "choix": [
+            "Louis Aragon",
+            "Jean Moulin",
+            "Missak Manouchian",
+            "Charles Aznavour"
+          ],
+          "reponse": 2,
+          "aRelire": true
+        }
+      ]
+    },
+    {
+      "id": "simonne-bloch",
+      "nom": "Simonne Bloch",
+      "vie": "1894-1944",
+      "entreePantheon": 2026,
+      "dateEntree": "2026-06-23",
+      "famille": "resistance",
+      "gabarit": "avant-guerre",
+      "numero": "PAN-2026-BLOCH-S",
+      "etatCivil": {
+        "nom": "BLOCH",
+        "prenoms": "Simonne",
+        "nomNaissance": "VIDAL",
+        "naissance": {
+          "date": "1894-02-14",
+          "lieu": "Dieppe"
+        },
+        "qualite": "non renseigné",
+        "aRelire": true
+      },
+      "signalement": {
+        "taille": "non renseigné",
+        "cheveux": "non renseigné",
+        "yeux": "non renseigné",
+        "nez": "non renseigné",
+        "visage": "non renseigné",
+        "signesParticuliers": "non renseigné"
+      },
+      "accroche": {
+        "texte": "Compagne de travail et de combat de Marc Bloch.",
+        "aRelire": true
+      },
+      "bio": {
+        "texte": "Née à Dieppe, Simonne Vidal épouse Marc Bloch en 1919 ; ils ont six enfants. Elle seconde son mari dans ses recherches pendant toute leur vie commune. Malade, elle meurt à Lyon le 2 juillet 1944, quelques jours après l'exécution de Marc Bloch.",
+        "aRelire": true
+      },
+      "anecdote": {
+        "texte": "Elle est bénévole dans les hôpitaux pendant les deux guerres mondiales.",
+        "aRelire": true
+      },
+      "archive": null,
+      "quiz": [
+        {
+          "question": "En quelle année Simonne Vidal épouse-t-elle Marc Bloch ?",
+          "choix": [
+            "1905",
+            "1919",
+            "1925",
+            "1938"
+          ],
+          "reponse": 1,
+          "aRelire": true
+        },
+        {
+          "question": "Dans quelle ville normande Simonne Bloch est-elle née ?",
+          "choix": [
+            "Dieppe",
+            "Rouen",
+            "Caen",
+            "Le Havre"
+          ],
+          "reponse": 0,
+          "aRelire": true
+        }
+      ]
+    }
+  ]
+}

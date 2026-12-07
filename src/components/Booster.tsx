@@ -198,7 +198,6 @@ function Visuel() {
   return (
     <div className="booster__visuel">
       <span className="booster__accroche">Cartes d'identité imaginaires</span>
-      <span className="booster__mention">Cartes fictives · Rien à acheter</span>
       <LogoFranceTCG className="booster__logo" />
       <span className="booster__pastille">
         <span className="booster__pastille-embleme" aria-hidden="true">

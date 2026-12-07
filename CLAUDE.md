@@ -93,6 +93,11 @@ Défauts proposés à l'étape 0 et acceptés par Guillaume le 7 décembre 2026 
 - **Livraison.** Le code vit dans l'espace de travail cloud, une archive est envoyée à Guillaume à chaque étape.
 - **Démo sur téléphone.** Serveur de dev en HTTPS auto-signé sur le réseau local (`npm run dev:https`). Si l'inclinaison n'est pas disponible ou refusée, le reflet suit le doigt ou la souris.
 
+Questions ouvertes (implémentation provisoire en attendant la réponse de Guillaume) :
+
+- **Prolongation.** Les specs disent « relance le compte à rebours de 10 secondes » (règles) et « rajoute 10 secondes » (prompt). Provisoire : une offre dans les 10 dernières secondes ramène le compte à rebours à 10 secondes.
+- **Salle trop tôt silencieuse.** Avec les paramètres des specs (plafond 0,8 à 1,6 fois la mise à prix, surenchère de 10 %, offre toutes les 3 à 12 s), les enchérisseurs fictifs épuisent leurs plafonds en 11 s en médiane (20 s au 90e centile) sur une vente de 90 s. Provisoire : règle appliquée à la lettre.
+
 Autres faits établis :
 
 - Corpus : l'entrée de Marc et Simonne Bloch (née Vidal, 1894-1944) au Panthéon le 23 juin 2026 est confirmée par des sources officielles (elysee.fr, culture.gouv.fr, paris.fr).

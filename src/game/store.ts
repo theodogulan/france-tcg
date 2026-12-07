@@ -1,0 +1,293 @@
+import { createStore } from "zustand/vanilla";
+import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { ENCHERES, GRAINE_DEMO, type Version, type VersionVendable } from "./config";
+import { ajouterTitres, avecDelta, type Badge, type Collection } from "./collection";
+import { IDS_PERSONNALITES } from "./corpus";
+import { consommerPli, enregistrerQuiz as enregistrerQuizPur, type QuizDuJour } from "./economie";
+import {
+  avancer,
+  creerLot,
+  creerLotMaison,
+  creerSalle,
+  encherirJoueur,
+  reglerLot,
+  tamponsEngages,
+  type Lot,
+} from "./encheres";
+import { ErreurJeu } from "./erreurs";
+import { fondre as fondrePur, fusionner as fusionnerPur, doublons } from "./fusion";
+import { creerRng, deriverGraine, graineAleatoire, type Rng } from "./rng";
+import { meilleureVersion, tirerPli, type TitreTire } from "./tirage";
+
+/** Magasin du jeu : état du joueur persisté dans le localStorage, actions qui appliquent les règles pures. */
+
+export interface OptionsDemo {
+  actif: boolean;
+  forcerLegendaire: boolean;
+  encheresAccelerees: boolean;
+}
+
+export interface ResultatOuverture {
+  titres: TitreTire[];
+  badges: Badge[];
+  meilleure: Version;
+  garantieDeclenchee: boolean;
+  legendaireForcee: boolean;
+}
+
+export interface DonneesJeu {
+  collection: Collection;
+  plisDisponibles: number;
+  /** Instant (ms) à partir duquel le pli gratuit est disponible. */
+  prochainPliGratuit: number;
+  tampons: number;
+  plisDepuisLegendaire: number;
+  quizDuJour: QuizDuJour;
+  /** Ventes en cours (lots de la maison et du joueur). */
+  ventes: Lot[];
+  /** Dernières ventes terminées, la plus récente en premier. */
+  adjudications: Lot[];
+  prochainNumeroLot: number;
+  /** État du générateur : la suite des tirages reprend exactement après un rechargement. */
+  rngEtat: number;
+  /** Nombre de plis ouverts : le bouton « Passer » apparaît dès la 2e ouverture. */
+  ouvertures: number;
+  dernierPli: ResultatOuverture | null;
+  demo: OptionsDemo;
+}
+
+export interface ActionsJeu {
+  ouvrirPli(): ResultatOuverture;
+  fusionner(id: string, version: Version): Version;
+  fondre(id: string, version: Version): number;
+  enregistrerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
+  actualiserVentes(): void;
+  encherir(lotId: string, montant: number): void;
+  mettreEnVente(id: string, version: VersionVendable): string;
+  reglerDemo(options: Partial<OptionsDemo>): void;
+  reinitialiser(): void;
+}
+
+export type EtatJeu = DonneesJeu & ActionsJeu;
+
+export function etatInitial(maintenant: number, graine: number, demo: Partial<OptionsDemo> = {}): DonneesJeu {
+  return {
+    collection: {},
+    plisDisponibles: 0,
+    prochainPliGratuit: maintenant,
+    tampons: 0,
+    plisDepuisLegendaire: 0,
+    quizDuJour: { date: "", joues: 0 },
+    ventes: [],
+    adjudications: [],
+    prochainNumeroLot: 1,
+    rngEtat: graine >>> 0,
+    ouvertures: 0,
+    dernierPli: null,
+    demo: { actif: false, forcerLegendaire: false, encheresAccelerees: false, ...demo },
+  };
+}
+
+export function dureeVente(demo: OptionsDemo): number {
+  return demo.actif && demo.encheresAccelerees ? ENCHERES.dureeDemoMs : ENCHERES.dureeMs;
+}
+
+export interface OptionsMagasin {
+  stockage?: StateStorage;
+  horloge?: () => number;
+  ids?: readonly string[];
+  graine?: number;
+  nom?: string;
+}
+
+/** Stockage en mémoire, pour les tests ou quand le localStorage est indisponible. */
+export function stockageMemoire(): StateStorage & { donnees: Map<string, string> } {
+  const donnees = new Map<string, string>();
+  return {
+    donnees,
+    getItem: (cle) => donnees.get(cle) ?? null,
+    setItem: (cle, valeur) => void donnees.set(cle, valeur),
+    removeItem: (cle) => void donnees.delete(cle),
+  };
+}
+
+function stockageParDefaut(): StateStorage {
+  try {
+    if (typeof localStorage !== "undefined") return localStorage;
+  } catch {
+    // Navigation privée stricte ou stockage bloqué : la partie ne survivra pas au rechargement.
+  }
+  return stockageMemoire();
+}
+
+export function creerMagasin(options: OptionsMagasin = {}) {
+  const horloge = options.horloge ?? (() => Date.now());
+  const ids = options.ids ?? IDS_PERSONNALITES;
+
+  return createStore<EtatJeu>()(
+    persist(
+      (set, get) => {
+        /** Exécute `f` avec le générateur de l'état et sauvegarde son nouvel état. */
+        const avecRng = <T>(f: (rng: Rng) => T): T => {
+          const rng = creerRng(get().rngEtat);
+          const resultat = f(rng);
+          set({ rngEtat: rng.etat });
+          return resultat;
+        };
+
+        return {
+          ...etatInitial(horloge(), options.graine ?? graineAleatoire()),
+
+          ouvrirPli() {
+            const etat = get();
+            const maintenant = horloge();
+            const stock = consommerPli(etat, maintenant, etat.demo.actif);
+            const pli = avecRng((rng) =>
+              tirerPli(rng, ids, etat.plisDepuisLegendaire, { forcerLegendaire: etat.demo.forcerLegendaire }),
+            );
+            const { collection, badges } = ajouterTitres(etat.collection, pli.titres);
+            const resultat: ResultatOuverture = {
+              titres: pli.titres,
+              badges,
+              meilleure: meilleureVersion(pli.titres),
+              garantieDeclenchee: pli.garantieDeclenchee,
+              legendaireForcee: pli.legendaireForcee,
+            };
+            set({
+              collection,
+              plisDisponibles: stock.plisDisponibles,
+              prochainPliGratuit: stock.prochainPliGratuit,
+              plisDepuisLegendaire: pli.plisDepuisLegendaire,
+              ouvertures: etat.ouvertures + 1,
+              dernierPli: resultat,
+              demo: { ...etat.demo, forcerLegendaire: false },
+            });
+            return resultat;
+          },
+
+          fusionner(id, version) {
+            const { collection, obtenue } = fusionnerPur(get().collection, id, version);
+            set({ collection });
+            return obtenue;
+          },
+
+          fondre(id, version) {
+            const etat = get();
+            const { collection, tampons } = fondrePur(etat.collection, id, version);
+            set({ collection, tampons: etat.tampons + tampons });
+            return tampons;
+          },
+
+          enregistrerQuiz(bonnesReponses) {
+            const etat = get();
+            const { gain, ...maj } = enregistrerQuizPur(etat, bonnesReponses, horloge(), etat.demo.actif);
+            set(maj);
+            return gain;
+          },
+
+          actualiserVentes() {
+            const maintenant = horloge();
+            const etat = get();
+            const duree = dureeVente(etat.demo);
+
+            if (etat.ventes.length === 0) {
+              const salle = avecRng((rng) => creerSalle(rng, ids, maintenant, duree, etat.prochainNumeroLot));
+              set({ ventes: salle.lots, prochainNumeroLot: salle.prochainNumero });
+              return;
+            }
+
+            let { collection, tampons, prochainNumeroLot } = etat;
+            const terminees: Lot[] = [];
+            const enCours: Lot[] = [];
+            avecRng((rng) => {
+              for (const lot of etat.ventes) {
+                const avance = avancer(lot, maintenant);
+                if (avance.statut === "en_cours") {
+                  enCours.push(avance);
+                  continue;
+                }
+                ({ collection, tampons } = reglerLot({ collection, tampons }, avance));
+                terminees.push(avance);
+                if (avance.vendeur === "maison") {
+                  // La maison remet en vente un lot de même version.
+                  enCours.push(
+                    creerLotMaison(rng, ids, avance.titre.version, `lot-${prochainNumeroLot++}`, maintenant, duree),
+                  );
+                }
+              }
+            });
+            set({
+              ventes: enCours,
+              collection,
+              tampons,
+              prochainNumeroLot,
+              adjudications: [...terminees.reverse(), ...etat.adjudications].slice(0, ENCHERES.historiqueAdjudications),
+            });
+          },
+
+          encherir(lotId, montant) {
+            get().actualiserVentes();
+            const etat = get();
+            const lot = etat.ventes.find((l) => l.id === lotId);
+            if (!lot) throw new ErreurJeu("Ce lot n'est plus en vente.");
+            const disponibles = etat.tampons - tamponsEngages(etat.ventes, lotId);
+            if (montant > disponibles) {
+              throw new ErreurJeu(`Solde insuffisant : ${disponibles} tampons disponibles.`);
+            }
+            const nouveau = encherirJoueur(lot, montant, horloge());
+            set({ ventes: etat.ventes.map((l) => (l.id === lotId ? nouveau : l)) });
+          },
+
+          mettreEnVente(id, version) {
+            get().actualiserVentes();
+            const etat = get();
+            if (version !== "holo" && version !== "legendaire") {
+              throw new ErreurJeu("Seuls les titres Holographiques et Légendaires se vendent.");
+            }
+            if (doublons(etat.collection, id, version) < 1) {
+              throw new ErreurJeu("Seuls les doublons peuvent être mis en vente.");
+            }
+            const lotId = `lot-${etat.prochainNumeroLot}`;
+            const lot = avecRng((rng) =>
+              creerLot({
+                id: lotId,
+                titre: { personnaliteId: id, version },
+                vendeur: "joueur",
+                debut: horloge(),
+                graine: deriverGraine(rng),
+                dureeMs: dureeVente(etat.demo),
+              }),
+            );
+            set({
+              collection: avecDelta(etat.collection, id, version, -1),
+              ventes: [...etat.ventes, lot],
+              prochainNumeroLot: etat.prochainNumeroLot + 1,
+            });
+            return lotId;
+          },
+
+          reglerDemo(changements) {
+            set({ demo: { ...get().demo, ...changements } });
+          },
+
+          reinitialiser() {
+            const { demo } = get();
+            const graine = demo.actif ? GRAINE_DEMO : graineAleatoire();
+            set(etatInitial(horloge(), graine, { actif: demo.actif, encheresAccelerees: demo.encheresAccelerees }));
+          },
+        };
+      },
+      {
+        name: options.nom ?? "pantheon-jeu",
+        version: 1,
+        storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
+        partialize: (etat): DonneesJeu => {
+          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, reinitialiser, ...donnees } = etat;
+          return donnees;
+        },
+      },
+    ),
+  );
+}
+
+export type MagasinJeu = ReturnType<typeof creerMagasin>;

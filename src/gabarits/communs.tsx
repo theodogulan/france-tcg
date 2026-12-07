@@ -35,3 +35,13 @@ export const RUBRIQUES_SIGNALEMENT: { cle: keyof Personnalite["signalement"]; li
   { cle: "nez", libelle: "Nez" },
   { cle: "visage", libelle: "Visage" },
 ];
+
+/** Nom du personnage en titre principal, avec ses dates : même place sur tous les gabarits. */
+export function Identite({ p }: { p: Personnalite }) {
+  return (
+    <div className="identite">
+      <h3 className={`identite__nom${p.nom.length > 22 ? " identite__nom--long" : p.nom.length > 13 ? " identite__nom--moyen" : ""}`}>{p.nom}</h3>
+      <p className="identite__vie">{p.vie}</p>
+    </div>
+  );
+}

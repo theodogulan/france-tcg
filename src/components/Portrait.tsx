@@ -2,8 +2,9 @@ import { useId } from "react";
 import type { GabaritId } from "../data/personnalites";
 
 /**
- * Portrait stylisé en SVG : médaillon gravé, silhouette générique et initiales.
+ * Portrait stylisé en SVG : médaillon gravé et silhouette générique, en attendant l'illustration du personnage.
  * Aucune ressemblance recherchée et aucun trait physique : seul le costume évoque l'époque du gabarit.
+ * Tant qu'aucune illustration n'est fournie (`src`), l'emplacement l'annonce honnêtement : « Effigie à graver ».
  */
 
 const PARTICULES = new Set(["de", "du", "des", "la", "le", "d'"]);
@@ -22,6 +23,7 @@ export function Portrait({
   gabarit,
   couleur,
   forme = "ovale",
+  src,
   className,
 }: {
   nom: string;
@@ -29,6 +31,8 @@ export function Portrait({
   /** Couleur de fond (versions colorées). Absente : gravure monochrome à l'encre. */
   couleur?: string;
   forme?: "ovale" | "rectangle";
+  /** Illustration finale du personnage (fichier local) : remplace la silhouette. */
+  src?: string;
   className?: string;
 }) {
   const id = useId().replace(/:/g, "");
@@ -36,10 +40,10 @@ export function Portrait({
   const clip = `clip-${id}`;
   const hachures = `hach-${id}`;
   const fond = `fond-${id}`;
-  const texte = initiales(nom);
+  const ombre = `ombre-${id}`;
 
   return (
-    <svg className={className} viewBox="0 0 100 124" role="img" aria-label={`Portrait stylisé, initiales ${texte.split("").join(" ")}`}>
+    <svg className={className} viewBox="0 0 100 124" role="img" aria-label={src ? `Portrait de ${nom}` : `Portrait provisoire de ${nom}, illustration à venir`}>
       <defs>
         <pattern id={hachures} width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
           <line x1="0" y1="0" x2="0" y2="2.6" stroke={encre} strokeWidth="1.1" />
@@ -51,6 +55,9 @@ export function Portrait({
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.7" />
           <stop offset="1" stopColor={couleur ?? "#ffffff"} stopOpacity={couleur ? 1 : 0} />
         </radialGradient>
+        <pattern id={ombre} width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+          <line x1="0" y1="0" x2="0" y2="2" stroke={encre} strokeWidth="0.8" />
+        </pattern>
         <clipPath id={clip}>
           {forme === "ovale" ? <ellipse cx="50" cy="54" rx="44" ry="52" /> : <rect x="4" y="2" width="92" height="104" />}
         </clipPath>
@@ -59,7 +66,16 @@ export function Portrait({
       <g clipPath={`url(#${clip})`}>
         <rect width="100" height="124" fill={couleur ? `url(#${fond})` : "#f6f1e7"} />
         {!couleur && <rect width="100" height="124" fill={`url(#${fond}-lignes)`} />}
-        <Silhouette gabarit={gabarit} remplissage={couleur ? encre : `url(#${hachures})`} contour={encre} />
+        {src ? (
+          <image href={src} x="0" y="0" width="100" height="124" preserveAspectRatio="xMidYMid slice" />
+        ) : (
+          <>
+            <Silhouette gabarit={gabarit} remplissage={couleur ? encre : `url(#${hachures})`} contour={encre} />
+            {/* Contre-hachures du côté de l'ombre : gravure à deux passes. */}
+            <path d="M50 30 C62 30 69 40 68 52 C67 62 60 70 52 72 L52 82 C72 83 86 96 86 124 L58 124 L58 82 L52 82 L52 72 C58 66 62 58 62 50 C62 40 58 34 50 30 Z" fill={`url(#${ombre})`} opacity={couleur ? 0.35 : 0.7} />
+            <ellipse cx="50" cy="54" rx="44" ry="52" fill="none" stroke={encre} strokeWidth="9" opacity="0.1" />
+          </>
+        )}
       </g>
 
       {forme === "ovale" ? (
@@ -71,10 +87,14 @@ export function Portrait({
         <rect x="4" y="2" width="92" height="104" fill="none" stroke={encre} strokeWidth="1.5" />
       )}
 
-      <rect x="26" y="104" width="48" height="17" rx="2" fill="#f6f1e7" stroke={encre} strokeWidth="1.2" />
-      <text x="50" y="117" textAnchor="middle" fontFamily="Spectral, Georgia, serif" fontWeight="900" fontSize="13" letterSpacing="2" fill={encre}>
-        {texte}
-      </text>
+      {!src && (
+        <>
+          <rect x="12" y="105" width="76" height="15" rx="2" fill="#f6f1e7" stroke={encre} strokeWidth="1.1" />
+          <text x="50" y="115.6" textAnchor="middle" fontFamily="Spectral, Georgia, serif" fontStyle="italic" fontWeight="700" fontSize="7.4" letterSpacing="0.6" fill={encre}>
+            Effigie à graver
+          </text>
+        </>
+      )}
     </svg>
   );
 }

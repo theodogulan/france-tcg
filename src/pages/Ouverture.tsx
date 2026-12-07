@@ -5,13 +5,13 @@ import { activerSons, sonDechirure, vibrer } from "../audio/sons";
 import { Particules, type ApiParticules } from "../components/Particules";
 import { Booster, type Lumiere, type PhaseBooster } from "../components/Booster";
 import { demanderInclinaison } from "../components/useReflet";
-import { RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
+import { libelleEtat, RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
 import { nomDe } from "../collections/registre";
 import { LIBELLES_VERSION } from "../game/config";
 import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
 import type { ResultatOuverture } from "../game/store";
-import { magasin, ouvrirBooster, useJeu } from "../state/jeu";
+import { exemplairesPossedes, magasin, ouvrirBooster, useJeu } from "../state/jeu";
 import "../styles/scene.css";
 
 /**
@@ -168,6 +168,10 @@ export function Ouverture() {
   const demo = useJeu((e) => e.demo);
   const restants = plisAOuvrir({ plisDisponibles, prochainPliGratuit, demo }, maintenant);
   const titreCourant = resultat && courant >= 0 ? resultat.titres[courant] : undefined;
+  // Exemplaires possédés au moment où chaque carte du booster est révélée (les cartes identiques qui suivent ne comptent pas encore).
+  const quantites = resultat
+    ? resultat.titres.map((t, i) => exemplairesPossedes(t.personnaliteId, t.version) - resultat.titres.slice(i + 1).filter((u) => u.personnaliteId === t.personnaliteId && u.version === t.version).length)
+    : [];
 
   let consigne: string | null = null;
   if (phase === "attente") consigne = "Glissez le long des pointillés pour ouvrir";
@@ -242,6 +246,7 @@ export function Ouverture() {
               phase={phaseCartes}
               titres={resultat.titres}
               badges={resultat.badges}
+              quantites={quantites}
               courant={phase === "revelation" ? courant : -1}
               dimensions={dimensions}
               particules={particules}
@@ -296,7 +301,7 @@ export function Ouverture() {
 
       <p className="fr-sr-only" aria-live="polite">
         {titreCourant && effetFini
-          ? `${LIBELLES_VERSION[titreCourant.version]} : ${nomDe(titreCourant.personnaliteId)}, ${resultat!.badges[courant] === "nouveau" ? "nouveau" : "doublon"}.`
+          ? `${LIBELLES_VERSION[titreCourant.version]} : ${nomDe(titreCourant.personnaliteId)}, ${libelleEtat(resultat!.badges[courant]!, quantites[courant] ?? 0).toLowerCase()}.`
           : phase === "bilan"
             ? "Bilan du booster."
             : ""}

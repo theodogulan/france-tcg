@@ -30,6 +30,8 @@ export interface Personnalite {
   /** « etranger » : carte d'étranger, pour Missak et Mélinée Manouchian. */
   variante?: "etranger";
   numero: string;
+  /** Illustration finale (SVG ou image locale), à fournir. Absente : emplacement « Effigie à graver ». */
+  portrait?: string;
   etatCivil: {
     nom: string;
     prenoms: string;

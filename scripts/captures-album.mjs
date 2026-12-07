@@ -88,7 +88,7 @@ await attendre(800);
 await capture("8b-fusion-eclat");
 await attendre(1300);
 await capture("8c-fusion-tampon");
-await page.getByRole("button", { name: "Voir le titre" }).click();
+await page.getByRole("button", { name: "Voir la carte" }).click();
 await attendre(500);
 await capture("9-fiche-apres-fusion");
 

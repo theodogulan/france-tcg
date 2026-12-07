@@ -1,6 +1,7 @@
 import { useId, useRef } from "react";
 import "@fontsource/bangers/400.css";
 import { MOTIF_LAURIER } from "../../components/ornements";
+import { Rarete } from "../../components/Rarete";
 import { BANDEAU_DOS, Dos } from "../../components/Titre";
 import { useReflet } from "../../components/useReflet";
 import { LIBELLES_VERSION, type Version } from "../../game/config";
@@ -37,6 +38,8 @@ export interface Heros {
   couleur: string;
   numero: string;
   blagueMrz: string;
+  /** Illustration finale (fichier local), à fournir. Absente : emplacement « Portrait à dessiner ». */
+  portrait?: string;
 }
 
 export const BANDEAU_BD = "Document fictif · Collection Héros de BD";
@@ -103,8 +106,11 @@ export function CarteHeros({
         )}
 
         <footer className="titre__pied ch__pied">
-          <span className="titre__numero">{h.numero}</span>
-          <span className="titre__delivrance">{mini ? "Bureau des bulles" : `Délivré par le Bureau des bulles en ${h.premiereApparition}`}</span>
+          <div className="titre__pied-ligne">
+            <span className="titre__numero">{h.numero}</span>
+            <Rarete version={version} />
+          </div>
+          {!mini && <span className="titre__delivrance">Délivré par le Bureau des bulles en {h.premiereApparition}</span>}
         </footer>
 
         {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
@@ -125,9 +131,8 @@ function Entete({ sousTitre }: { sousTitre: string }) {
       <span className="ch__logo" aria-hidden="true">
         <BulleLogo />
       </span>
-      <span className="ch__titres">
-        <span className="ch__titre">Carte d'identité</span>
-        <span className="ch__sous-titre">{sousTitre}</span>
+      <span className="ch__kicker">
+        Carte d'identité · {sousTitre}
       </span>
     </header>
   );
@@ -136,32 +141,20 @@ function Entete({ sousTitre }: { sousTitre: string }) {
 function RectoHeros({ h, version, mini }: { h: Heros; version: Version; mini: boolean }) {
   return (
     <div className="ch__corps">
-      <Entete sousTitre="de héros de bande dessinée" />
-      <div className="ch__haut">
-        <div className="ch__photo">
-          <PortraitHeros initiales={initiales(h.nom)} couleur={version === "commune" ? undefined : h.couleur} />
-        </div>
-        <div className="ch__identite">
-          <Champ libelle="Nom">
-            <span className="ch__nom">{h.nom}</span>
-          </Champ>
-          {!mini && (
-            <>
-              {h.etatCivil ? <Champ libelle="État civil">{h.etatCivil}</Champ> : null}
-              <Champ libelle="Créé par">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
-              <Champ libelle="Genre, 1re apparition">
-                {h.genre}, {h.premiereApparition}
-              </Champ>
-            </>
-          )}
-        </div>
+      <Entete sousTitre="héros de BD" />
+      <div className="ch__photo">
+        <PortraitHeros couleur={version === "commune" ? undefined : h.couleur} src={h.portrait} nom={h.nom} />
       </div>
+      <h3 className={`ch__nom${h.nom.length > 17 ? " ch__nom--long" : ""}`}>{h.nom}</h3>
       {!mini && (
         <>
+          <p className="ch__reperes">
+            <span className="ch__repere">{h.genre}</span>
+            <span className="ch__repere">1re apparition {h.premiereApparition}</span>
+          </p>
           <div className="ch__champs">
-            <Champ libelle="Origine">{h.origine}</Champ>
+            <Champ libelle="Créateur">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
             <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
-            <Champ libelle="Atout">{h.atout}</Champ>
           </div>
           <p className="ch__devise">
             <span>{h.devise}</span>
@@ -179,7 +172,7 @@ function VersoHeros({ h }: { h: Heros }) {
       <Entete sousTitre="Dossier du personnage" />
       {h.statut === "domaine-public" ? (
         <div className="ch__champs">
-          <Champ libelle="Créé par">{h.createur}</Champ>
+          <Champ libelle="Créateur">{h.createur}</Champ>
           <Champ libelle="Première publication">
             {h.premierePublication}, {h.premiereApparition}
           </Champ>
@@ -189,20 +182,15 @@ function VersoHeros({ h }: { h: Heros }) {
         </div>
       ) : (
         <div className="ch__champs">
-          <Champ libelle="Créé par">Inventé pour la maquette</Champ>
+          <Champ libelle="Créateur">Inventé pour la maquette</Champ>
           <Champ libelle="Genre">{h.genre}</Champ>
           <Champ libelle="Origine">{h.origine}</Champ>
           <p className="ch__note">Ce héros n'existe dans aucune série : son nom, sa carte et ses aventures ont été imaginés pour la démonstration.</p>
         </div>
       )}
-      <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit.</p>
+      <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit. La devise de la carte est imaginée pour le jeu.</p>
     </div>
   );
-}
-
-function initiales(nom: string): string {
-  const mots = nom.split(/\s+/).filter((m) => !["le", "la", "les", "de"].includes(m.toLowerCase()));
-  return mots.map((m) => m[0]).join("").slice(0, 2).toUpperCase();
 }
 
 function Champ({ libelle, children }: { libelle: string; children: React.ReactNode }) {
@@ -226,15 +214,21 @@ function BulleLogo() {
   );
 }
 
-/** Portrait générique de personnage (pas de ressemblance), fond tramé façon BD et initiales. */
-function PortraitHeros({ initiales, couleur }: { initiales: string; couleur?: string }) {
+/**
+ * Portrait générique de personnage (pas de ressemblance), fond tramé façon BD, en attendant l'illustration.
+ * Tant qu'aucune illustration n'est fournie (`src`), l'emplacement l'annonce : « Portrait à dessiner ».
+ */
+function PortraitHeros({ couleur, src, nom }: { couleur?: string; src?: string; nom: string }) {
   const id = useId().replace(/:/g, "");
   const encre = "#1e1e2f";
   return (
-    <svg viewBox="0 0 100 120" aria-hidden="true">
+    <svg viewBox="0 0 100 120" role="img" aria-label={src ? `Portrait de ${nom}` : `Portrait provisoire de ${nom}, illustration à venir`}>
       <defs>
         <pattern id={`trame-${id}`} width="6" height="6" patternUnits="userSpaceOnUse">
           <circle cx="3" cy="3" r="1.4" fill={encre} opacity="0.18" />
+        </pattern>
+        <pattern id={`hach-${id}`} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="3" stroke="#fff" strokeWidth="0.7" opacity="0.28" />
         </pattern>
         <clipPath id={`cadre-${id}`}>
           <rect x="2" y="2" width="96" height="116" rx="10" />
@@ -243,15 +237,27 @@ function PortraitHeros({ initiales, couleur }: { initiales: string; couleur?: st
       <g clipPath={`url(#cadre-${id})`}>
         <rect width="100" height="120" fill={couleur ?? "#f6f1e7"} opacity={couleur ? 0.55 : 1} />
         <rect width="100" height="120" fill={`url(#trame-${id})`} />
-        <path d="M12 120 C12 92 30 80 50 80 C70 80 88 92 88 120 Z" fill={encre} />
-        <rect x="43" y="64" width="14" height="18" fill={encre} />
-        <ellipse cx="50" cy="48" rx="18" ry="21" fill={encre} />
-        <ellipse cx="44" cy="44" rx="4" ry="5" fill="#fff" opacity="0.18" />
+        {src ? (
+          <image href={src} x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMid slice" />
+        ) : (
+          <>
+            <path d="M12 120 C12 92 30 80 50 80 C70 80 88 92 88 120 Z" fill={encre} />
+            <rect x="43" y="64" width="14" height="18" fill={encre} />
+            <ellipse cx="50" cy="48" rx="18" ry="21" fill={encre} />
+            <ellipse cx="44" cy="44" rx="4" ry="5" fill="#fff" opacity="0.18" />
+            <path d="M50 27 C62 27 69 38 68 50 C67 60 60 68 52 69 L52 80 C72 82 88 94 88 120 L60 120 L60 82 L52 82 Z" fill={`url(#hach-${id})`} />
+          </>
+        )}
       </g>
       <rect x="2" y="2" width="96" height="116" rx="10" fill="none" stroke={encre} strokeWidth="2.5" />
-      <text x="50" y="112" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="16" letterSpacing="2" fill="#fff">
-        {initiales}
-      </text>
+      {!src && (
+        <g>
+          <rect x="12" y="99" width="76" height="14" rx="7" fill="#fff" stroke={encre} strokeWidth="1.6" />
+          <text x="50" y="109" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="8.4" letterSpacing="0.5" fill={encre}>
+            Portrait à dessiner
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

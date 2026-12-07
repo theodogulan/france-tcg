@@ -1,13 +1,14 @@
 /*
  * Carte d'identité imaginaire de héros de BD : allure de titre moderne, sans imitation d'un titre réel.
- * Fond clair à trame de points (clin d'œil à l'impression BD), photo arrondie, champs alignés.
+ * Fond clair à trame de points (clin d'œil à l'impression BD), portrait arrondi, nom en lettres de bande dessinée.
+ * Mêmes repères que la collection Panthéon : mention du document, portrait, nom, informations, identifiant et rareté.
  */
 
 .ch {
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background:
-    radial-gradient(circle, rgba(30, 30, 47, 0.07) 0.35cqw, transparent 0.4cqw) 0 0 / 2.6cqw 2.6cqw,
-    linear-gradient(165deg, #fdfcf8 30%, color-mix(in srgb, var(--accent) 16%, #fdfcf8));
+    radial-gradient(circle, rgba(30, 30, 47, 0.045) 0.35cqw, transparent 0.4cqw) 0 0 / 2.6cqw 2.6cqw,
+    linear-gradient(165deg, #fdfcf8 30%, color-mix(in srgb, var(--accent) 14%, #fdfcf8));
 }
 
 .ch__corps {
@@ -16,21 +17,23 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 2cqw;
-  padding: 2.6cqw 4cqw 2.4cqw;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 2.6cqw 5cqw 2cqw;
 }
 
 .ch__entete {
   display: flex;
   align-items: center;
-  gap: 2.4cqw;
-  padding-bottom: 1.6cqw;
+  gap: 2cqw;
+  width: 100%;
+  padding-bottom: 1.4cqw;
   border-bottom: 0.5cqw solid var(--accent);
 }
 
 .ch__logo {
   flex: none;
-  width: 11cqw;
+  width: 8cqw;
 }
 
 .ch__logo svg {
@@ -38,37 +41,18 @@
   width: 100%;
 }
 
-.ch__titres {
-  display: flex;
-  flex-direction: column;
-}
-
-.ch__titre {
-  font-family: Bangers, Impact, sans-serif;
-  font-size: 8.4cqw;
-  line-height: 1;
-  letter-spacing: 0.05em;
+/* Mention du type de document : secondaire, dans la police de lecture. */
+.ch__kicker {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 3.2cqw;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.titre--legendaire .ch__titre {
-  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.ch__sous-titre {
-  font-family: var(--sans);
-  font-size: 3cqw;
-  letter-spacing: 0.02em;
-}
-
-.ch__haut {
-  display: grid;
-  grid-template-columns: 32cqw 1fr;
-  gap: 3cqw;
-  align-items: start;
+.ch__photo {
+  flex: none;
+  width: 36cqw;
 }
 
 .ch__photo svg {
@@ -77,56 +61,93 @@
   filter: drop-shadow(0.6cqw 0.8cqw 0 rgba(30, 30, 47, 0.25));
 }
 
-.ch__identite,
+/* Le nom, en lettres de BD, domine la carte. */
+.ch__nom {
+  margin: 0;
+  max-width: 100%;
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 10.6cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.ch__nom--long {
+  font-size: 8.4cqw;
+}
+
+.titre--legendaire .ch__nom {
+  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ch__reperes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2cqw;
+  margin: 0;
+}
+
+.ch__repere {
+  padding: 0.5cqw 2.4cqw;
+  border: 0.4cqw solid color-mix(in srgb, var(--accent) 60%, #1e1e2f);
+  border-radius: 3cqw;
+  background: #fff;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 3.1cqw;
+  line-height: 1.3;
+}
+
 .ch__champs {
   display: flex;
   flex-direction: column;
   gap: 1.1cqw;
+  width: 100%;
 }
 
 .ch__champ {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 27cqw 1fr;
+  column-gap: 2cqw;
+  align-items: baseline;
 }
 
 .ch__libelle {
   font-family: var(--sans);
   font-weight: 700;
   font-size: 2.5cqw;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent) 70%, #1e1e2f);
+  color: color-mix(in srgb, var(--accent) 65%, #1e1e2f);
 }
 
 .ch__valeur {
-  font-family: "Courier Prime", "Courier New", monospace;
-  font-weight: 700;
-  font-size: 3.5cqw;
-  line-height: 1.2;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 3.6cqw;
+  line-height: 1.22;
 }
 
-.ch__nom {
-  display: block;
-  padding-top: 1cqw;
-  font-family: Bangers, Impact, sans-serif;
-  font-weight: 400;
-  font-size: 6.4cqw;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
+/* La bulle apporte la touche de personnalité. */
 .ch__devise {
   position: relative;
-  margin: auto 0 2.4cqw;
-  padding: 1.4cqw 3cqw;
+  margin: auto 0 3.6cqw;
+  padding: 1.3cqw 3cqw;
   border: 0.5cqw solid #1e1e2f;
   border-radius: 4cqw;
   background: #fff;
   font-family: var(--sans);
   font-style: italic;
   font-weight: 600;
-  font-size: 3.4cqw;
+  font-size: 3.5cqw;
   line-height: 1.25;
   text-align: center;
 }
@@ -145,29 +166,27 @@
 }
 
 .ch__pied {
+  padding-top: 1.2cqw;
+  padding-bottom: 1.6cqw;
   background: color-mix(in srgb, var(--accent) 10%, #ffffff);
 }
 
-/* Bande humoristique façon MRZ : deux lignes de 28 caractères, hors de tout format officiel. */
+/* Bande humoristique façon MRZ : discrète, deux lignes de 28 caractères, hors de tout format officiel. */
 .ch__mrz {
   flex: none;
   display: flex;
   flex-direction: column;
-  padding: 1.4cqw 3cqw 1.2cqw;
-  border-top: 0.3cqw dashed rgba(30, 30, 47, 0.35);
-  background: rgba(255, 255, 255, 0.65);
+  align-items: center;
+  padding: 1cqw 3cqw 0.9cqw;
+  border-top: 0.3cqw dashed rgba(30, 30, 47, 0.3);
+  background: rgba(255, 255, 255, 0.55);
   font-family: "Courier Prime", "Courier New", monospace;
   font-weight: 700;
-  font-size: 4.6cqw;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  font-size: 3.5cqw;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   white-space: pre;
-  color: #2b2b3a;
-}
-
-.ch__pied {
-  padding-top: 1.2cqw;
-  padding-bottom: 1.6cqw;
+  color: rgba(43, 43, 58, 0.75);
 }
 
 /* ---------- Verso ---------- */
@@ -191,41 +210,27 @@
 
 /* ---------- Miniature ---------- */
 
-.ch--mini .ch__haut {
-  grid-template-columns: 1fr;
-  justify-items: center;
-  text-align: center;
+.ch--mini .ch__corps {
+  justify-content: center;
   gap: 2cqw;
 }
 
-.ch--mini .ch__corps {
-  gap: 1.6cqw;
-  padding-top: 2cqw;
-}
-
 .ch--mini .ch__photo {
-  width: 44cqw;
-}
-
-.ch--mini .ch__identite .ch__libelle {
-  display: none;
+  width: 54cqw;
 }
 
 .ch--mini .ch__nom {
-  padding-top: 0;
-  font-size: 9cqw;
-  line-height: 1;
+  font-size: 12cqw;
 }
 
-.ch--mini .ch__entete .ch__sous-titre {
-  display: none;
+.ch--mini .ch__nom--long {
+  font-size: 9.4cqw;
 }
 
-.ch--mini .ch__titre {
-  font-size: 9cqw;
+.ch--mini .ch__kicker {
+  font-size: 5.2cqw;
 }
 
 .ch--mini .ch__logo {
-  width: 14cqw;
+  width: 11cqw;
 }
-

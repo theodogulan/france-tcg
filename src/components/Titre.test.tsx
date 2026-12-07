@@ -1,3 +1,4 @@
+import { LIBELLES_VERSION } from "../game/config";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -35,13 +36,13 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     }
   }
 
-  it("garde en miniature le bandeau, le numéro et la délivrance, sans élément interdit", () => {
+  it("garde en miniature le bandeau, le numéro et la rareté, sans élément interdit", () => {
     for (const p of PERSONNALITES) {
       for (const version of VERSIONS) {
         const texte = sansBalises(renderToStaticMarkup(<Titre p={p} version={version} miniature />)).replace(/\s+/g, " ");
         expect(texte).toContain("Document fictif Collection Panthéon");
         expect(texte).toContain(p.numero);
-        expect(texte).toContain("Délivré par le Panthéon");
+        expect(texte).toContain(LIBELLES_VERSION[version]);
         for (const [nom, motif] of INTERDITS) expect(texte, nom).not.toMatch(motif);
       }
     }
@@ -57,10 +58,10 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     expect(sansBalises(renderToStaticMarkup(<Titre p={PERSONNALITES[0]!} version="commune" face="dos" />))).toContain(BANDEAU_DOS);
   });
 
-  it("n'affiche aucun trait de signalement inventé", () => {
+  it("n'affiche qu'une seule mention de signalement, jamais inventée", () => {
     const hugo = PERSONNALITES.find((p) => p.id === "victor-hugo")!;
     const texte = sansBalises(renderToStaticMarkup(<Titre p={hugo} version="illustree" />));
-    expect(texte.match(/non renseigné/g)?.length).toBe(6);
+    expect(texte.match(/non renseigné/g)?.length).toBe(1);
   });
 });
 

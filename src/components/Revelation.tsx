@@ -64,6 +64,8 @@ interface PropsRevelation {
   phase: PhaseCartes;
   titres: TitreTire[];
   badges: Badge[];
+  /** Exemplaires possédés de chaque carte du booster, au moment où elle est révélée. */
+  quantites: number[];
   /** Index du titre au centre (-1 : aucun). Les titres d'index inférieur sont déjà révélés. */
   courant: number;
   dimensions: Dimensions;
@@ -76,7 +78,13 @@ interface PropsRevelation {
   onRange: () => void;
 }
 
-export function Revelation({ phase, titres, badges, courant, dimensions: d, particules, cibleAlbum, onEffetTermine, onRange }: PropsRevelation) {
+/** État de la carte pour le joueur (jamais sur la carte elle-même). */
+export function libelleEtat(badge: Badge, quantite: number): string {
+  if (badge === "nouveau") return "Nouvelle carte";
+  return quantite > 1 ? `Déjà obtenue · ×${quantite}` : "Déjà obtenue";
+}
+
+export function Revelation({ phase, titres, badges, quantites, courant, dimensions: d, particules, cibleAlbum, onEffetTermine, onRange }: PropsRevelation) {
   const reduit = useReducedMotion() ?? false;
   const [effet, setEffet] = useState<{ index: number; etape: "approche" | "retourne" | "fini" } | null>(null);
   // Les rectos, lourds à construire, ne sont montés qu'une fois les titres posés en éventail, un par un,
@@ -237,8 +245,7 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
 
             {auCentre && effetEnCours === "fini" && (
               <motion.div className="carte__etiquettes" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-                <span className={`etiquette etiquette--${badges[i]}`}>{badges[i] === "nouveau" ? "Nouveau" : "Doublon"}</span>
-                <span className={`etiquette etiquette--version etiquette--${t.version}`}>{LIBELLES_VERSION[t.version]}</span>
+                <span className={`etiquette etiquette--${badges[i]}`}>{libelleEtat(badges[i]!, quantites[i] ?? 0)}</span>
               </motion.div>
             )}
           </motion.div>
@@ -257,7 +264,7 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 + i * 0.08 }}
             >
-              <span className={`etiquette etiquette--${badges[i]}`}>{badges[i] === "nouveau" ? "Nouveau" : "Doublon"}</span>
+              <span className={`etiquette etiquette--${badges[i]}`}>{libelleEtat(badges[i]!, quantites[i] ?? 0)}</span>
               <span className="bilan__version">{LIBELLES_VERSION[t.version]}</span>
             </motion.div>
           );

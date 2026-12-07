@@ -1,5 +1,6 @@
 import { useStore } from "zustand";
 import { collectionActive, COLLECTIONS, definirCollection, type CollectionId } from "../collections/registre";
+import type { Version } from "../game/config";
 import { creerMagasin, type EtatJeu, type ResultatOuverture } from "../game/store";
 
 /**
@@ -45,4 +46,10 @@ export function ouvrirBooster(): ResultatOuverture {
     return magasin.getState().ouvrirPli({ ids: COLLECTIONS.bd.ids, recevoir: (titres) => magasinDe("bd").getState().recevoirTitres(titres) });
   }
   return magasin.getState().ouvrirPli();
+}
+
+/** Exemplaires possédés d'une carte dans cette version, dans la partie de la collection qui la contient. */
+export function exemplairesPossedes(id: string, version: Version): number {
+  const c = (Object.keys(COLLECTIONS) as CollectionId[]).find((cid) => COLLECTIONS[cid].ids.includes(id));
+  return c ? (etatCollection(c).collection[id]?.[version] ?? 0) : 0;
 }

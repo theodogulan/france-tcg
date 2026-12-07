@@ -88,10 +88,11 @@
   color: var(--or);
 }
 
+
 .scene__bouton-rond:focus-visible,
 .scene__bouton:focus-visible,
 .scene__passer:focus-visible,
-.pli__sceau:focus-visible,
+.booster__bande:focus-visible,
 .scene__toucher:focus-visible {
   outline: 2px solid var(--or);
   outline-offset: 3px;
@@ -164,19 +165,6 @@
   background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55), transparent 70%);
 }
 
-.pli__dos {
-  z-index: 1;
-  border-radius: 4px;
-  background: #e4d6b5;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-.pli__dos-interieur {
-  position: absolute;
-  inset: 4% 3% 0;
-  background: linear-gradient(180deg, #cdbb93, #e4d6b5 40%);
-}
-
 .pli__lumiere {
   position: absolute;
   z-index: 1;
@@ -196,148 +184,8 @@
   background: radial-gradient(circle closest-side, rgba(255, 243, 176, 1), rgba(201, 162, 39, 0.55) 40%, transparent 100%);
 }
 
-.pli__rabat-porteur {
-  perspective: 900px;
-}
-
-.pli__rabat {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 64%;
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.18));
-}
-
-.pli__rabat svg,
-.pli__avant svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.pli__avant {
-  z-index: 3;
-}
-
-.pli__mention {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 5%;
-  font-style: italic;
-  font-size: calc(var(--largeur-pli) * 0.038);
-  line-height: 1.25;
-  text-align: center;
-  color: #5a4630;
-}
-
-.pli__mention span {
-  color: var(--cire);
-}
-
-.pli__sceau-porteur {
-  z-index: 5;
-  pointer-events: none;
-}
-
-.pli__sceau {
-  pointer-events: auto;
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: 24%;
-  aspect-ratio: 1;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  translate: -50% -50%;
-  touch-action: none;
-  cursor: pointer;
-  -webkit-touch-callout: none;
-}
-
-.pli__sceau:disabled {
-  cursor: default;
-}
-
-.pli__cire {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #d8344f, var(--cire) 55%, #7d0a1f);
-  box-shadow: 0 3px 6px rgba(60, 10, 20, 0.5), inset 0 -3px 6px rgba(0, 0, 0, 0.3);
-}
-
-.pli__cire svg {
-  position: absolute;
-  inset: 12%;
-}
-
-.pli__scintille {
-  position: absolute;
-  inset: -20%;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
-  transform: translateX(-120%);
-}
-
-.pli--attente .pli__scintille {
-  animation: sceau-scintille 2.6s ease-in-out infinite 0.8s;
-}
-
-@keyframes sceau-scintille {
-  0%,
-  55% {
-    transform: translateX(-120%);
-  }
-  85%,
-  100% {
-    transform: translateX(120%);
-  }
-}
 
 /* Jauge circulaire : 30 graduations qui s'allument une à une (opacité seulement). */
-.pli__jauge {
-  position: absolute;
-  inset: -28%;
-}
-
-.pli__graduation {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 5%;
-  height: 50%;
-  margin-left: -2.5%;
-  transform-origin: 50% 100%;
-  transform: rotate(calc(var(--i) * 12deg));
-}
-
-.pli__graduation::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 22%;
-  border-radius: 99px;
-  background: var(--or);
-  box-shadow: 0 0 6px rgba(201, 162, 39, 0.8);
-  opacity: clamp(0, calc(var(--p) * 30 - var(--i)), 1);
-}
-
-.pli--attente .pli__jauge {
-  opacity: 1;
-}
-
-.pli:not(.pli--attente) .pli__jauge {
-  opacity: 0;
-}
 
 /* ---------- Titres (révélation) ---------- */
 
@@ -668,16 +516,281 @@
   margin-top: 12px;
 }
 
+/* ---------- Le booster ---------- */
+
+.booster {
+  --fond-1: #16205c;
+  --fond-2: #2a3a9c;
+  --fond-3: #0d1440;
+  --liseré: #e8c95a;
+  --texte: #f7ecc4;
+}
+
+.booster--bd {
+  --fond-1: #c8281c;
+  --fond-2: #ef5a2b;
+  --fond-3: #8e1610;
+  --liseré: #ffd23f;
+  --texte: #fff7d6;
+}
+
+.booster__corps {
+  z-index: 3;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.5));
+}
+
+.booster__bande-porteur {
+  z-index: 4;
+}
+
+/* Feuille métallisée commune au corps et à la bande : même dégradé, recalé sur la hauteur totale. */
+.booster__feuille {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.18) 45%, transparent 60%) 0 0 / var(--l) var(--h),
+    linear-gradient(165deg, var(--fond-2), var(--fond-1) 45%, var(--fond-3)) 0 0 / var(--l) var(--h);
+}
+
+.booster--bd .booster__feuille {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.6px, transparent 2px) 0 0 / 11px 11px,
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.2) 45%, transparent 60%) 0 0 / var(--l) var(--h),
+    linear-gradient(165deg, var(--fond-2), var(--fond-1) 45%, var(--fond-3)) 0 0 / var(--l) var(--h);
+}
+
+.booster__feuille--corps {
+  border-radius: 0 0 6px 6px;
+  background-position: 0 calc(-1 * var(--bande)), 0 calc(-1 * var(--bande)), 0 calc(-1 * var(--bande));
+}
+
+.booster__feuille--bande {
+  border-radius: 6px 6px 0 0;
+}
+
+/* Sertissage : bords pincés et striés du sachet. */
+.booster__sertissage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 2px, rgba(255, 255, 255, 0.14) 2px 4px),
+    linear-gradient(var(--fond-3), var(--fond-3));
+}
+
+.booster__sertissage--haut {
+  top: 0;
+}
+
+.booster__sertissage--bas {
+  bottom: 0;
+}
+
+.booster__reflet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.booster--attente .booster__reflet {
+  animation: booster-reflet 3.4s ease-in-out infinite 0.6s;
+}
+
+@keyframes booster-reflet {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.booster__visuel {
+  position: absolute;
+  inset: 8% 8% 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--texte);
+}
+
+.booster__marque {
+  padding: 2px 10px;
+  border: 1.5px solid var(--liseré);
+  border-radius: 999px;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: calc(var(--l) * 0.06);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.booster__embleme {
+  width: 56%;
+  margin-top: 10%;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3));
+}
+
+.booster__embleme svg {
+  display: block;
+  width: 100%;
+}
+
+.booster__collection {
+  margin-top: 6%;
+  font-family: Spectral, Georgia, serif;
+  font-weight: 800;
+  font-size: calc(var(--l) * 0.13);
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.booster--bd .booster__collection {
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  font-size: calc(var(--l) * 0.15);
+  letter-spacing: 0.04em;
+  text-shadow: 3px 3px 0 #1e1e2f;
+}
+
+.booster__contenu {
+  margin-top: auto;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: calc(var(--l) * 0.055);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--liseré);
+}
+
+.booster__mention {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-size: calc(var(--l) * 0.045);
+  opacity: 0.85;
+}
+
+/* Bande à déchirer. */
+.booster__bande {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  transform-origin: 100% 100%;
+}
+
+.booster__bande:disabled {
+  cursor: default;
+}
+
+/* Pendant le geste, la bande se soulève depuis le bord droit. */
+.booster--tension .booster__bande .booster__feuille--bande,
+.booster--tension .booster__pointilles {
+  transform: translateY(calc(var(--p) * -5px)) rotate(calc(var(--p) * -4deg));
+  transform-origin: 100% 100%;
+}
+
+.booster__pointilles {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.75);
+}
+
+/* La déchirure avance avec le doigt, de gauche à droite. */
+.booster__dechirure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 6px;
+  background: #fffdf3;
+  clip-path: polygon(0 40%, 3% 0, 6% 60%, 9% 10%, 12% 70%, 15% 20%, 18% 80%, 21% 10%, 24% 60%, 27% 0, 30% 70%, 33% 20%, 36% 80%, 39% 10%, 42% 60%, 45% 0, 48% 70%, 51% 20%, 54% 80%, 57% 10%, 60% 60%, 63% 0, 66% 70%, 69% 20%, 72% 80%, 75% 10%, 78% 60%, 81% 0, 84% 70%, 87% 20%, 90% 80%, 93% 10%, 96% 60%, 100% 30%, 100% 100%, 0 100%);
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+.booster__encoche {
+  position: absolute;
+  left: -1px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: #1e1e2f;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.booster__indice {
+  position: absolute;
+  left: 8%;
+  bottom: 50%;
+  width: 22px;
+  translate: 0 50%;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.booster__indice svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.booster--attente:not(.booster--tension) .booster__indice {
+  animation: booster-indice 2s ease-in-out infinite 0.8s;
+}
+
+@keyframes booster-indice {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(var(--l) * 0.7));
+    opacity: 0;
+  }
+}
+
 /* ---------- Mouvement réduit : fondus simples, sans tremblement ni particules ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .pli--attente .pli-partie,
   .pli--attente .pli__ombre,
   .pli--tension .pli-partie,
-  .pli--attente .pli__scintille,
+  .booster--attente .booster__reflet,
+  .booster--attente:not(.booster--tension) .booster__indice,
   .scene__rayons,
   .scene__consigne,
   .carte__balayage::before {
     animation: none;
+  }
+  .booster--attente .booster__indice {
+    opacity: 1;
   }
 }

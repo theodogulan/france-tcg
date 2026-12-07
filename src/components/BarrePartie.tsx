@@ -4,7 +4,7 @@ import { plisAOuvrir } from "../game/store";
 import { useMaintenant } from "../lib/temps";
 import { magasin, useJeu } from "../state/jeu";
 
-/** Compteurs de la partie sous l'en-tête DSFR : plis à ouvrir, tampons, et le bouton Son. */
+/** Compteurs de la partie sous l'en-tête DSFR : boosters à ouvrir, tampons, et le bouton Son. */
 export function BarrePartie() {
   const maintenant = useMaintenant(5000);
   const tampons = useJeu((e) => e.tampons);
@@ -18,10 +18,10 @@ export function BarrePartie() {
   return (
     <div className="barre-partie">
       <div className="fr-container barre-partie__contenu">
-        <Link to="/ouverture" className="barre-partie__compteur" title="Ouvrir un pli">
-          <span className="fr-icon-mail-line fr-icon--sm" aria-hidden="true" />
+        <Link to="/ouverture" className="barre-partie__compteur" title="Ouvrir un booster">
+          <span className="fr-icon-stack-line fr-icon--sm" aria-hidden="true" />
           <span>
-            <strong>{plis === Infinity ? "∞" : plis}</strong> {plis > 1 ? "plis" : "pli"}
+            <strong>{plis === Infinity ? "∞" : plis}</strong> {plis > 1 ? "boosters" : "booster"}
           </span>
         </Link>
         <span className="barre-partie__compteur">

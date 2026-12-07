@@ -1,12 +1,12 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { activerSons, sonCire, vibrer } from "../audio/sons";
+import { activerSons, sonDechirure, vibrer } from "../audio/sons";
 import { Particules, type ApiParticules } from "../components/Particules";
-import { Pli, type Lumiere, type PhasePli } from "../components/Pli";
+import { Booster, type Lumiere, type PhaseBooster } from "../components/Booster";
 import { demanderInclinaison } from "../components/useReflet";
 import { RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
-import { nomDe } from "../collections/registre";
+import { nomDe, useCollection } from "../collections/registre";
 import { LIBELLES_VERSION } from "../game/config";
 import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
@@ -49,6 +49,7 @@ function formaterDuree(ms: number): string {
 
 export function Ouverture() {
   const naviguer = useNavigate();
+  const collection = useCollection();
   const reduit = useReducedMotion() ?? false;
   const sons = useJeu((e) => e.sons);
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
@@ -121,9 +122,9 @@ export function Ouverture() {
     setResultat(r);
     setPhase("rupture");
     setFlash((n) => n + 1);
-    sonCire();
-    vibrer(40);
-    if (!reduit) particules.current?.eclats(centre.x, centre.y);
+    sonDechirure();
+    vibrer([20, 30, 40]);
+    if (!reduit) particules.current?.eclats(centre.x, centre.y, collection.id === "bd" ? ["#ef5a2b", "#ffd23f", "#fff7d6"] : ["#2a3a9c", "#e8c95a", "#f7ecc4"]);
     plus(DUREES.rupture, () => setPhase("ouverture"));
     plus(DUREES.rupture + DUREES.ouverture, () => setPhase("eventail"));
     plus(DUREES.rupture + DUREES.ouverture + DUREES.eventail, () => setPhase("revelation"));
@@ -160,7 +161,7 @@ export function Ouverture() {
 
   const surEffetTermine = useCallback(() => setEffetFini(true), []);
 
-  const phasePli: PhasePli =
+  const phasePli: PhaseBooster =
     phase === "entree" || phase === "attente" || phase === "rupture" || phase === "ouverture" || phase === "eventail" ? phase : "fini";
   const phaseCartes: PhaseCartes =
     phase === "rupture" ? "cache" : phase === "ouverture" || phase === "eventail" || phase === "revelation" || phase === "bilan" || phase === "rangement" ? phase : "cache";
@@ -170,10 +171,10 @@ export function Ouverture() {
   const titreCourant = resultat && courant >= 0 ? resultat.titres[courant] : undefined;
 
   let consigne: string | null = null;
-  if (phase === "attente") consigne = "Maintenez pour briser le sceau";
+  if (phase === "attente") consigne = "Glissez le long des pointillés pour ouvrir";
   else if (phase === "revelation" && resultat) {
-    if (courant < 0) consigne = "Touchez pour révéler le premier titre";
-    else if (effetFini) consigne = courant >= resultat.titres.length - 1 ? "Touchez pour voir le bilan" : "Touchez pour révéler le titre suivant";
+    if (courant < 0) consigne = "Touchez pour révéler la première carte";
+    else if (effetFini) consigne = courant >= resultat.titres.length - 1 ? "Touchez pour voir le bilan" : "Touchez pour révéler la carte suivante";
   }
 
   return (
@@ -219,9 +220,9 @@ export function Ouverture() {
 
       {phase === "vide" ? (
         <div className="scene__vide">
-          <h1 className="scene__titre">Aucun pli à ouvrir</h1>
-          <p className="scene__note">Prochain pli gratuit dans {formaterDuree(prochainPliGratuit - maintenant)}.</p>
-          <p className="scene__note">Réussissez un quiz pour gagner un pli tout de suite.</p>
+          <h1 className="scene__titre">Aucun booster à ouvrir</h1>
+          <p className="scene__note">Prochain booster gratuit dans {formaterDuree(prochainPliGratuit - maintenant)}.</p>
+          <p className="scene__note">Réussissez un quiz pour gagner un booster tout de suite.</p>
           <div className="scene__actions">
             <Link to="/quiz" className="scene__bouton scene__bouton--principal">Lancer un quiz</Link>
             <Link to="/" className="scene__bouton">Revenir à l'accueil</Link>
@@ -230,7 +231,7 @@ export function Ouverture() {
       ) : (
         <div className="scene__centre">
           {phasePli !== "fini" && (
-            <Pli key={tirage} phase={phasePli} largeur={dimensions.largeurPli} lumiere={lumiere} onRupture={surRupture} onAppui={() => {
+            <Booster key={tirage} phase={phasePli} largeur={dimensions.largeurPli} lumiere={lumiere} onRupture={surRupture} onAppui={() => {
                 activerSons(sons);
                 // iPhone : l'inclinaison du téléphone (reflet Holographique) s'autorise sur un geste.
                 void demanderInclinaison();
@@ -280,10 +281,10 @@ export function Ouverture() {
           </button>
           {restants > 0 ? (
             <button type="button" className="scene__bouton" onClick={autrePli}>
-              Ouvrir un autre pli{restants === Infinity ? "" : ` (${restants})`}
+              Ouvrir un autre booster{restants === Infinity ? "" : ` (${restants})`}
             </button>
           ) : (
-            <p className="scene__note">Prochain pli gratuit dans {formaterDuree(prochainPliGratuit - maintenant)}</p>
+            <p className="scene__note">Prochain booster gratuit dans {formaterDuree(prochainPliGratuit - maintenant)}</p>
           )}
         </motion.div>
       )}
@@ -298,7 +299,7 @@ export function Ouverture() {
         {titreCourant && effetFini
           ? `${LIBELLES_VERSION[titreCourant.version]} : ${nomDe(titreCourant.personnaliteId)}, ${resultat!.badges[courant] === "nouveau" ? "nouveau" : "doublon"}.`
           : phase === "bilan"
-            ? "Bilan du pli."
+            ? "Bilan du booster."
             : ""}
       </p>
 

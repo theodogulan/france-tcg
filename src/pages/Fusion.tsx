@@ -56,7 +56,7 @@ export function Fusion() {
       ) : (
         <>
           <p className="fr-text--lead">
-            {DOUBLONS_PAR_FUSION} doublons <strong>{LIBELLES_VERSION[version]}</strong> de {p.nom} deviennent un titre{" "}
+            {DOUBLONS_PAR_FUSION} doublons <strong>{LIBELLES_VERSION[version]}</strong> de {p.nom} deviennent une carte{" "}
             <strong>{LIBELLES_VERSION[superieure]}</strong>. Vous gardez votre premier exemplaire {LIBELLES_VERSION[version]}.
           </p>
           <div className="fusion__recapitulatif" aria-hidden="true">
@@ -174,7 +174,7 @@ function AnimationFusion({ p, source, obtenue }: { p: Element; source: Version; 
             Fusion réussie : {p.nom}, version {LIBELLES_VERSION[obtenue]}.
           </p>
           <button type="button" className="fusion-scene__bouton fusion-scene__bouton--principal" onClick={() => naviguer(`/fiche/${p.id}?v=${obtenue}`)}>
-            Voir le titre
+            Voir la carte
           </button>
           <button type="button" className="fusion-scene__bouton" onClick={() => naviguer("/album")}>
             Revenir à l'album

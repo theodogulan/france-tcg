@@ -38,10 +38,10 @@ export function Lot({ lot, maintenant, disponibles, onEnchere }: PropsLot) {
 
   let issue: string | null = null;
   if (lot.statut === "adjuge") {
-    if (joueurEnTete) issue = "Adjugé à vous ! Le titre rejoint votre album.";
+    if (joueurEnTete) issue = "Adjugé à vous ! La carte rejoint votre album.";
     else if (sonLot) issue = `Adjugé à ${pseudo(meilleure!.auteur)} : vous recevez ${meilleure!.montant} tampons.`;
     else issue = `Adjugé à ${pseudo(meilleure!.auteur)} pour ${meilleure!.montant} tampons.`;
-  } else if (lot.statut === "invendu") issue = sonLot ? "Invendu : le titre revient dans votre album." : "Invendu.";
+  } else if (lot.statut === "invendu") issue = sonLot ? "Invendu : la carte revient dans votre album." : "Invendu.";
 
   return (
     <article className={`lot${urgent ? " lot--urgent" : ""}${termine ? " lot--termine" : ""}${sonLot ? " lot--joueur" : ""}`} aria-labelledby={`${lot.id}-titre`}>

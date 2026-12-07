@@ -21,7 +21,8 @@ interface Particule {
 }
 
 export interface ApiParticules {
-  eclats(x: number, y: number): void;
+  /** Éclats projetés à l'ouverture, aux couleurs données (cire rouge par défaut). */
+  eclats(x: number, y: number, couleurs?: readonly string[]): void;
   etincelles(x: number, y: number, couleur: string, nombre?: number): void;
   paillettes(nombre?: number): void;
 }
@@ -95,8 +96,8 @@ export const Particules = forwardRef<ApiParticules>(function Particules(_, ref) 
   };
 
   useImperativeHandle(ref, () => ({
-    eclats(x, y) {
-      const nombre = 7;
+    eclats(x, y, couleurs = ["#b3122e", "#8f0e25"]) {
+      const nombre = 9;
       for (let i = 0; i < nombre; i++) {
         const angle = (i / nombre) * Math.PI * 2 + hasard(-0.3, 0.3);
         const vitesse = hasard(260, 520);
@@ -112,7 +113,7 @@ export const Particules = forwardRef<ApiParticules>(function Particules(_, ref) 
           taille: t,
           vie: 0,
           duree: hasard(0.8, 1.1),
-          couleur: i % 2 ? "#b3122e" : "#8f0e25",
+          couleur: couleurs[i % couleurs.length]!,
           points: Array.from({ length: 5 }, (_, k) => {
             const a = (k / 5) * Math.PI * 2;
             const r = t * hasard(0.5, 1);

@@ -1,4 +1,4 @@
-// Recette de bout en bout à 375 × 812 : panneau démo, gestes d'ouverture du pli (appui long, glisser, clavier),
+// Recette de bout en bout à 375 × 812 : panneau démo, gestes d'ouverture du booster (glisser, clavier),
 // Légendaire forcée, salle rejouée à l'identique, remise à zéro, et contrôle d'accessibilité automatique (axe-core).
 // Usage : npm run recette (serveur de dev lancé). Résultats dans captures/recette/.
 import { chromium } from "playwright";
@@ -45,18 +45,19 @@ for (let i = 0; i < 5; i++) await page.locator(".fr-header__brand a").first().cl
 await attendre(300);
 constat("Panneau démo par 5 appuis sur le logo", page.url().includes("#/demo"), `URL après 5 appuis : ${page.url().replace(BASE_URL, "")}`);
 
-// 3. Forcer une Légendaire, puis ouvrir un pli en 2 gestes depuis l'accueil (appui long d'une seconde).
-await page.getByRole("button", { name: "Forcer une Légendaire au prochain pli" }).click();
+// 3. Forcer une Légendaire, puis ouvrir un booster en 2 gestes depuis l'accueil (glisser sur les pointillés).
+await page.getByRole("button", { name: "Forcer une Légendaire au prochain booster" }).click();
 await page.goto(`${BASE_URL}/#/`);
 await attendre(300);
 let gestes = 0;
-await page.getByRole("link", { name: "Ouvrir un pli" }).click();
+await page.getByRole("link", { name: "Ouvrir un booster" }).click();
 gestes++;
 await page.waitForSelector(".scene--attente");
-const sceau = await page.locator(".pli__sceau").boundingBox();
-await page.mouse.move(sceau.x + sceau.width / 2, sceau.y + sceau.height / 2);
+const bande = await page.locator(".booster__bande").boundingBox();
+await page.mouse.move(bande.x + 8, bande.y + bande.height * 0.7);
 await page.mouse.down();
 gestes++;
+await page.mouse.move(bande.x + bande.width * 0.95, bande.y + bande.height * 0.7, { steps: 10 });
 await page.waitForSelector(".scene--rupture, .scene--ouverture", { timeout: 3000 });
 await page.mouse.up();
 const pli1 = (await etat()).dernierPli;
@@ -70,32 +71,39 @@ await page.locator(".scene__toucher").click();
 await page.waitForSelector(".scene--bilan");
 await attendre(700);
 await capture("3-bilan-legendaire-forcee");
-constat("Pli ouvert en moins de 3 gestes depuis l'accueil", gestes < 3, `${gestes} gestes : toucher « Ouvrir un pli », appui long sur le sceau`);
-constat("Le panneau démo force une Légendaire au prochain pli", pli1?.meilleure === "legendaire", `meilleure version du pli : ${pli1?.meilleure}, titres : ${pli1?.titres.map((t) => t.version).join(", ")}`);
+constat("Booster ouvert en moins de 3 gestes depuis l'accueil", gestes < 3, `${gestes} gestes : toucher « Ouvrir un booster », glisser le long des pointillés`);
+constat("Le panneau démo force une Légendaire au prochain booster", pli1?.meilleure === "legendaire", `meilleure version du booster : ${pli1?.meilleure}, titres : ${pli1?.titres.map((t) => t.version).join(", ")}`);
 constat("Les 3 titres se retournent un par un", true, "3 touchers successifs, une étiquette Nouveau ou Doublon après chacun, puis le bilan");
 
-// 4. Glisser sur le sceau, puis clavier. Plis illimités pour enchaîner.
+// 4. Glisser court (refusé) puis complet, puis clavier. Boosters illimités pour enchaîner.
 await page.goto(`${BASE_URL}/#/demo`);
-await page.getByText("Plis et tampons illimités").click();
+await page.getByText("Boosters et tampons illimités").click();
 await attendre(200);
 await page.goto(`${BASE_URL}/#/ouverture`);
 await page.reload();
 await page.waitForSelector(".scene--attente");
-const s2 = await page.locator(".pli__sceau").boundingBox();
-const debutGlisser = Date.now();
-await page.mouse.move(s2.x + s2.width / 2, s2.y + s2.height / 2);
+const s2 = await page.locator(".booster__bande").boundingBox();
+const y2 = s2.y + s2.height * 0.7;
+await page.mouse.move(s2.x + 8, y2);
 await page.mouse.down();
-await page.mouse.move(s2.x + s2.width / 2 + 90, s2.y + s2.height / 2, { steps: 6 });
+await page.mouse.move(s2.x + s2.width * 0.35, y2, { steps: 5 });
+await page.mouse.up();
+await attendre(500);
+const tenu = await page.locator(".scene--attente").count();
+const debutGlisser = Date.now();
+await page.mouse.move(s2.x + 8, y2);
+await page.mouse.down();
+await page.mouse.move(s2.x + s2.width * 0.95, y2, { steps: 6 });
 await page.waitForSelector(".scene--rupture, .scene--ouverture", { timeout: 3000 });
 const dureeGlisser = Date.now() - debutGlisser;
 await page.mouse.up();
-constat("Le sceau se brise d'un glisser", dureeGlisser < 900, `rupture ${dureeGlisser} ms après le début du glisser (l'appui long, lui, demande 1 000 ms)`);
+constat("Le booster s'ouvre d'un glisser, pas d'un geste trop court", tenu === 1 && dureeGlisser < 900, `glisser sur un tiers : booster toujours fermé ; glisser complet : ouverture ${dureeGlisser} ms après le début`);
 await page.reload();
 await page.waitForSelector(".scene--attente");
-await page.locator(".pli__sceau").focus();
+await page.locator(".booster__bande").focus();
 await page.keyboard.press("Enter");
 const clavier = await page.waitForSelector(".scene--rupture, .scene--ouverture", { timeout: 2000 }).then(() => true).catch(() => false);
-constat("Le sceau se brise au clavier (accessibilité)", clavier, "touche Entrée sur le sceau focalisé");
+constat("Le booster s'ouvre au clavier (accessibilité)", clavier, "touche Entrée sur la bande focalisée");
 
 // 5. Graine de démo : la même salle des ventes se rejoue à l'identique.
 await page.goto(`${BASE_URL}/#/demo`);
@@ -174,7 +182,7 @@ await page.evaluate(() => {
   };
   requestAnimationFrame(boucle);
 });
-await page.locator(".pli__sceau").focus();
+await page.locator(".booster__bande").focus();
 await page.keyboard.press("Enter");
 await page.waitForSelector(".scene--revelation", { timeout: 15000 });
 for (let i = 0; i < 3; i++) {

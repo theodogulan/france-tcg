@@ -35,7 +35,7 @@ export function consommerPli(
   if (stock.plisDisponibles > 0) {
     return { plisDisponibles: stock.plisDisponibles - 1, prochainPliGratuit: stock.prochainPliGratuit, source: "gagne" };
   }
-  throw new ErreurJeu("Aucun pli disponible pour le moment.");
+  throw new ErreurJeu("Aucun booster disponible pour le moment.");
 }
 
 /** Date locale au format AAAA-MM-JJ, pour compter les quiz du jour. */

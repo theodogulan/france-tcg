@@ -60,6 +60,21 @@ export function sonPapier() {
   source.start(t);
 }
 
+/** Déchirure du booster : bruit aigu qui monte, un peu plus long que le papier. */
+export function sonDechirure() {
+  const ctx = pret();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const source = bruit(ctx, 0.4);
+  const filtre = ctx.createBiquadFilter();
+  filtre.type = "bandpass";
+  filtre.Q.value = 1.2;
+  filtre.frequency.setValueAtTime(1800, t);
+  filtre.frequency.exponentialRampToValueAtTime(5200, t + 0.3);
+  source.connect(filtre).connect(enveloppe(ctx, t, 0.01, 0.34, 0.45));
+  source.start(t);
+}
+
 /** Craquement du sceau de cire : claquement sec et sourd. */
 export function sonCire() {
   const ctx = pret();

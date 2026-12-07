@@ -8,7 +8,7 @@ import type { TitreTire } from "../game/tirage";
 import type { ApiParticules } from "./Particules";
 
 /**
- * Les 3 titres du pli : dans l'enveloppe, en éventail face cachée, révélés un par un au centre,
+ * Les 3 cartes du booster : dans le sachet, en éventail face cachée, révélés un par un au centre,
  * puis alignés pour le bilan. Seuls transform et opacity sont animés.
  */
 
@@ -38,7 +38,8 @@ interface Position {
 }
 
 function positionDans(d: Dimensions, i: number): Position {
-  return { x: (i - 1) * 4, y: d.largeurPli * 0.06, scale: (0.42 * d.largeurPli) / d.focus, rotate: (i - 1) * 2 };
+  // Dans le booster : les cartes dépassent à peine du bord déchiré.
+  return { x: (i - 1) * 5, y: -d.largeurPli * 0.09 + Math.abs(i - 1) * 4, scale: (0.56 * d.largeurPli) / d.focus, rotate: (i - 1) * 2.5 };
 }
 function positionRang(d: Dimensions, i: number): Position {
   return { x: (i - 1) * (d.rang + 12), y: d.rangY, scale: d.rang / d.focus, rotate: 0 };
@@ -172,7 +173,7 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
             const f = positionEventail(d, i);
             keyframes = {
               x: [a.x, a.x, f.x],
-              y: [a.y, a.y - d.largeurPli * 0.9, f.y],
+              y: [a.y, a.y - d.largeurPli * 0.6, f.y],
               scale: [a.scale, a.scale, f.scale],
               rotate: [a.rotate, 0, f.rotate],
               opacity: 1,

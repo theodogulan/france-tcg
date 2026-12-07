@@ -51,10 +51,10 @@ export function Fiche() {
       <>
         {retour}
         <h1>{p.nom}</h1>
-        <p>Ce titre n'est pas encore dans votre collection.</p>
+        <p>Cette carte n'est pas encore dans votre collection.</p>
         <p className="fr-text--lead">{def.apresQuestion(p.id)}</p>
-        <Button linkProps={{ to: "/ouverture" }} iconId="fr-icon-mail-open-line">
-          Ouvrir un pli
+        <Button linkProps={{ to: "/ouverture" }} iconId="fr-icon-sparkling-2-line">
+          Ouvrir un booster
         </Button>
       </>
     );
@@ -140,7 +140,7 @@ export function Fiche() {
           </motion.div>
         </div>
         <p className="fr-hint-text fiche__astuce">
-          Touchez le titre pour le retourner.{version === "holo" || version === "legendaire" ? " Inclinez le téléphone ou bougez la souris pour faire jouer le reflet." : ""}
+          Touchez la carte pour la retourner.{version === "holo" || version === "legendaire" ? " Inclinez le téléphone ou bougez la souris pour faire jouer le reflet." : ""}
         </p>
       </div>
 

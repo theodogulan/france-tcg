@@ -139,14 +139,14 @@ export function Quiz() {
           {gain.pli ? (
             <>
               <p className="fr-text--lead">
-                Vous gagnez <strong>un pli scellé</strong> et <strong>{gain.tampons} tampons</strong>.
+                Vous gagnez <strong>un booster</strong> et <strong>{gain.tampons} tampons</strong>.
               </p>
-              <Button iconId="fr-icon-mail-open-line" linkProps={{ to: "/ouverture" }}>
-                Ouvrir le pli
+              <Button iconId="fr-icon-sparkling-2-line" linkProps={{ to: "/ouverture" }}>
+                Ouvrir le booster
               </Button>
             </>
           ) : (
-            <p className="fr-text--lead">Pas de pli cette fois : il faut {QUIZ.seuilReussite} bonnes réponses sur {QUIZ.questions}.</p>
+            <p className="fr-text--lead">Pas de booster cette fois : il faut {QUIZ.seuilReussite} bonnes réponses sur {QUIZ.questions}.</p>
           )}
         </div>
         <p>{restants === Infinity ? "Mode démo : quiz illimités." : restants > 0 ? `Il vous reste ${restants} quiz aujourd'hui.` : "Vous avez joué vos 3 quiz du jour. Revenez demain."}</p>
@@ -176,10 +176,10 @@ export function Quiz() {
       <p className="fr-text--lead">{QUIZ.questions} {def.quizTexte}</p>
       <ul className="quiz__regles">
         <li>
-          <strong>3 bonnes réponses</strong> : un pli scellé et 20 tampons.
+          <strong>3 bonnes réponses</strong> : un booster et 20 tampons.
         </li>
         <li>
-          <strong>4 bonnes réponses</strong> : un pli scellé et 40 tampons.
+          <strong>4 bonnes réponses</strong> : un booster et 40 tampons.
         </li>
         <li>{restants === Infinity ? "Mode démo : quiz illimités." : `${restants} quiz sur ${QUIZ.parJour} encore disponible${restants > 1 ? "s" : ""} aujourd'hui.`}</li>
       </ul>

@@ -79,7 +79,7 @@ export function Album() {
                     <Carte id={p.id} version={v} miniature />
                   </Link>
                 ) : (
-                  <div className="album__silhouette" role="img" aria-label={`${p.nom} : titre${version !== "toutes" ? ` ${LIBELLES_VERSION[version]}` : ""} non obtenu`}>
+                  <div className="album__silhouette" role="img" aria-label={`${p.nom} : carte${version !== "toutes" ? ` ${LIBELLES_VERSION[version]}` : ""} non obtenue`}>
                     <svg viewBox="0 0 100 124" aria-hidden="true">
                       <ellipse cx="50" cy="50" rx="17" ry="20" />
                       <rect x="43" y="66" width="14" height="18" />

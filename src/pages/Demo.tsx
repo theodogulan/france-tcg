@@ -26,7 +26,7 @@ export function Demo() {
 
       <ToggleSwitch
         label="Mode démo"
-        helperText={`Un pli gratuit toutes les 2 minutes, quiz illimités. À l'activation, le hasard repart de la graine fixe (${GRAINE_DEMO}).`}
+        helperText={`Un booster gratuit toutes les 2 minutes, quiz illimités. À l'activation, le hasard repart de la graine fixe (${GRAINE_DEMO}).`}
         checked={demo.actif}
         onChange={(actif) => {
           jeu().activerDemo(actif);
@@ -38,8 +38,8 @@ export function Demo() {
       <fieldset className="demo__reglages" disabled={!demo.actif}>
         <legend className="fr-h4">Réglages</legend>
         <ToggleSwitch
-          label="Plis et tampons illimités"
-          helperText="Ouvrir un pli ne consomme rien ; enchérir ne débite rien."
+          label="Boosters et tampons illimités"
+          helperText="Ouvrir un booster ne consomme rien ; enchérir ne débite rien."
           checked={demo.illimite}
           onChange={(illimite) => jeu().reglerDemo({ illimite })}
           disabled={!demo.actif}
@@ -61,10 +61,10 @@ export function Demo() {
               disabled={!demo.actif || demo.forcerLegendaire}
               onClick={() => {
                 jeu().reglerDemo({ forcerLegendaire: true });
-                signaler("Le prochain pli contiendra une Légendaire.");
+                signaler("Le prochain booster contiendra une Légendaire.");
               }}
             >
-              {demo.forcerLegendaire ? "Légendaire prête pour le prochain pli" : "Forcer une Légendaire au prochain pli"}
+              {demo.forcerLegendaire ? "Légendaire prête pour le prochain booster" : "Forcer une Légendaire au prochain booster"}
             </Button>
           </li>
           <li>
@@ -81,8 +81,8 @@ export function Demo() {
             </Button>
           </li>
           <li>
-            <Button priority="secondary" iconId="fr-icon-mail-open-line" linkProps={{ to: "/ouverture" }}>
-              Ouvrir un pli
+            <Button priority="secondary" iconId="fr-icon-sparkling-2-line" linkProps={{ to: "/ouverture" }}>
+              Ouvrir un booster
             </Button>
           </li>
         </ul>
@@ -92,7 +92,7 @@ export function Demo() {
         <h2 id="zero" className="fr-h4">
           Remise à zéro
         </h2>
-        <p>Efface la collection, les tampons, les plis, les quiz et les ventes. Les réglages du mode démo sont conservés.</p>
+        <p>Efface la collection, les tampons, les boosters, les quiz et les ventes. Les réglages du mode démo sont conservés.</p>
         {confirmer ? (
           <ul className="fr-btns-group fr-btns-group--inline-sm fr-btns-group--icon-left">
             <li>
@@ -122,7 +122,7 @@ export function Demo() {
       </section>
 
       <p className="fr-hint-text fr-mt-4w">
-        État du hasard : {rngEtat} · plis ouverts depuis la dernière remise à zéro : {ouvertures}
+        État du hasard : {rngEtat} · boosters ouverts depuis la dernière remise à zéro : {ouvertures}
       </p>
     </div>
   );

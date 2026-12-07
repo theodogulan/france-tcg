@@ -13,6 +13,11 @@ function magasinDe(id: CollectionId): Magasin {
   return (magasins[id] ??= creerMagasin({ ids: COLLECTIONS[id].ids, nom: id === "pantheon" ? "pantheon-jeu" : "pantheon-jeu-bd" }));
 }
 
+/** État de la partie d'une collection, active ou non (lecture seule : progression affichée sur l'accueil). */
+export function etatCollection(id: CollectionId): EtatJeu {
+  return magasinDe(id).getState();
+}
+
 export let magasin: Magasin = magasinDe(collectionActive().id);
 
 /** Bascule de collection. Le mode démo suit le présentateur d'une collection à l'autre. */

@@ -1,4 +1,4 @@
-// Déroule la scène d'ouverture du pli à 375 × 812 et capture chacun des 8 temps.
+// Déroule la scène d'ouverture du booster à 375 × 812 et capture chacun des 8 temps.
 // Partie préparée : mode démo, Légendaire forcée, une ouverture déjà faite (bouton Passer visible).
 // Vérifie aussi que les @keyframes de la page n'animent que transform et opacity.
 // Usage : npm run captures:ouverture [-- --reduit] (serveur de dev lancé).
@@ -11,7 +11,9 @@ const CHROME = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const reduit = process.argv.includes("--reduit");
 // --graine=1 : pli sans Légendaire forcée (la graine 1 donne une Holographique en 3e titre).
 const graine = Number(process.argv.find((a) => a.startsWith("--graine="))?.split("=")[1] ?? 0);
-const dossier = `captures/ouverture${reduit ? "-reduit" : ""}${graine ? `-graine-${graine}` : ""}`;
+// --bd : booster de la collection Héros de BD.
+const bd = process.argv.includes("--bd");
+const dossier = `captures/ouverture${bd ? "-bd" : ""}${reduit ? "-reduit" : ""}${graine ? `-graine-${graine}` : ""}`;
 await mkdir(dossier, { recursive: true });
 
 const navigateur = await chromium.launch(existsSync(CHROME) ? { executablePath: CHROME } : {});
@@ -21,17 +23,18 @@ const contexte = await navigateur.newContext({
   hasTouch: true,
   reducedMotion: reduit ? "reduce" : "no-preference",
 });
-await contexte.addInitScript((graine) => {
+await contexte.addInitScript(([graine, bd]) => {
   if (sessionStorage.getItem("prepare")) return;
   sessionStorage.setItem("prepare", "1");
+  localStorage.setItem("pantheon-collection", bd ? "bd" : "pantheon");
   localStorage.setItem(
-    "pantheon-jeu",
+    bd ? "pantheon-jeu-bd" : "pantheon-jeu",
     JSON.stringify({
       state: { rngEtat: graine || 1885, ouvertures: 1, demo: { actif: true, forcerLegendaire: !graine, encheresAccelerees: false } },
       version: 1,
     }),
   );
-}, graine);
+}, [graine, bd]);
 
 const page = await contexte.newPage();
 const erreurs = [];
@@ -60,7 +63,7 @@ await page.goto(`${BASE_URL}/#/`, { waitUntil: "networkidle" });
 await capture("0-accueil");
 
 const t0 = Date.now();
-await page.getByRole("link", { name: "Ouvrir un pli" }).click();
+await page.getByRole("link", { name: "Ouvrir un booster" }).click();
 await phase("entree");
 await attendre(150);
 await capture("1-entree");
@@ -68,13 +71,16 @@ await phase("attente");
 await attendre(400);
 await capture("2-attente");
 
-// Temps 3 : appui long sur le sceau.
-const sceau = await page.locator(".pli__sceau").boundingBox();
-await page.mouse.move(sceau.x + sceau.width / 2, sceau.y + sceau.height / 2);
+// Temps 3 : le doigt glisse le long des pointillés ; capture à mi-course.
+const bande = await page.locator(".booster__bande").boundingBox();
+const y = bande.y + bande.height * 0.7;
+await page.mouse.move(bande.x + 8, y);
 const appui = Date.now();
 await page.mouse.down();
-await attendre(600);
+await page.mouse.move(bande.x + bande.width * 0.42, y, { steps: 8 });
+await attendre(150);
 await capture("3-tension");
+await page.mouse.move(bande.x + bande.width * 0.95, y, { steps: 8 });
 await phase("rupture");
 const dureeAppui = Date.now() - appui;
 await attendre(120);
@@ -141,7 +147,7 @@ const proprietes = await page.evaluate(() => {
 const autorisees = /: (transform|opacity|rotate|translate|scale)$/;
 const interdites = proprietes.filter((p) => !autorisees.test(p));
 
-console.log(`Appui sur le sceau : ${dureeAppui} ms. Révélation prête ${debutRevelation} ms après le toucher sur « Ouvrir un pli » (captures et appui compris).`);
+console.log(`Geste de déchirure : ${dureeAppui} ms. Révélation prête ${debutRevelation} ms après le toucher sur « Ouvrir un booster » (captures et appui compris).`);
 console.log(`URL finale : ${page.url()}`);
 console.log(interdites.length ? `Propriétés animées hors transform et opacity :\n  ${interdites.join("\n  ")}` : `Keyframes : ${proprietes.length} propriétés animées, toutes transform ou opacity.`);
 console.log(erreurs.length ? `Erreurs : ${erreurs.join(" | ")}` : "Aucune erreur de console.");

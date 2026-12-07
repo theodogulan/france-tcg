@@ -4,7 +4,6 @@ import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { urlActiveDemo } from "../lib/demo";
-import { useCollection } from "../collections/registre";
 import { magasin, useJeu } from "../state/jeu";
 import { BarrePartie } from "./BarrePartie";
 
@@ -39,7 +38,6 @@ export function MiseEnPage() {
   const { pathname } = useLocation();
   const naviguer = useNavigate();
   const demo = useJeu((e) => e.demo.actif);
-  const collection = useCollection();
   const appuis = useRef<number[]>([]);
 
   // ?demo=1 (avant ou après le #) active le mode démo et ouvre le panneau.
@@ -60,7 +58,7 @@ export function MiseEnPage() {
       naviguer("/demo");
     }
   };
-  const homeLinkProps = { to: "/", title: "Accueil, Panthéon (maquette)", onClick: surAppuiLogo };
+  const homeLinkProps = { to: "/", title: "Accueil, France TCG (maquette)", onClick: surAppuiLogo };
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -73,7 +71,7 @@ export function MiseEnPage() {
         homeLinkProps={homeLinkProps}
         serviceTitle={
           <>
-            Panthéon{" "}
+            France TCG{" "}
             <Badge as="span" noIcon severity="new" small>
               Maquette
             </Badge>
@@ -87,7 +85,7 @@ export function MiseEnPage() {
             ) : null}
           </>
         }
-        serviceTagline={collection.accroche}
+        serviceTagline="Cartes d'identité imaginaires à collectionner"
         navigation={rubriques.map(({ texte, chemin }) => ({
           text: texte,
           linkProps: { to: chemin },
@@ -103,7 +101,7 @@ export function MiseEnPage() {
       <Footer
         accessibility="non compliant"
         domains={[]}
-        contentDescription="Maquette de démonstration réalisée par Theodo pour France Titres. Tous les titres présentés sont des documents fictifs, sans valeur officielle. Aucune donnée ne quitte votre navigateur."
+        contentDescription="Maquette de démonstration réalisée par Theodo pour France Titres. Toutes les cartes présentées sont des documents fictifs, sans valeur officielle. Aucune donnée ne quitte votre navigateur."
       />
     </>
   );

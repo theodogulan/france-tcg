@@ -1,0 +1,39 @@
+{
+  "name": "pantheon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Maquette « Panthéon » : jeu de titres d'identité imaginaires à collectionner",
+  "scripts": {
+    "predev": "react-dsfr update-icons",
+    "prebuild": "react-dsfr update-icons",
+    "postinstall": "react-dsfr copy-static-assets",
+    "dev": "vite",
+    "dev:https": "vite --mode https --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "captures": "node scripts/captures.mjs"
+  },
+  "dependencies": {
+    "@codegouvfr/react-dsfr": "^1.36.2",
+    "@fontsource/courier-prime": "^5.3.1",
+    "framer-motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.65.2",
+    "typescript": "5.9",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

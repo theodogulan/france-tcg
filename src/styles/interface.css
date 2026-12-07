@@ -1,0 +1,8 @@
+/* Compléments légers à l'interface DSFR. Les couleurs et la typographie restent celles du DSFR. */
+.interface-principal {
+  min-height: 60vh;
+}
+
+.interface-principal:focus {
+  outline: none;
+}

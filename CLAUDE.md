@@ -64,7 +64,8 @@ Disponibles à partir de l'étape 1.
 | Commande | Rôle |
 | --- | --- |
 | `npm install` | Installe les dépendances et copie les ressources statiques du DSFR |
-| `npm run dev` | Serveur de développement (`--host` pour tester depuis un téléphone du réseau local) |
+| `npm run dev` | Serveur de développement sur `http://localhost:5173` |
+| `npm run dev:https` | Serveur de dev en HTTPS auto-signé, ouvert au réseau local (démo sur téléphone, inclinaison sur iPhone) |
 | `npm run build` | Vérification TypeScript puis build de production dans `dist/` |
 | `npm test` | Tests Vitest, une passe |
 | `npm run test:watch` | Tests Vitest en continu |
@@ -81,5 +82,17 @@ Disponibles à partir de l'étape 1.
 ## Décisions
 
 Arbitrages rendus par Guillaume en complément des specs. À compléter au fil des réponses.
+
+Défauts proposés à l'étape 0 et acceptés par Guillaume le 7 décembre 2026 :
+
+- **Probabilités et garanties.** Les taux 70 / 22 / 7 / 1 % s'appliquent aux emplacements 1 et 2 du pli. L'emplacement 3 est tiré parmi Illustrée, Holographique et Légendaire avec les mêmes poids renormalisés (22/30, 7/30, 1/30). La garantie « Légendaire au plus tard au 40e pli » force une Légendaire sur l'emplacement 3 quand `plisDepuisLegendaire` atteint 39. Le test des 1 000 plis mesure les taux sur les emplacements 1 et 2, et vérifie les garanties à part. L'appli affiche les chances réelles par pli.
+- **Archive des Légendaires.** Extrait de texte du domaine public avec sa source, aucune image.
+- **Hôtel des ventes.** Lots de la maison : 2 Holographiques et 1 Légendaire, renouvelés à l'adjudication. Les lots du joueur s'ajoutent aux 3 lots de la maison. Un lot sans offre retourne dans l'album du vendeur. La première offre vaut au moins la mise à prix, chaque offre suivante au moins 110 % de la précédente (arrondi à l'entier supérieur).
+- **Fusion.** Un doublon est un exemplaire au-delà du premier : il faut 4 exemplaires d'une même version pour en fusionner 3 et garder le titre. La fusion Holographique vers Légendaire est autorisée. La fonte ne touche jamais le dernier exemplaire.
+- **Pli gratuit.** Non cumulable (un seul pli gratuit en attente au maximum), disponible 24 heures après l'ouverture du précédent (2 minutes en mode démo). Le mode démo lève la limite de 3 quiz par jour.
+- **Livraison.** Le code vit dans l'espace de travail cloud, une archive est envoyée à Guillaume à chaque étape.
+- **Démo sur téléphone.** Serveur de dev en HTTPS auto-signé sur le réseau local (`npm run dev:https`). Si l'inclinaison n'est pas disponible ou refusée, le reflet suit le doigt ou la souris.
+
+Autres faits établis :
 
 - Corpus : l'entrée de Marc et Simonne Bloch (née Vidal, 1894-1944) au Panthéon le 23 juin 2026 est confirmée par des sources officielles (elysee.fr, culture.gouv.fr, paris.fr).

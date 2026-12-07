@@ -1,0 +1,88 @@
+/*
+ * Univers de la scène de jeu : plein écran, hors DSFR.
+ * Palette des specs. Animer uniquement transform et opacity.
+ */
+.scene {
+  --papier: #f6f1e7;
+  --encre: #1e1e2f;
+  --cire: #b3122e;
+  --or: #c9a227;
+  --nuit: #12121c;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: env(safe-area-inset-top) 1rem env(safe-area-inset-bottom);
+  background: var(--nuit);
+  color: var(--papier);
+  font-family: "Spectral", Georgia, serif;
+  text-align: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene__titre {
+  margin: 0;
+  color: var(--papier);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.scene__note {
+  margin: 0;
+  max-width: 22rem;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.scene__fermer {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  right: 0.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(246, 241, 231, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--papier);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.scene__fermer:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+/* Pli provisoire du squelette, remplacé à l'étape 5. */
+.scene__pli-provisoire {
+  position: relative;
+  width: min(72vw, 280px);
+  aspect-ratio: 7 / 5;
+  border-radius: 6px;
+  background: var(--papier);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.scene__sceau-provisoire {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background: var(--cire);
+}

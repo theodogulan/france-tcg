@@ -72,6 +72,7 @@ Disponibles à partir de l'étape 1.
 | `npm run captures` | Captures Playwright à 375 px des pages clés dans `captures/`, avec contrôle des débordements, erreurs de console et requêtes tierces (serveur de dev lancé) |
 | `npm run captures:planche` | Planche des gabarits section par section, titres en grand, détection des débordements |
 | `npm run captures:album` | Album, fiche recto et verso, fonte et fusion sur une collection préparée ; vérifie la persistance après rechargement |
+| `npm run captures:quiz` | Trois quiz joués (3/4, 4/4, 0/4) avec les bonnes réponses lues dans le JSON, puis contrôle du quota de 3 par jour |
 | `npm run captures:ouverture` | Déroule la scène d'ouverture et capture les 8 temps ; `-- --reduit` pour le mouvement réduit, `-- --graine=1` pour un pli Holographique sans Légendaire forcée |
 
 ## Méthode de travail

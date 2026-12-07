@@ -1,0 +1,122 @@
+.quiz h1:focus {
+  outline: none;
+}
+
+.quiz__question {
+  margin-bottom: 1.25rem;
+}
+
+.quiz__choix {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz__choix li {
+  padding: 0;
+}
+
+.quiz__option {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  column-gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-default-grey);
+  background: var(--background-default-grey);
+  color: var(--text-default-grey);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz__option:hover:not(:disabled) {
+  background: var(--background-default-grey-hover);
+}
+
+.quiz__option:focus-visible {
+  outline: 2px solid var(--border-active-blue-france);
+  outline-offset: 2px;
+}
+
+.quiz__option:disabled {
+  cursor: default;
+  color: var(--text-default-grey);
+}
+
+.quiz__lettre {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--background-action-low-blue-france);
+  color: var(--text-action-high-blue-france);
+  font-weight: 700;
+}
+
+.quiz__marque {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.quiz__option--juste {
+  border: 2px solid var(--border-plain-success);
+  background: var(--background-contrast-success);
+}
+
+.quiz__option--juste .quiz__lettre {
+  background: var(--background-flat-success);
+  color: var(--text-inverted-success);
+}
+
+.quiz__option--juste .quiz__marque {
+  color: var(--text-default-success);
+}
+
+.quiz__option--fausse {
+  border: 2px solid var(--border-plain-error);
+  background: var(--background-contrast-error);
+}
+
+.quiz__option--fausse .quiz__lettre {
+  background: var(--background-flat-error);
+  color: var(--text-inverted-error);
+}
+
+.quiz__option--fausse .quiz__marque {
+  color: var(--text-default-error);
+}
+
+.quiz__option--neutre {
+  opacity: 0.6;
+}
+
+.quiz__accroche {
+  font-style: italic;
+}
+
+.quiz__regles {
+  margin-bottom: 1.5rem;
+}
+
+.quiz__gain {
+  margin: 1rem 0 1.5rem;
+  padding: 1.25rem;
+  border-left: 4px solid var(--border-default-grey);
+  background: var(--background-alt-grey);
+}
+
+.quiz__gain--gagne {
+  border-left-color: #c9a227;
+  background: #fbf5e2;
+}
+
+.quiz__gain .fr-text--lead {
+  margin-bottom: 1rem;
+}

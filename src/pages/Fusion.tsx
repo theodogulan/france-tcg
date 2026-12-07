@@ -74,7 +74,7 @@ export function Fusion() {
               <span className="fusion__cible-libelle">Version visée : {LIBELLES_VERSION[superieure]}</span>
             </div>
           </div>
-          <ul className="fr-btns-group fr-btns-group--inline-sm">
+          <ul className="fr-btns-group fr-btns-group--inline-sm fr-btns-group--icon-left">
             <li>
               <Button iconId="ri-git-merge-line" onClick={confirmer} disabled={!possible}>
                 Confirmer la fusion

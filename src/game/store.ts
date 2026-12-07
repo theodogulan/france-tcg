@@ -3,7 +3,8 @@ import { createJSONStorage, persist, type StateStorage } from "zustand/middlewar
 import { ENCHERES, GRAINE_DEMO, type Version, type VersionVendable } from "./config";
 import { ajouterTitres, avecDelta, type Badge, type Collection } from "./collection";
 import { IDS_PERSONNALITES } from "./corpus";
-import { consommerPli, enregistrerQuiz as enregistrerQuizPur, type QuizDuJour } from "./economie";
+import { consommerPli, enregistrerQuiz as enregistrerQuizPur, quizRestants, type QuizDuJour } from "./economie";
+import { MEMOIRE_QUESTIONS, tirerQuestions } from "./quiz";
 import {
   avancer,
   creerLot,
@@ -53,6 +54,10 @@ export interface DonneesJeu {
   /** Nombre de plis ouverts : le bouton « Passer » apparaît dès la 2e ouverture. */
   ouvertures: number;
   dernierPli: ResultatOuverture | null;
+  /** Quiz commencé et non terminé : les mêmes questions reviennent après un rechargement. */
+  quizEnCours: { questions: string[] } | null;
+  /** Dernières questions posées, que le tirage évite de reposer. */
+  questionsVues: string[];
   /** Sons de la scène de jeu, coupés par défaut. */
   sons: boolean;
   demo: OptionsDemo;
@@ -63,6 +68,10 @@ export interface ActionsJeu {
   fusionner(id: string, version: Version): Version;
   fondre(id: string, version: Version): number;
   enregistrerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
+  /** Commence un quiz (ou reprend celui en cours) et renvoie ses questions. Refusé si le quota du jour est atteint. */
+  commencerQuiz(): string[];
+  /** Termine le quiz en cours avec le nombre de bonnes réponses : crédite tampons et pli, décompte le quota. */
+  terminerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
   actualiserVentes(): void;
   encherir(lotId: string, montant: number): void;
   mettreEnVente(id: string, version: VersionVendable): string;
@@ -87,6 +96,8 @@ export function etatInitial(maintenant: number, graine: number, demo: Partial<Op
     rngEtat: graine >>> 0,
     ouvertures: 0,
     dernierPli: null,
+    quizEnCours: null,
+    questionsVues: [],
     sons: false,
     demo: { actif: false, forcerLegendaire: false, encheresAccelerees: false, ...demo },
   };
@@ -186,6 +197,24 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             const etat = get();
             const { gain, ...maj } = enregistrerQuizPur(etat, bonnesReponses, horloge(), etat.demo.actif);
             set(maj);
+            return gain;
+          },
+
+          commencerQuiz() {
+            const etat = get();
+            if (etat.quizEnCours) return etat.quizEnCours.questions;
+            if (quizRestants(etat.quizDuJour, horloge(), etat.demo.actif) <= 0) {
+              throw new ErreurJeu("Vous avez joué vos 3 quiz du jour. Revenez demain.");
+            }
+            const questions = avecRng((rng) => tirerQuestions(rng, ids, etat.questionsVues));
+            set({ quizEnCours: { questions }, questionsVues: [...etat.questionsVues, ...questions].slice(-MEMOIRE_QUESTIONS) });
+            return questions;
+          },
+
+          terminerQuiz(bonnesReponses) {
+            if (!get().quizEnCours) throw new ErreurJeu("Aucun quiz en cours.");
+            const gain = get().enregistrerQuiz(bonnesReponses);
+            set({ quizEnCours: null });
             return gain;
           },
 
@@ -292,7 +321,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         version: 1,
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
-          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, basculerSons, reinitialiser, ...donnees } = etat;
+          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, basculerSons, reinitialiser, ...donnees } = etat;
           return donnees;
         },
       },

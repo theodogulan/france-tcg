@@ -57,6 +57,38 @@ describe("magasin du jeu", () => {
     expect(m.getState().plisDisponibles).toBe(0);
   });
 
+  it("garde les mêmes questions de quiz jusqu'à la fin, même après rechargement", () => {
+    const { m, recharger } = magasin();
+    const questions = m.getState().commencerQuiz();
+    expect(questions).toHaveLength(4);
+    expect(m.getState().commencerQuiz()).toEqual(questions);
+    expect(recharger().getState().commencerQuiz()).toEqual(questions);
+  });
+
+  it("crédite le quiz terminé, décompte le quota et refuse un 4e quiz le même jour", () => {
+    const { m } = magasin();
+    m.getState().commencerQuiz();
+    expect(m.getState().terminerQuiz(3)).toEqual({ tampons: 20, pli: true });
+    expect(m.getState().quizEnCours).toBeNull();
+    expect(m.getState().plisDisponibles).toBe(1);
+    for (let i = 0; i < 2; i++) {
+      m.getState().commencerQuiz();
+      m.getState().terminerQuiz(1);
+    }
+    expect(m.getState().tampons).toBe(20);
+    expect(() => m.getState().commencerQuiz()).toThrow(ErreurJeu);
+    expect(() => m.getState().terminerQuiz(4)).toThrow(ErreurJeu);
+  });
+
+  it("ne repose pas les questions des derniers quiz", () => {
+    const { m } = magasin();
+    m.getState().reglerDemo({ actif: true });
+    const premier = m.getState().commencerQuiz();
+    m.getState().terminerQuiz(0);
+    const second = m.getState().commencerQuiz();
+    expect(second.filter((q) => premier.includes(q))).toEqual([]);
+  });
+
   it("force une Légendaire une seule fois en mode démo", () => {
     const { m, avancer } = magasin();
     m.getState().reglerDemo({ actif: true, forcerLegendaire: true });

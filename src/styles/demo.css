@@ -1,0 +1,22 @@
+.demo__reglages {
+  margin: 2rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo__reglages legend {
+  margin-bottom: 1rem;
+}
+
+.demo__actions {
+  margin-top: 1.5rem;
+}
+
+.demo__zero {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-default-grey);
+}
+
+.demo .demo__danger {
+  background-color: var(--background-action-high-error);
+}

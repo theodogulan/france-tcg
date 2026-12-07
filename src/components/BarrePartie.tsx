@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { activerSons } from "../audio/sons";
-import { plisOuvrables } from "../game/economie";
+import { plisAOuvrir } from "../game/store";
 import { useMaintenant } from "../lib/temps";
 import { magasin, useJeu } from "../state/jeu";
 
@@ -11,7 +11,9 @@ export function BarrePartie() {
   const sons = useJeu((e) => e.sons);
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
   const prochainPliGratuit = useJeu((e) => e.prochainPliGratuit);
-  const plis = plisOuvrables({ plisDisponibles, prochainPliGratuit }, maintenant);
+  const demo = useJeu((e) => e.demo);
+  const plis = plisAOuvrir({ plisDisponibles, prochainPliGratuit, demo }, maintenant);
+  const illimite = demo.actif && demo.illimite;
 
   return (
     <div className="barre-partie">
@@ -19,7 +21,7 @@ export function BarrePartie() {
         <Link to="/ouverture" className="barre-partie__compteur" title="Ouvrir un pli">
           <span className="fr-icon-mail-line fr-icon--sm" aria-hidden="true" />
           <span>
-            <strong>{plis}</strong> {plis > 1 ? "plis" : "pli"}
+            <strong>{plis === Infinity ? "∞" : plis}</strong> {plis > 1 ? "plis" : "pli"}
           </span>
         </Link>
         <span className="barre-partie__compteur">
@@ -28,7 +30,7 @@ export function BarrePartie() {
             <text x="12" y="16" textAnchor="middle" fontFamily="Georgia,serif" fontWeight="900" fontSize="10" fill="#5c4509">P</text>
           </svg>
           <span>
-            <strong id="compteur-tampons">{tampons}</strong> tampons
+            <strong id="compteur-tampons">{tampons}</strong> tampons{illimite ? " (illimités)" : ""}
           </span>
         </span>
         <button

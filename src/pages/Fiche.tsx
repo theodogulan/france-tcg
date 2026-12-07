@@ -123,7 +123,8 @@ export function Fiche() {
       )}
 
       <div className="fiche__scene">
-        <button type="button" className="fiche__carte" onClick={retourner} aria-label={verso ? "Retourner le titre côté recto" : "Retourner le titre côté verso"}>
+        {/* Raccourci au toucher ; le bouton « Voir le verso » ci-dessous offre la même action au clavier et aux lecteurs d'écran. */}
+        <div className="fiche__carte" onClick={retourner}>
           <motion.div
             className="fiche__pivot"
             initial={false}
@@ -137,7 +138,7 @@ export function Fiche() {
               <Titre p={p} version={version} face="verso" />
             </motion.div>
           </motion.div>
-        </button>
+        </div>
         <p className="fr-hint-text fiche__astuce">
           Touchez le titre pour le retourner.{version === "holo" || version === "legendaire" ? " Inclinez le téléphone ou bougez la souris pour faire jouer le reflet." : ""}
         </p>

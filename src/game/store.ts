@@ -3,7 +3,7 @@ import { createJSONStorage, persist, type StateStorage } from "zustand/middlewar
 import { ENCHERES, GRAINE_DEMO, type Version, type VersionVendable } from "./config";
 import { ajouterTitres, avecDelta, type Badge, type Collection } from "./collection";
 import { IDS_PERSONNALITES } from "./corpus";
-import { consommerPli, enregistrerQuiz as enregistrerQuizPur, quizRestants, type QuizDuJour } from "./economie";
+import { consommerPli, enregistrerQuiz as enregistrerQuizPur, plisOuvrables, quizRestants, type QuizDuJour } from "./economie";
 import { MEMOIRE_QUESTIONS, tirerQuestions } from "./quiz";
 import {
   avancer,
@@ -26,6 +26,8 @@ export interface OptionsDemo {
   actif: boolean;
   forcerLegendaire: boolean;
   encheresAccelerees: boolean;
+  /** Plis et tampons illimités : ouvrir un pli ne consomme rien, enchérir ne débite rien. */
+  illimite: boolean;
 }
 
 export interface ResultatOuverture {
@@ -76,6 +78,10 @@ export interface ActionsJeu {
   encherir(lotId: string, montant: number): void;
   mettreEnVente(id: string, version: VersionVendable): string;
   reglerDemo(options: Partial<OptionsDemo>): void;
+  /** Active ou coupe le mode démo. À l'activation, le hasard repart de la graine fixe. */
+  activerDemo(actif: boolean): void;
+  /** Vide la salle des ventes ; elle se recrée au prochain passage. En démo, repart de la graine fixe. */
+  relancerSalle(): void;
   basculerSons(): boolean;
   reinitialiser(): void;
 }
@@ -99,8 +105,18 @@ export function etatInitial(maintenant: number, graine: number, demo: Partial<Op
     quizEnCours: null,
     questionsVues: [],
     sons: false,
-    demo: { actif: false, forcerLegendaire: false, encheresAccelerees: false, ...demo },
+    demo: { actif: false, forcerLegendaire: false, encheresAccelerees: false, illimite: false, ...demo },
   };
+}
+
+/** Plis et tampons illimités, seulement en mode démo. */
+export function illimite(etat: Pick<DonneesJeu, "demo">): boolean {
+  return etat.demo.actif && etat.demo.illimite;
+}
+
+/** Plis que le joueur peut ouvrir maintenant (Infinity en démo illimitée). */
+export function plisAOuvrir(etat: Pick<DonneesJeu, "demo" | "plisDisponibles" | "prochainPliGratuit">, maintenant: number): number {
+  return illimite(etat) ? Infinity : plisOuvrables(etat, maintenant);
 }
 
 export function dureeVente(demo: OptionsDemo): number {
@@ -156,7 +172,9 @@ export function creerMagasin(options: OptionsMagasin = {}) {
           ouvrirPli() {
             const etat = get();
             const maintenant = horloge();
-            const stock = consommerPli(etat, maintenant, etat.demo.actif);
+            const stock = illimite(etat)
+              ? { plisDisponibles: etat.plisDisponibles, prochainPliGratuit: etat.prochainPliGratuit }
+              : consommerPli(etat, maintenant, etat.demo.actif);
             const pli = avecRng((rng) =>
               tirerPli(rng, ids, etat.plisDepuisLegendaire, { forcerLegendaire: etat.demo.forcerLegendaire }),
             );
@@ -246,7 +264,10 @@ export function creerMagasin(options: OptionsMagasin = {}) {
                   enCours.push(avance);
                   continue;
                 }
+                const avantReglement = tampons;
                 ({ collection, tampons } = reglerLot({ collection, tampons }, avance));
+                // Démo illimitée : un lot gagné ne coûte rien.
+                if (illimite(etat) && avance.vendeur === "maison") tampons = Math.max(tampons, avantReglement);
                 if (avance.vendeur === "maison") {
                   // La maison remet en vente un lot de même version.
                   enCours.push(
@@ -270,7 +291,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             const lot = etat.ventes.find((l) => l.id === lotId);
             if (!lot) throw new ErreurJeu("Ce lot n'est plus en vente.");
             const disponibles = etat.tampons - tamponsEngages(etat.ventes, lotId);
-            if (montant > disponibles) {
+            if (!illimite(etat) && montant > disponibles) {
               throw new ErreurJeu(`Solde insuffisant : ${disponibles} tampons disponibles.`);
             }
             const nouveau = encherirJoueur(lot, montant, horloge());
@@ -311,6 +332,18 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             return sons;
           },
 
+          activerDemo(actif) {
+            const etat = get();
+            if (actif === etat.demo.actif) return;
+            set({ demo: { ...etat.demo, actif }, ...(actif ? { rngEtat: GRAINE_DEMO } : {}) });
+          },
+
+          relancerSalle() {
+            const etat = get();
+            set({ ventes: [], adjudications: [], prochainNumeroLot: 1, ...(etat.demo.actif ? { rngEtat: GRAINE_DEMO } : {}) });
+            get().actualiserVentes();
+          },
+
           reglerDemo(changements) {
             set({ demo: { ...get().demo, ...changements } });
           },
@@ -318,7 +351,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
           reinitialiser() {
             const { demo, sons } = get();
             const graine = demo.actif ? GRAINE_DEMO : graineAleatoire();
-            set({ ...etatInitial(horloge(), graine, { actif: demo.actif, encheresAccelerees: demo.encheresAccelerees }), sons });
+            set({ ...etatInitial(horloge(), graine, { actif: demo.actif, encheresAccelerees: demo.encheresAccelerees, illimite: demo.illimite }), sons });
           },
         };
       },
@@ -327,7 +360,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         version: 1,
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
-          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, basculerSons, reinitialiser, ...donnees } = etat;
+          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;
           return donnees;
         },
       },

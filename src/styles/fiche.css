@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 
-.fiche__carte:focus-visible {
+.fiche__carte:focus-within {
   outline: 2px solid var(--border-active-blue-france);
   outline-offset: 4px;
 }

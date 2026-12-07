@@ -166,6 +166,30 @@ describe("magasin du jeu", () => {
     expect(() => m.getState().mettreEnVente("jean-moulin", "commune" as "holo")).toThrow(ErreurJeu);
   });
 
+  it("en démo illimitée, ouvre des plis sans en consommer et enchérit sans solde", () => {
+    const { m } = magasin();
+    m.getState().activerDemo(true);
+    m.getState().reglerDemo({ illimite: true });
+    for (let i = 0; i < 5; i++) m.getState().ouvrirPli();
+    expect(m.getState().ouvertures).toBe(5);
+    m.getState().actualiserVentes();
+    const lot = m.getState().ventes[0]!;
+    expect(() => m.getState().encherir(lot.id, offreMinimale(lot))).not.toThrow();
+  });
+
+  it("repart de la graine fixe à l'activation du mode démo et rejoue la même salle", () => {
+    const { m, avancer } = magasin(42);
+    m.getState().activerDemo(true);
+    expect(m.getState().rngEtat).toBe(GRAINE_DEMO);
+    m.getState().relancerSalle();
+    const premiere = m.getState().ventes;
+    avancer(5000);
+    m.getState().relancerSalle();
+    const seconde = m.getState().ventes;
+    const relatif = (lots: typeof premiere) => lots.map((l) => ({ ...l, debut: 0, fin: l.fin - l.debut, encherisseurs: l.encherisseurs.map((e) => ({ ...e, prochaineOffreA: e.prochaineOffreA! - l.debut })), offres: l.offres.map((o) => ({ ...o, a: o.a - l.debut })) }));
+    expect(relatif(seconde)).toEqual(relatif(premiere));
+  });
+
   it("remet tout à zéro, avec la graine fixe en mode démo", () => {
     const { m } = magasin(42);
     m.getState().reglerDemo({ actif: true });

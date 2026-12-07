@@ -1,8 +1,10 @@
 import { Header } from "@codegouvfr/react-dsfr/Header";
 import { Footer } from "@codegouvfr/react-dsfr/Footer";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
-import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { urlActiveDemo } from "../lib/demo";
+import { magasin, useJeu } from "../state/jeu";
 import { BarrePartie } from "./BarrePartie";
 
 const brandTop = (
@@ -13,7 +15,6 @@ const brandTop = (
   </>
 );
 
-const homeLinkProps = { to: "/", title: "Accueil, Panthéon (maquette)" };
 
 const rubriques = [
   { texte: "Accueil", chemin: "/" },
@@ -25,6 +26,29 @@ const rubriques = [
 /** Mise en page DSFR de l'interface. La scène d'ouverture du pli n'en fait pas partie. */
 export function MiseEnPage() {
   const { pathname } = useLocation();
+  const naviguer = useNavigate();
+  const demo = useJeu((e) => e.demo.actif);
+  const appuis = useRef<number[]>([]);
+
+  // ?demo=1 (avant ou après le #) active le mode démo et ouvre le panneau.
+  useEffect(() => {
+    if (urlActiveDemo(window.location.search, window.location.hash)) {
+      magasin.getState().activerDemo(true);
+      if (!window.location.hash.startsWith("#/demo")) naviguer("/demo", { replace: true });
+    }
+  }, [naviguer]);
+
+  // 5 appuis sur le logo en moins de 3 secondes ouvrent le panneau démo.
+  const surAppuiLogo = (e: React.MouseEvent) => {
+    const t = Date.now();
+    appuis.current = [...appuis.current.filter((x) => t - x < 3000), t];
+    if (appuis.current.length >= 5) {
+      e.preventDefault();
+      appuis.current = [];
+      naviguer("/demo");
+    }
+  };
+  const homeLinkProps = { to: "/", title: "Accueil, Panthéon (maquette)", onClick: surAppuiLogo };
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -41,6 +65,14 @@ export function MiseEnPage() {
             <Badge as="span" noIcon severity="new" small>
               Maquette
             </Badge>
+            {demo ? (
+              <>
+                {" "}
+                <Badge as="span" noIcon severity="info" small>
+                  Démo
+                </Badge>
+              </>
+            ) : null}
           </>
         }
         serviceTagline="Collection de titres d'identité imaginaires"

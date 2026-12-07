@@ -30,7 +30,7 @@ Maquette web jouable sur mobile, destinée à une démo devant France Titres (ex
 - Animations : uniquement `transform` et `opacity` (le canvas est autorisé pour les éclats de cire et les particules). Viser 60 images par seconde sur un téléphone de milieu de gamme. Avec `prefers-reduced-motion` : fondus simples, sans tremblement ni particules.
 - Sons coupés par défaut, générés en Web Audio (aucun fichier son tiers). Vibration courte via `navigator.vibrate` quand le navigateur la propose (Android).
 - Mobile d'abord : référence 375 px de large. Contrastes AA. Interface DSFR visant le RGAA.
-- Mode démo : `?demo=1` (avant ou après le `#`) ou 5 appuis sur le logo.
+- Mode démo : `?demo=1` (avant ou après le `#`) ou 5 appuis sur le logo ouvrent le panneau `/#/demo`. Activer le mode démo remet le hasard sur la graine fixe 1885.
 
 ## Stack
 
@@ -74,6 +74,7 @@ Disponibles à partir de l'étape 1.
 | `npm run captures:album` | Album, fiche recto et verso, fonte et fusion sur une collection préparée ; vérifie la persistance après rechargement |
 | `npm run captures:quiz` | Trois quiz joués (3/4, 4/4, 0/4) avec les bonnes réponses lues dans le JSON, puis contrôle du quota de 3 par jour |
 | `npm run captures:ventes` | Hôtel des ventes en mode démo (ventes de 30 s) : offre du joueur, dernières secondes, marteau, vente d'un doublon |
+| `npm run recette` | Recette de bout en bout : panneau démo, gestes du sceau, Légendaire forcée, salle rejouée, remise à zéro, axe-core, fluidité processeur bridé (résultats dans `captures/recette/`, bilan dans `docs/RECETTE.md`) |
 | `npm run captures:ouverture` | Déroule la scène d'ouverture et capture les 8 temps ; `-- --reduit` pour le mouvement réduit, `-- --graine=1` pour un pli Holographique sans Légendaire forcée |
 
 ## Méthode de travail

@@ -8,7 +8,7 @@ import { demanderInclinaison } from "../components/useReflet";
 import { RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
 import { personnalite } from "../data/personnalites";
 import { LIBELLES_VERSION } from "../game/config";
-import { plisOuvrables } from "../game/economie";
+import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
 import type { ResultatOuverture } from "../game/store";
 import { magasin, useJeu } from "../state/jeu";
@@ -56,7 +56,7 @@ export function Ouverture() {
   const [ouverturesAvant] = useState(() => magasin.getState().ouvertures);
 
   const [dimensions, setDimensions] = useState(calculerDimensions);
-  const [phase, setPhase] = useState<Phase>(() => (plisOuvrables(magasin.getState(), Date.now()) > 0 ? "entree" : "vide"));
+  const [phase, setPhase] = useState<Phase>(() => (plisAOuvrir(magasin.getState(), Date.now()) > 0 ? "entree" : "vide"));
   const [tirage, setTirage] = useState(0);
   const [resultat, setResultat] = useState<ResultatOuverture | null>(null);
   const [courant, setCourant] = useState(-1);
@@ -155,7 +155,7 @@ export function Ouverture() {
     setCourant(-1);
     setEffetFini(false);
     setTirage((n) => n + 1);
-    setPhase(plisOuvrables(magasin.getState(), Date.now()) > 0 ? "entree" : "vide");
+    setPhase(plisAOuvrir(magasin.getState(), Date.now()) > 0 ? "entree" : "vide");
   };
 
   const surEffetTermine = useCallback(() => setEffetFini(true), []);
@@ -165,7 +165,8 @@ export function Ouverture() {
   const phaseCartes: PhaseCartes =
     phase === "rupture" ? "cache" : phase === "ouverture" || phase === "eventail" || phase === "revelation" || phase === "bilan" || phase === "rangement" ? phase : "cache";
   const lumiere: Lumiere = resultat?.meilleure === "legendaire" ? "doree" : resultat?.meilleure === "holo" ? "irisee" : "blanche";
-  const restants = plisOuvrables({ plisDisponibles, prochainPliGratuit }, maintenant);
+  const demo = useJeu((e) => e.demo);
+  const restants = plisAOuvrir({ plisDisponibles, prochainPliGratuit, demo }, maintenant);
   const titreCourant = resultat && courant >= 0 ? resultat.titres[courant] : undefined;
 
   let consigne: string | null = null;
@@ -279,7 +280,7 @@ export function Ouverture() {
           </button>
           {restants > 0 ? (
             <button type="button" className="scene__bouton" onClick={autrePli}>
-              Ouvrir un autre pli ({restants})
+              Ouvrir un autre pli{restants === Infinity ? "" : ` (${restants})`}
             </button>
           ) : (
             <p className="scene__note">Prochain pli gratuit dans {formaterDuree(prochainPliGratuit - maintenant)}</p>

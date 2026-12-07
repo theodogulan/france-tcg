@@ -23,6 +23,7 @@ export function HotelDesVentes() {
   const tampons = useJeu((e) => e.tampons);
   const collection = useJeu((e) => e.collection);
   const demo = useJeu((e) => e.demo);
+  const sansLimite = demo.actif && demo.illimite;
   const [maintenant, setMaintenant] = useState(Date.now());
   const [message, setMessage] = useState<{ type: "success" | "error" | "info"; texte: string } | null>(null);
   const [annonce, setAnnonce] = useState("");
@@ -133,7 +134,7 @@ export function HotelDesVentes() {
       <div className="ventes__lots">
         {affiches.map((lot) => (
           <div key={lot.id} id={lot.id}>
-            <Lot lot={lot} maintenant={maintenant} disponibles={tampons - tamponsEngages(ventes, lot.id)} onEnchere={(montant) => encherir(lot.id, montant)} />
+            <Lot lot={lot} maintenant={maintenant} disponibles={sansLimite ? Infinity : tampons - tamponsEngages(ventes, lot.id)} onEnchere={(montant) => encherir(lot.id, montant)} />
           </div>
         ))}
       </div>

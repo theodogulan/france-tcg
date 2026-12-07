@@ -76,7 +76,7 @@ export function Album() {
             {s.entrees.map(({ p, version: v, exemplaires }) => (
               <li key={p.id} className="album__case">
                 {v ? (
-                  <Link to={`/fiche/${p.id}?v=${v}`} className="album__lien" aria-label={`${p.nom}, ${LIBELLES_VERSION[v]} : ouvrir la fiche`}>
+                  <Link to={`/fiche/${p.id}?v=${v}`} className="album__lien">
                     <Titre p={p} version={v} miniature />
                   </Link>
                 ) : (

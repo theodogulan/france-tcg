@@ -79,6 +79,15 @@ interface PropsRevelation {
 export function Revelation({ phase, titres, badges, courant, dimensions: d, particules, cibleAlbum, onEffetTermine, onRange }: PropsRevelation) {
   const reduit = useReducedMotion() ?? false;
   const [effet, setEffet] = useState<{ index: number; etape: "approche" | "retourne" | "fini" } | null>(null);
+  // Les rectos, lourds à construire, ne sont montés qu'une fois les titres posés en éventail, un par un,
+  // pendant que le joueur n'a pas encore touché l'écran : la rupture et l'ouverture restent fluides.
+  const [rectosMontes, setRectosMontes] = useState(0);
+  useEffect(() => {
+    if (phase !== "revelation" && phase !== "bilan" && phase !== "rangement") return;
+    if (rectosMontes >= titres.length) return;
+    const id = window.setTimeout(() => setRectosMontes((n) => n + 1), rectosMontes === 0 ? 50 : 120);
+    return () => clearTimeout(id);
+  }, [phase, rectosMontes, titres.length]);
   const minuteurs = useRef<number[]>([]);
 
   // Chorégraphie du titre qui arrive au centre.
@@ -212,7 +221,7 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
                   <Titre p={p} version={t.version} face="dos" />
                 </motion.div>
                 <motion.div className="carte__face carte__face--recto" animate={reduit ? { opacity: revele ? 1 : 0 } : { opacity: 1 }} transition={{ duration: 0.3 }}>
-                  <Titre p={p} version={t.version} reflet={auCentre} />
+                  {(i < rectosMontes || revele || auCentre) && <Titre p={p} version={t.version} reflet={auCentre} />}
                   {t.version === "holo" && auCentre && effetEnCours === "fini" && !reduit && <div className="carte__balayage" aria-hidden="true" />}
                   <motion.div
                     className="carte__tampon-legendaire"

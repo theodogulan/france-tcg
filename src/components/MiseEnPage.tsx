@@ -101,7 +101,7 @@ export function MiseEnPage() {
       <Footer
         accessibility="non compliant"
         domains={[]}
-        contentDescription="Maquette de démonstration réalisée par Theodo pour France Titres. Toutes les cartes présentées sont des documents fictifs, sans valeur officielle. Aucune donnée ne quitte votre navigateur."
+        contentDescription={`Maquette de démonstration réalisée par Theodo${HEBERGE ? "" : " pour France Titres"}. Toutes les cartes présentées sont des documents fictifs, sans valeur officielle. Aucune donnée ne quitte votre navigateur.`}
       />
     </>
   );

@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { activerSons } from "../audio/sons";
 import { plisAOuvrir } from "../game/store";
 import { useMaintenant } from "../lib/temps";
@@ -17,13 +17,11 @@ export function BarrePartie() {
     maintenant,
   );
   const illimite = demo.actif && demo.illimite;
-  // Sur l'accueil, les compteurs sont déjà dans le contenu : l'en-tête ne garde que le son.
-  const accueil = useLocation().pathname === "/";
 
   return (
     <div className="barre-partie">
       <div className="fr-container barre-partie__contenu">
-        {!accueil && (
+        {
           <>
             <Link
               to="/ouverture"
@@ -65,7 +63,7 @@ export function BarrePartie() {
               </span>
             </span>
           </>
-        )}
+        }
         <button
           type="button"
           className={`fr-btn fr-btn--tertiary-no-outline fr-btn--sm ${sons ? "fr-icon-volume-up-line" : "fr-icon-volume-mute-line"}`}

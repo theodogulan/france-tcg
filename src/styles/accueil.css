@@ -20,18 +20,6 @@
   margin-bottom: 2rem;
 }
 
-.accueil__statut {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.accueil__reserve {
-  font-size: 0.875rem;
-}
-
 .accueil__boutons {
   margin-bottom: 0.5rem;
 }

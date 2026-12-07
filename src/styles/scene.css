@@ -406,6 +406,13 @@
   cursor: pointer;
 }
 
+/* Le DSFR colore tout bouton survolé ou pressé (souris) : sur cette couche tactile, ce serait un voile gris opaque. */
+.scene__toucher:hover,
+.scene__toucher:active,
+.scene__toucher:focus {
+  background: transparent !important;
+}
+
 .scene__consigne {
   position: absolute;
   z-index: 14;

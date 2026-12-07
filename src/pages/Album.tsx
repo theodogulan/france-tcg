@@ -26,7 +26,7 @@ export function Album() {
 
   return (
     <>
-      <h1>Album</h1>
+      <h1>Ma collection</h1>
       <p className="fr-text--lead album__progression">
         <strong>
           {prog.personnalites}/{prog.totalPersonnalites}

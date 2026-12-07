@@ -50,7 +50,7 @@ await page.getByRole("button", { name: "Forcer une Légendaire au prochain boost
 await page.goto(`${BASE_URL}/#/`);
 await attendre(300);
 let gestes = 0;
-await page.getByRole("link", { name: "Ouvrir un booster" }).click();
+await page.getByRole("link", { name: /^Ouvrir (un|mon)/ }).click();
 gestes++;
 await page.waitForSelector(".scene--attente");
 const bande = await page.locator(".booster__bande").boundingBox();

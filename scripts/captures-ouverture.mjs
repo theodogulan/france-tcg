@@ -63,7 +63,7 @@ await page.goto(`${BASE_URL}/#/`, { waitUntil: "networkidle" });
 await capture("0-accueil");
 
 const t0 = Date.now();
-await page.getByRole("link", { name: "Ouvrir un booster" }).click();
+await page.getByRole("link", { name: /^Ouvrir (un|mon)/ }).click();
 await phase("entree");
 await attendre(150);
 await capture("1-entree");

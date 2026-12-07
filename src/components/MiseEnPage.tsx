@@ -28,9 +28,9 @@ const brandTop = HEBERGE ? (
 
 const rubriques = [
   { texte: "Accueil", chemin: "/" },
-  { texte: "Album", chemin: "/album" },
+  { texte: "Ma collection", chemin: "/album" },
   { texte: "Quiz", chemin: "/quiz" },
-  { texte: "Hôtel des ventes", chemin: "/ventes" },
+  { texte: "Enchères", chemin: "/ventes" },
 ];
 
 /** Mise en page DSFR de l'interface. La scène d'ouverture du pli n'en fait pas partie. */
@@ -85,7 +85,6 @@ export function MiseEnPage() {
             ) : null}
           </>
         }
-        serviceTagline="Cartes d'identité imaginaires à collectionner"
         navigation={rubriques.map(({ texte, chemin }) => ({
           text: texte,
           linkProps: { to: chemin },

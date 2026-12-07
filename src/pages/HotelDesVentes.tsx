@@ -105,10 +105,10 @@ export function HotelDesVentes() {
 
   return (
     <div className="ventes">
-      <h1>Hôtel des ventes</h1>
+      <h1>Enchères</h1>
       <p className="fr-text--lead">
-        Enchérissez en tampons sur des cartes Holographiques et Légendaires. Chaque vente dure {dureeVente(demo) / 1000} secondes ; une offre dans les
-        10 dernières secondes relance le compte à rebours.
+        Les tampons servent ici : enchérissez sur des cartes Holographiques et Légendaires, ou mettez en vente vos doublons. Chaque vente dure{" "}
+        {dureeVente(demo) / 1000} secondes ; une offre dans les 10 dernières secondes relance le compte à rebours.
       </p>
 
       <p className="ventes__solde">

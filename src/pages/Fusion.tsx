@@ -4,8 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { sonEtincelles, sonTampon, vibrer } from "../audio/sons";
-import { Titre } from "../components/Titre";
-import { personnalite, type Personnalite } from "../data/personnalites";
+import { Carte, collectionActive, type Element } from "../collections/registre";
 import { DOUBLONS_PAR_FUSION, LIBELLES_VERSION, type Version } from "../game/config";
 import { doublons, peutFusionner, versionSuperieure } from "../game/fusion";
 import { magasin, useJeu } from "../state/jeu";
@@ -16,7 +15,7 @@ export function Fusion() {
   const [parametres] = useSearchParams();
   const collection = useJeu((e) => e.collection);
   const [resultat, setResultat] = useState<{ source: Version; obtenue: Version } | null>(null);
-  const p = personnalite(id);
+  const p = collectionActive().element(id);
   const version = parametres.get("v") as Version | null;
 
   if (!p || !version) {
@@ -64,13 +63,13 @@ export function Fusion() {
             <div className="fusion__sources">
               {Array.from({ length: DOUBLONS_PAR_FUSION }, (_, i) => (
                 <div key={i} className="fusion__source" style={{ ["--i" as string]: i - 1 }}>
-                  <Titre p={p} version={version} miniature />
+                  <Carte id={p.id} version={version} miniature />
                 </div>
               ))}
             </div>
             <span className="fusion__fleche fr-icon-arrow-down-line" />
             <div className="fusion__cible">
-              <Titre p={p} version={superieure} miniature />
+              <Carte id={p.id} version={superieure} miniature />
               <span className="fusion__cible-libelle">Version visée : {LIBELLES_VERSION[superieure]}</span>
             </div>
           </div>
@@ -95,7 +94,7 @@ export function Fusion() {
 }
 
 /** Les 3 doublons tourbillonnent, se superposent, et un tampon frappe le titre de version supérieure. */
-function AnimationFusion({ p, source, obtenue }: { p: Personnalite; source: Version; obtenue: Version }) {
+function AnimationFusion({ p, source, obtenue }: { p: Element; source: Version; obtenue: Version }) {
   const reduit = useReducedMotion() ?? false;
   const naviguer = useNavigate();
   const [etape, setEtape] = useState<"tourbillon" | "eclat" | "resultat" | "tampon">("tourbillon");
@@ -135,7 +134,7 @@ function AnimationFusion({ p, source, obtenue }: { p: Personnalite; source: Vers
                 animate={{ x: 0, y: 0, scale: reduit ? 1 : 0.85, opacity: etape === "eclat" ? 0 : 1 }}
                 transition={{ duration: etape === "eclat" ? 0.2 : 1.3, ease: "easeIn" }}
               >
-                <Titre p={p} version={source} miniature />
+                <Carte id={p.id} version={source} miniature />
               </motion.div>
             ))}
           </motion.div>
@@ -157,7 +156,7 @@ function AnimationFusion({ p, source, obtenue }: { p: Personnalite; source: Vers
             animate={{ opacity: 1, scale: 1 }}
             transition={reduit ? { duration: 0.2 } : { type: "spring", stiffness: 220, damping: 16 }}
           >
-            <Titre p={p} version={obtenue} reflet />
+            <Carte id={p.id} version={obtenue} reflet />
             <motion.div
               className="fusion-scene__tampon"
               initial={{ opacity: 0, scale: reduit ? 1 : 2.4 }}

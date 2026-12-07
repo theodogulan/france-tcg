@@ -4,6 +4,7 @@ import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { urlActiveDemo } from "../lib/demo";
+import { useCollection } from "../collections/registre";
 import { magasin, useJeu } from "../state/jeu";
 import { BarrePartie } from "./BarrePartie";
 
@@ -38,6 +39,7 @@ export function MiseEnPage() {
   const { pathname } = useLocation();
   const naviguer = useNavigate();
   const demo = useJeu((e) => e.demo.actif);
+  const collection = useCollection();
   const appuis = useRef<number[]>([]);
 
   // ?demo=1 (avant ou après le #) active le mode démo et ouvre le panneau.
@@ -85,7 +87,7 @@ export function MiseEnPage() {
             ) : null}
           </>
         }
-        serviceTagline="Collection de titres d'identité imaginaires"
+        serviceTagline={collection.accroche}
         navigation={rubriques.map(({ texte, chemin }) => ({
           text: texte,
           linkProps: { to: chemin },

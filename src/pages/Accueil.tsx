@@ -1,14 +1,20 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
-import { IDS_PERSONNALITES } from "../game/corpus";
+import { SegmentedControl } from "@codegouvfr/react-dsfr/SegmentedControl";
+import { COLLECTIONS, useCollection, type CollectionId } from "../collections/registre";
 import { progression } from "../game/collection";
 import { pliGratuitDisponible, quizRestants } from "../game/economie";
 import { plisAOuvrir } from "../game/store";
 import { compteARebours, useMaintenant } from "../lib/temps";
-import { useJeu } from "../state/jeu";
+import { changerCollection, useJeu } from "../state/jeu";
 import "../styles/accueil.css";
 
 export function Accueil() {
   const maintenant = useMaintenant();
+  const def = useCollection();
+  const segment = (id: CollectionId) => ({
+    label: COLLECTIONS[id].nom,
+    nativeInputProps: { checked: def.id === id, onChange: () => changerCollection(id) },
+  });
   const collection = useJeu((e) => e.collection);
   const tampons = useJeu((e) => e.tampons);
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
@@ -20,16 +26,19 @@ export function Accueil() {
   const stock = { plisDisponibles, prochainPliGratuit };
   const ouvrables = plisAOuvrir({ ...stock, demo: { actif: demo, illimite, forcerLegendaire: false, encheresAccelerees: false } }, maintenant);
   const gratuit = pliGratuitDisponible(stock, maintenant);
-  const prog = progression(collection, IDS_PERSONNALITES);
+  const prog = progression(collection, def.ids);
   const quiz = quizRestants(quizDuJour, maintenant, demo);
 
   return (
     <>
-      <h1>Collectionnez les titres du Panthéon</h1>
-      <p className="fr-text--lead">
-        Ouvrez des plis scellés et découvrez les titres d'identité imaginaires des personnalités entrées au Panthéon, établis
-        dans le style de leur époque.
-      </p>
+      <SegmentedControl
+        className="accueil__collections"
+        legend="Collection"
+        small
+        segments={[segment("pantheon"), segment("bd")]}
+      />
+      <h1>{def.accueilTitre}</h1>
+      <p className="fr-text--lead">{def.accueilTexte}</p>
 
       <ul className="accueil__chiffres" aria-label="Votre partie">
         <li>
@@ -44,7 +53,7 @@ export function Accueil() {
           <span className="accueil__valeur">
             {prog.personnalites}/{prog.totalPersonnalites}
           </span>
-          <span className="accueil__libelle">personnalités</span>
+          <span className="accueil__libelle">{def.pluriel}</span>
         </li>
         <li>
           <span className="accueil__valeur">

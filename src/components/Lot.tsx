@@ -1,10 +1,9 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { personnalite } from "../data/personnalites";
+import { Carte, collectionActive } from "../collections/registre";
 import { ENCHERES, LIBELLES_VERSION } from "../game/config";
 import { JOUEUR, meilleureOffre, offreMinimale, pseudo, type Lot as LotJeu } from "../game/encheres";
-import { Titre } from "./Titre";
 
 /** Un lot de l'hôtel des ventes : compte à rebours, meilleure offre, historique, enchère, et coup de marteau à l'adjudication. */
 
@@ -27,7 +26,7 @@ interface PropsLot {
 
 export function Lot({ lot, maintenant, disponibles, onEnchere }: PropsLot) {
   const reduit = useReducedMotion() ?? false;
-  const p = personnalite(lot.titre.personnaliteId)!;
+  const p = collectionActive().element(lot.titre.personnaliteId)!;
   const meilleure = meilleureOffre(lot);
   const minimum = offreMinimale(lot);
   const restant = lot.fin - maintenant;
@@ -48,7 +47,7 @@ export function Lot({ lot, maintenant, disponibles, onEnchere }: PropsLot) {
     <article className={`lot${urgent ? " lot--urgent" : ""}${termine ? " lot--termine" : ""}${sonLot ? " lot--joueur" : ""}`} aria-labelledby={`${lot.id}-titre`}>
       <div className="lot__visuel">
         <Link to={`/fiche/${p.id}?v=${lot.titre.version}`} tabIndex={-1} aria-hidden="true" className="lot__lien-visuel">
-          <Titre p={p} version={lot.titre.version} miniature />
+          <Carte id={p.id} version={lot.titre.version} miniature />
         </Link>
       </div>
       <div className="lot__infos">

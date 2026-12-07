@@ -8,10 +8,10 @@ import "../../styles/titre.css";
 import "./carte-heros.css";
 
 /**
- * Carte d'identité imaginaire de héros de BD inventé.
+ * Carte d'identité imaginaire de héros de BD (pionnier du domaine public ou héros inventé).
  * S'inspire de l'allure d'un titre moderne (fond clair à motif fin, photo en haut à gauche, champs alignés),
  * sans en reprendre aucun élément : format portrait de carte à collectionner, pas de bandes tricolores,
- * pas de Marianne ni de mention « République française », pas de MRZ, pas de puce, pas de portrait fantôme,
+ * pas de Marianne ni de mention « République française », bande façon MRZ humoristique hors de tout format, pas de puce, pas de portrait fantôme,
  * pas de libellés bilingues, aucun motif de sécurité.
  */
 
@@ -40,69 +40,70 @@ export interface Heros {
 
 export const BANDEAU_BD = "Document fictif · Collection Héros de BD";
 
-export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: Version; reflet?: boolean }) {
+export type FaceHeros = "recto" | "verso" | "dos";
+
+export function CarteHeros({
+  h,
+  version,
+  face = "recto",
+  reflet = false,
+  miniature = false,
+}: {
+  h: Heros;
+  version: Version;
+  face?: FaceHeros;
+  reflet?: boolean;
+  /** Album et listes : en-tête, photo, nom et numéro seulement, bandeau sur deux lignes. */
+  miniature?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const brillant = version === "holo" || version === "legendaire";
-  useReflet(ref, reflet && brillant);
+  useReflet(ref, reflet && brillant && face === "recto");
+
+  // Le dos est commun à toutes les cartes : il ne laisse deviner ni le héros ni la version.
+  if (face === "dos") {
+    return (
+      <div className="titre titre--dos carte-heros" role="img" aria-label="Carte face cachée, Collection Héros de BD">
+        <DosHeros />
+      </div>
+    );
+  }
+
+  const mini = miniature && face === "recto";
+  const classes = ["titre", `titre--${version}`, `titre--${face}`, "carte-heros", mini ? "titre--mini ch--mini" : null].filter(Boolean).join(" ");
+  const libelle =
+    face === "verso"
+      ? `Carte ${LIBELLES_VERSION[version]} de ${h.nom}, verso. ${BANDEAU_BD}.`
+      : `Carte ${LIBELLES_VERSION[version]} de ${h.nom}, ${h.statut === "invente" ? "héros inventé" : `personnage de ${h.createur}`}. ${BANDEAU_BD}.`;
 
   return (
-    <div
-      ref={ref}
-      className={`titre titre--${version} carte-heros`}
-      style={{ ["--famille" as string]: h.couleur, ["--accent" as string]: h.couleur }}
-      role="img"
-      aria-label={`Carte ${LIBELLES_VERSION[version]} de ${h.nom}, ${h.statut === "invente" ? "héros inventé" : `personnage de ${h.createur}`}. ${BANDEAU_BD}.`}
-    >
+    <div ref={ref} className={classes} style={{ ["--famille" as string]: h.couleur, ["--accent" as string]: h.couleur }} role="img" aria-label={libelle}>
       <div className="titre__carte ch">
-        <div className="titre__bandeau">{BANDEAU_BD}</div>
-
-        <div className="ch__corps">
-          <header className="ch__entete">
-            <span className="ch__logo" aria-hidden="true">
-              <BulleLogo />
-            </span>
-            <span className="ch__titres">
-              <span className="ch__titre">Carte d'identité</span>
-              <span className="ch__sous-titre">de héros de bande dessinée</span>
-            </span>
-          </header>
-
-          <div className="ch__haut">
-            <div className="ch__photo">
-              <PortraitHeros initiales={initiales(h.nom)} couleur={version === "commune" ? undefined : h.couleur} />
-            </div>
-            <div className="ch__identite">
-              <Champ libelle="Nom">
-                <span className="ch__nom">{h.nom}</span>
-              </Champ>
-              {h.etatCivil ? <Champ libelle="État civil">{h.etatCivil}</Champ> : null}
-              <Champ libelle="Créé par">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
-              <Champ libelle="Genre, 1re apparition">
-                {h.genre}, {h.premiereApparition}
-              </Champ>
-            </div>
-          </div>
-
-          <div className="ch__champs">
-            <Champ libelle="Origine">{h.origine}</Champ>
-            <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
-            <Champ libelle="Atout">{h.atout}</Champ>
-          </div>
-
-          <p className="ch__devise">
-            <span>{h.devise}</span>
-          </p>
+        <div className="titre__bandeau">
+          {mini ? (
+            <>
+              Document fictif
+              <br />
+              Héros de BD
+            </>
+          ) : (
+            BANDEAU_BD
+          )}
         </div>
 
-        <div className="ch__mrz" aria-label={`Bande humoristique : ${h.blagueMrz.toLowerCase()}`}>
-          {bandeHumoristique(h).map((ligne, i) => (
-            <span key={i}>{ligne}</span>
-          ))}
-        </div>
+        {face === "verso" ? <VersoHeros h={h} /> : <RectoHeros h={h} version={version} mini={mini} />}
+
+        {!mini && face === "recto" && (
+          <div className="ch__mrz" aria-label={`Bande humoristique : ${h.blagueMrz.toLowerCase()}`}>
+            {bandeHumoristique(h).map((ligne, i) => (
+              <span key={i}>{ligne}</span>
+            ))}
+          </div>
+        )}
 
         <footer className="titre__pied ch__pied">
           <span className="titre__numero">{h.numero}</span>
-          <span className="titre__delivrance">Délivré par le Bureau des bulles en {h.premiereApparition}</span>
+          <span className="titre__delivrance">{mini ? "Bureau des bulles" : `Délivré par le Bureau des bulles en ${h.premiereApparition}`}</span>
         </footer>
 
         {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
@@ -113,6 +114,105 @@ export function CarteHeros({ h, version, reflet = false }: { h: Heros; version: 
         )}
         {brillant && <div className="titre__eclat" aria-hidden="true" />}
       </div>
+    </div>
+  );
+}
+
+function Entete({ sousTitre }: { sousTitre: string }) {
+  return (
+    <header className="ch__entete">
+      <span className="ch__logo" aria-hidden="true">
+        <BulleLogo />
+      </span>
+      <span className="ch__titres">
+        <span className="ch__titre">Carte d'identité</span>
+        <span className="ch__sous-titre">{sousTitre}</span>
+      </span>
+    </header>
+  );
+}
+
+function RectoHeros({ h, version, mini }: { h: Heros; version: Version; mini: boolean }) {
+  return (
+    <div className="ch__corps">
+      <Entete sousTitre="de héros de bande dessinée" />
+      <div className="ch__haut">
+        <div className="ch__photo">
+          <PortraitHeros initiales={initiales(h.nom)} couleur={version === "commune" ? undefined : h.couleur} />
+        </div>
+        <div className="ch__identite">
+          <Champ libelle="Nom">
+            <span className="ch__nom">{h.nom}</span>
+          </Champ>
+          {!mini && (
+            <>
+              {h.etatCivil ? <Champ libelle="État civil">{h.etatCivil}</Champ> : null}
+              <Champ libelle="Créé par">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
+              <Champ libelle="Genre, 1re apparition">
+                {h.genre}, {h.premiereApparition}
+              </Champ>
+            </>
+          )}
+        </div>
+      </div>
+      {!mini && (
+        <>
+          <div className="ch__champs">
+            <Champ libelle="Origine">{h.origine}</Champ>
+            <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
+            <Champ libelle="Atout">{h.atout}</Champ>
+          </div>
+          <p className="ch__devise">
+            <span>{h.devise}</span>
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Verso : le dossier du personnage. Pour les pionniers, d'où il vient et pourquoi il est libre de droits. */
+function VersoHeros({ h }: { h: Heros }) {
+  return (
+    <div className="ch__corps ch__verso">
+      <Entete sousTitre="Dossier du personnage" />
+      {h.statut === "domaine-public" ? (
+        <div className="ch__champs">
+          <Champ libelle="Créé par">{h.createur}</Champ>
+          <Champ libelle="Première publication">
+            {h.premierePublication}, {h.premiereApparition}
+          </Champ>
+          <Champ libelle="Genre">{h.genre}</Champ>
+          <Champ libelle="Statut">Domaine public, dans sa version d'origine</Champ>
+          <p className="ch__note">{h.domainePublic}</p>
+        </div>
+      ) : (
+        <div className="ch__champs">
+          <Champ libelle="Créé par">Inventé pour la maquette</Champ>
+          <Champ libelle="Genre">{h.genre}</Champ>
+          <Champ libelle="Origine">{h.origine}</Champ>
+          <p className="ch__note">Ce héros n'existe dans aucune série : son nom, sa carte et ses aventures ont été imaginés pour la démonstration.</p>
+        </div>
+      )}
+      <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit.</p>
+    </div>
+  );
+}
+
+/** Dos commun : trame de points, grande bulle et nom de la collection. */
+function DosHeros() {
+  return (
+    <div className="titre__carte titre__carte--dos ch-dos">
+      <div className="ch-dos__bulle" aria-hidden="true">
+        <svg viewBox="0 0 40 36">
+          <path d="M4 4 h32 a3 3 0 0 1 3 3 v16 a3 3 0 0 1 -3 3 h-18 l-8 7 v-7 h-6 a3 3 0 0 1 -3 -3 v-16 a3 3 0 0 1 3 -3 z" fill="#ffd23f" stroke="#1e1e2f" strokeWidth="2" />
+          <text x="20" y="21" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="17" fill="#1e1e2f">
+            H
+          </text>
+        </svg>
+      </div>
+      <div className="ch-dos__collection">Héros de BD</div>
+      <div className="titre__bandeau titre__bandeau--dos ch-dos__bandeau">{BANDEAU_BD}</div>
     </div>
   );
 }

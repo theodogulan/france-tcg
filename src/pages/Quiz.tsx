@@ -3,7 +3,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Stepper } from "@codegouvfr/react-dsfr/Stepper";
 import { useEffect, useRef, useState } from "react";
 import { sonEtincelles, sonPapier } from "../audio/sons";
-import { personnalite } from "../data/personnalites";
+import { collectionActive, useCollection } from "../collections/registre";
 import { QUIZ } from "../game/config";
 import { quizRestants } from "../game/economie";
 import { ErreurJeu } from "../game/erreurs";
@@ -15,14 +15,16 @@ import "../styles/quiz.css";
 
 function contenu(id: string) {
   const { personnaliteId, index } = decomposer(id);
-  const p = personnalite(personnaliteId)!;
-  return { p, q: p.quiz[index]! };
+  const def = collectionActive();
+  const p = def.element(personnaliteId)!;
+  return { p, q: def.question(personnaliteId, index)!, apres: def.apresQuestion(personnaliteId) };
 }
 
 type Etape = { type: "accueil" } | { type: "question"; index: number; choix: number | null } | { type: "resultat"; bonnes: number; gain: { tampons: number; pli: boolean } };
 
 export function Quiz() {
   const maintenant = useMaintenant(10_000);
+  const def = useCollection();
   const quizDuJour = useJeu((e) => e.quizDuJour);
   const demo = useJeu((e) => e.demo.actif);
   const quizEnCours = useJeu((e) => e.quizEnCours);
@@ -73,7 +75,7 @@ export function Quiz() {
   };
 
   if (etape.type === "question" && questions.length > 0) {
-    const { p, q } = contenu(questions[etape.index]!);
+    const { p, q, apres } = contenu(questions[etape.index]!);
     const repondu = etape.choix !== null;
     const juste = etape.choix === q.reponse;
     return (
@@ -113,7 +115,7 @@ export function Quiz() {
                 description={juste ? "Bonne réponse !" : `Ce n'est pas ça. La bonne réponse était : ${q.choix[q.reponse]}.`}
                 className="fr-mb-2w"
               />
-              <p className="fr-text--sm quiz__accroche">{p.accroche.texte}</p>
+              <p className="fr-text--sm quiz__accroche">{apres}</p>
             </>
           )}
         </div>
@@ -169,9 +171,9 @@ export function Quiz() {
   return (
     <div className="quiz">
       <h1 ref={titre} tabIndex={-1}>
-        Quiz du Panthéon
+        {def.quizTitre}
       </h1>
-      <p className="fr-text--lead">{QUIZ.questions} questions sur les personnalités entrées au Panthéon.</p>
+      <p className="fr-text--lead">{QUIZ.questions} {def.quizTexte}</p>
       <ul className="quiz__regles">
         <li>
           <strong>3 bonnes réponses</strong> : un pli scellé et 20 tampons.

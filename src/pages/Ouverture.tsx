@@ -6,7 +6,7 @@ import { Particules, type ApiParticules } from "../components/Particules";
 import { Pli, type Lumiere, type PhasePli } from "../components/Pli";
 import { demanderInclinaison } from "../components/useReflet";
 import { RATIO, Revelation, type Dimensions, type PhaseCartes } from "../components/Revelation";
-import { personnalite } from "../data/personnalites";
+import { nomDe } from "../collections/registre";
 import { LIBELLES_VERSION } from "../game/config";
 import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
@@ -296,7 +296,7 @@ export function Ouverture() {
 
       <p className="fr-sr-only" aria-live="polite">
         {titreCourant && effetFini
-          ? `${LIBELLES_VERSION[titreCourant.version]} : ${personnalite(titreCourant.personnaliteId)?.nom}, ${resultat!.badges[courant] === "nouveau" ? "nouveau" : "doublon"}.`
+          ? `${LIBELLES_VERSION[titreCourant.version]} : ${nomDe(titreCourant.personnaliteId)}, ${resultat!.badges[courant] === "nouveau" ? "nouveau" : "doublon"}.`
           : phase === "bilan"
             ? "Bilan du pli."
             : ""}

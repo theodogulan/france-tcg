@@ -1,12 +1,11 @@
 import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { sonEtincelles, sonHolo, sonLegendaire, sonPapier, sonTampon } from "../audio/sons";
-import { personnalite } from "../data/personnalites";
+import { Carte } from "../collections/registre";
 import type { Badge } from "../game/collection";
 import { LIBELLES_VERSION, type Version } from "../game/config";
 import type { TitreTire } from "../game/tirage";
 import type { ApiParticules } from "./Particules";
-import { Titre } from "./Titre";
 
 /**
  * Les 3 titres du pli : dans l'enveloppe, en éventail face cachée, révélés un par un au centre,
@@ -159,7 +158,6 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
       />
 
       {titres.map((t, i) => {
-        const p = personnalite(t.personnaliteId)!;
         const auCentre = phase === "revelation" && i === courant;
         const revele = phase === "bilan" || phase === "rangement" || (phase === "revelation" && (i < courant || (auCentre && (effetEnCours === "retourne" || effetEnCours === "fini"))));
 
@@ -218,10 +216,10 @@ export function Revelation({ phase, titres, badges, courant, dimensions: d, part
                 transition={{ duration: auCentre ? choregraphie.duree : 0.45, ease: [0.45, 0, 0.2, 1] }}
               >
                 <motion.div className="carte__face carte__face--dos" animate={reduit ? { opacity: revele ? 0 : 1 } : { opacity: 1 }} transition={{ duration: 0.3 }}>
-                  <Titre p={p} version={t.version} face="dos" />
+                  <Carte id={t.personnaliteId} version={t.version} face="dos" />
                 </motion.div>
                 <motion.div className="carte__face carte__face--recto" animate={reduit ? { opacity: revele ? 1 : 0 } : { opacity: 1 }} transition={{ duration: 0.3 }}>
-                  {(i < rectosMontes || revele || auCentre) && <Titre p={p} version={t.version} reflet={auCentre} />}
+                  {(i < rectosMontes || revele || auCentre) && <Carte id={t.personnaliteId} version={t.version} reflet={auCentre} />}
                   {t.version === "holo" && auCentre && effetEnCours === "fini" && !reduit && <div className="carte__balayage" aria-hidden="true" />}
                   <motion.div
                     className="carte__tampon-legendaire"

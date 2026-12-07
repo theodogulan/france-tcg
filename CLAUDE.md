@@ -117,3 +117,10 @@ Autres faits établis :
 ## Version hébergée
 - `npm run build:heberge` produit `dist-heberge/` (chemins relatifs). Sans bloc-marque « République Française » ni Marianne ni favicon de l'État, pour qu'une page en ligne ne passe pas pour un site officiel. Retirer les liens favicon de `index.html` avant publication.
 - Publiée en page privée sur claude.ai (artefact), partage à la main par Guillaume.
+
+## Collections jouables
+- Deux collections : Panthéon et Héros de BD, choisies sur l'accueil (SegmentedControl). Le choix est gardé sous `pantheon-collection`.
+- `src/collections/registre.tsx` décrit chaque collection (identifiants, noms, familles d'album, carte, questions, textes). Les pages passent par `Carte`, `useCollection`, `collectionActive` et ne lisent plus le corpus Panthéon en direct.
+- Un magasin par collection (`pantheon-jeu`, `pantheon-jeu-bd`) : les parties ne se mélangent pas. Le mode démo et le son suivent d'une collection à l'autre. Changer de collection remonte l'application (`key`).
+- Quiz BD généré à partir des champs des cartes (créateur et année pour les pionniers, signe distinctif et atout pour les héros inventés), `aRelire: true`.
+

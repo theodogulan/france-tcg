@@ -5,9 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { sonPapier } from "../audio/sons";
-import { Titre } from "../components/Titre";
 import { demanderInclinaison } from "../components/useReflet";
-import { libelleFamille, personnalite } from "../data/personnalites";
+import { Carte, useCollection } from "../collections/registre";
 import { BAREME_FONTE, DOUBLONS_PAR_FUSION, LIBELLES_VERSION, type Version } from "../game/config";
 import { nombre } from "../game/collection";
 import { ErreurJeu } from "../game/erreurs";
@@ -25,7 +24,8 @@ export function Fiche() {
   const collection = useJeu((e) => e.collection);
   const [verso, setVerso] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; texte: string } | null>(null);
-  const p = personnalite(id);
+  const def = useCollection();
+  const p = def.element(id);
 
   if (!p) {
     return (
@@ -52,7 +52,7 @@ export function Fiche() {
         {retour}
         <h1>{p.nom}</h1>
         <p>Ce titre n'est pas encore dans votre collection.</p>
-        <p className="fr-text--lead">{p.accroche.texte}</p>
+        <p className="fr-text--lead">{def.apresQuestion(p.id)}</p>
         <Button linkProps={{ to: "/ouverture" }} iconId="fr-icon-mail-open-line">
           Ouvrir un pli
         </Button>
@@ -98,7 +98,7 @@ export function Fiche() {
       {retour}
       <h1 className="fiche__nom">{p.nom}</h1>
       <p className="fiche__sous-titre">
-        {p.vie} · {libelleFamille(p.famille)} · entrée au Panthéon en {p.entreePantheon}
+        {def.sousTitre(p.id)}
       </p>
 
       {possedees.length > 1 && (
@@ -132,10 +132,10 @@ export function Fiche() {
             transition={{ duration: 0.5, ease: [0.45, 0, 0.2, 1] }}
           >
             <motion.div className="fiche__face" animate={reduit ? { opacity: verso ? 0 : 1 } : { opacity: 1 }}>
-              <Titre p={p} version={version} reflet={!verso} />
+              <Carte id={p.id} version={version} reflet={!verso} />
             </motion.div>
             <motion.div className={`fiche__face fiche__face--verso${reduit ? " fiche__face--fondu" : ""}`} animate={reduit ? { opacity: verso ? 1 : 0 } : { opacity: 1 }}>
-              <Titre p={p} version={version} face="verso" />
+              <Carte id={p.id} version={version} face="verso" />
             </motion.div>
           </motion.div>
         </div>

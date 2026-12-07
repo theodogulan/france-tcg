@@ -1,22 +1,21 @@
 import { Select } from "@codegouvfr/react-dsfr/Select";
 import { Link, useSearchParams } from "react-router-dom";
 import { Pastilles } from "../components/Pastilles";
-import { Titre } from "../components/Titre";
-import { FAMILLES, type FamilleId } from "../data/personnalites";
+import { Carte, useCollection } from "../collections/registre";
 import { progression } from "../game/collection";
 import { LIBELLES_VERSION, VERSIONS, type Version } from "../game/config";
-import { IDS_PERSONNALITES } from "../game/corpus";
 import { construireAlbum } from "../lib/album";
 import { useJeu } from "../state/jeu";
 import "../styles/album.css";
 
 export function Album() {
   const collection = useJeu((e) => e.collection);
+  const def = useCollection();
   const [parametres, setParametres] = useSearchParams();
-  const famille = (parametres.get("famille") ?? "toutes") as FamilleId | "toutes";
+  const famille = parametres.get("famille") ?? "toutes";
   const version = (parametres.get("version") ?? "toutes") as Version | "toutes";
-  const sections = construireAlbum(collection, { famille, version });
-  const prog = progression(collection, IDS_PERSONNALITES);
+  const sections = construireAlbum(collection, { famille, version }, def);
+  const prog = progression(collection, def.ids);
 
   const regler = (cle: string, valeur: string) => {
     const suivants = new URLSearchParams(parametres);
@@ -32,7 +31,7 @@ export function Album() {
         <strong>
           {prog.personnalites}/{prog.totalPersonnalites}
         </strong>{" "}
-        personnalités ·{" "}
+        {def.pluriel} ·{" "}
         <strong>
           {prog.versions}/{prog.totalVersions}
         </strong>{" "}
@@ -45,7 +44,7 @@ export function Album() {
           nativeSelectProps={{ value: famille, onChange: (e) => regler("famille", e.target.value) }}
         >
           <option value="toutes">Toutes</option>
-          {FAMILLES.map((f) => (
+          {def.familles.map((f) => (
             <option key={f.id} value={f.id}>
               {f.libelle}
             </option>
@@ -77,7 +76,7 @@ export function Album() {
               <li key={p.id} className="album__case">
                 {v ? (
                   <Link to={`/fiche/${p.id}?v=${v}`} className="album__lien">
-                    <Titre p={p} version={v} miniature />
+                    <Carte id={p.id} version={v} miniature />
                   </Link>
                 ) : (
                   <div className="album__silhouette" role="img" aria-label={`${p.nom} : titre${version !== "toutes" ? ` ${LIBELLES_VERSION[version]}` : ""} non obtenu`}>

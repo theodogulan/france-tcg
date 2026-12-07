@@ -3,7 +3,7 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useEffect, useRef, useState } from "react";
 import { sonEtincelles, sonTampon, vibrer } from "../audio/sons";
 import { Lot } from "../components/Lot";
-import { PERSONNALITES } from "../data/personnalites";
+import { useCollection } from "../collections/registre";
 import { ENCHERES, LIBELLES_VERSION, type VersionVendable } from "../game/config";
 import { JOUEUR, meilleureOffre, pseudo, tamponsEngages, type Lot as LotJeu } from "../game/encheres";
 import { ErreurJeu } from "../game/erreurs";
@@ -98,7 +98,8 @@ export function HotelDesVentes() {
   };
 
   const affiches = [...ventes, ...adjudications.filter((l) => maintenant - l.fin < AFFICHAGE_ADJUDICATION_MS)].sort((a, b) => numero(a) - numero(b));
-  const aVendre = PERSONNALITES.flatMap((p) =>
+  const def = useCollection();
+  const aVendre = def.elements.flatMap((p) =>
     (["holo", "legendaire"] as const).filter((v) => doublons(collection, p.id, v) > 0).map((v) => ({ p, v, n: doublons(collection, p.id, v) })),
   );
 

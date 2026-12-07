@@ -28,15 +28,23 @@ function calculerDimensions(): Dimensions {
   const vh = window.innerHeight;
   const haut = 68;
   const bas = 84;
-  const largeurPli = Math.min(vw * 0.82, 340);
-  const rang = Math.min(((vw - 56) / 3) * 0.92, (vh * 0.17) / RATIO, 120);
+  const largeurPli = Math.min(vw * 0.82, vh * 0.62, 400);
+  const rang = Math.min(((vw - 56) / 3) * 0.92, (vh * 0.2) / RATIO, 150);
   const rangY = vh / 2 - bas - (rang * RATIO) / 2;
   const placeFocus = vh - haut - bas - rang * RATIO - 56;
-  const focus = Math.min(vw * 0.76, placeFocus / RATIO, 330);
+  const focus = Math.min(vw * 0.76, placeFocus / RATIO, 400);
   const focusY = -vh / 2 + haut + (focus * RATIO) / 2;
-  const bilan = Math.min((vw - 48) / 3, 150);
+  const paysage = vw >= vh * 1.15;
+  const bilan = Math.min((vw - 48) / 3, vh * 0.3 / RATIO, 220);
   const bilanY = -Math.min(60, vh * 0.06);
-  return { vw, vh, largeurPli, focus, rang, bilan, focusY, rangY, bilanY };
+  if (paysage) {
+    // Écran large : la carte révélée prend toute la hauteur utile, les autres se rangent en colonne à sa droite.
+    const utile = vh - 64 - 60 - 44;
+    const focusP = Math.min(vw * 0.4, utile / RATIO, 480);
+    const rangP = Math.min((utile / 3 - 14) / RATIO, 140);
+    return { vw, vh, largeurPli, focus: focusP, rang: rangP, bilan, focusY: (64 - 60 - 44) / 2, rangY, bilanY, paysage, rangX: focusP / 2 + rangP / 2 + 56 };
+  }
+  return { vw, vh, largeurPli, focus, rang, bilan, focusY, rangY, bilanY, paysage, rangX: 0 };
 }
 
 function formaterDuree(ms: number): string {

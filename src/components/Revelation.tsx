@@ -27,6 +27,9 @@ export interface Dimensions {
   focusY: number;
   rangY: number;
   bilanY: number;
+  /** Écran large : la carte au centre prend toute la hauteur, les autres s'alignent en colonne à sa droite. */
+  paysage: boolean;
+  rangX: number;
 }
 
 interface Position {
@@ -42,10 +45,17 @@ function positionDans(d: Dimensions, i: number): Position {
   return { x: (i - 1) * 5, y: -d.largeurPli * 0.09 + Math.abs(i - 1) * 4, scale: (0.56 * d.largeurPli) / d.focus, rotate: (i - 1) * 2.5 };
 }
 function positionRang(d: Dimensions, i: number): Position {
+  if (d.paysage) return { x: d.rangX, y: (i - 1) * (d.rang * RATIO + 14), scale: d.rang / d.focus, rotate: 0 };
   return { x: (i - 1) * (d.rang + 12), y: d.rangY, scale: d.rang / d.focus, rotate: 0 };
 }
-function positionEventail(d: Dimensions, i: number): Position {
+function positionEventail(d: Dimensions, i: number, attente = false): Position {
   const r = positionRang(d, i);
+  if (d.paysage && !attente) return r;
+  // Avant la première carte, sur grand écran : l'éventail est gros et au centre, pas coincé en bas.
+  const grand = Math.min(d.focus * 0.78, ((d.vw - 56) / 3) * 0.92, (d.vh * 0.32) / RATIO);
+  if (attente && (d.paysage || grand > d.rang * 1.15)) {
+    return { x: (i - 1) * (grand + 14) * 0.92, y: d.vh * 0.1 + (i === 1 ? -14 : 8), scale: grand / d.focus, rotate: (i - 1) * 9 };
+  }
   return { ...r, x: r.x * 0.92, y: r.y + (i === 1 ? -10 : 6), rotate: (i - 1) * 9 };
 }
 function positionBilan(d: Dimensions, i: number): Position {
@@ -175,10 +185,10 @@ export function Revelation({ phase, titres, badges, quantites, courant, dimensio
         let keyframes: TargetAndTransition | null = null;
         if (phase === "cache" || phase === "ouverture") cible = { ...positionDans(d, i), opacity: phase === "cache" ? 0 : 1 };
         else if (phase === "eventail" || (phase === "revelation" && i > courant)) {
-          cible = positionEventail(d, i);
+          cible = positionEventail(d, i, phase === "eventail" || courant < 0);
           if (phase === "eventail") {
             const a = positionDans(d, i);
-            const f = positionEventail(d, i);
+            const f = positionEventail(d, i, true);
             keyframes = {
               x: [a.x, a.x, f.x],
               y: [a.y, a.y - d.largeurPli * 0.6, f.y],

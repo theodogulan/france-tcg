@@ -18,7 +18,8 @@
     "captures:planche": "node scripts/captures-planche.mjs",
     "captures:ouverture": "node scripts/captures-ouverture.mjs",
     "captures:album": "node scripts/captures-album.mjs",
-    "captures:quiz": "node scripts/captures-quiz.mjs"
+    "captures:quiz": "node scripts/captures-quiz.mjs",
+    "captures:ventes": "node scripts/captures-ventes.mjs"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "^1.36.2",

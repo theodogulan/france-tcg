@@ -73,6 +73,30 @@ describe("vente simulée", () => {
     }
   });
 
+  it("fait ouvrir la vente par un seul enchérisseur, les autres n'entrant en jeu qu'à la fin", () => {
+    for (let graine = 1; graine <= 100; graine++) {
+      const lot = lotHolo(graine);
+      const precoces = lot.encherisseurs.filter((e) => e.prochaineOffreA! < lot.fin - ENCHERES.reveilMs);
+      expect(precoces).toHaveLength(1);
+      const fini = jusquAuBout(lot);
+      const auteursPrecoces = new Set(fini.offres.filter((o) => o.a < lot.debut + ENCHERES.dureeMs - ENCHERES.reveilMs).map((o) => o.auteur));
+      expect(auteursPrecoces.size).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("anime la fin de vente : la plupart des ventes connaissent une offre fictive dans les 10 dernières secondes", () => {
+    let tendues = 0;
+    let adjugees = 0;
+    for (let graine = 1; graine <= 300; graine++) {
+      const fini = jusquAuBout(lotHolo(graine));
+      if (fini.statut !== "adjuge") continue;
+      adjugees++;
+      if (fini.offres.some((o) => o.a >= fini.debut + ENCHERES.dureeMs - 10_000)) tendues++;
+    }
+    console.info(`Ventes avec une offre fictive dans les 10 dernières secondes : ${tendues}/${adjugees}`);
+    expect(tendues / adjugees).toBeGreaterThan(0.8);
+  });
+
   it("donne le même déroulé, à la milliseconde, en avançant d'un coup ou seconde par seconde", () => {
     const dUnCoup = avancer(lotHolo(), T0 + 10 * 60_000);
     expect(dUnCoup).toEqual(jusquAuBout(lotHolo()));

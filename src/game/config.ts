@@ -62,6 +62,13 @@ export const ENCHERES = {
   /** Une offre dans cette fenêtre finale relance le compte à rebours. */
   fenetreProlongationMs: 10_000,
   prolongationMs: 10_000,
+  /**
+   * Salle trop tôt silencieuse (question ouverte du 7 décembre 2026, réglage par défaut) : un enchérisseur, tiré
+   * au sort, ouvre la vente ; les trois autres n'entrent en jeu que dans les 15 dernières secondes. Mesuré sur
+   * 300 ventes : une offre fictive tombe dans les 10 dernières secondes de 91 % des ventes (52 % à 20 s, 2 % à 30 s).
+   * Plafonds, surenchère et intervalles des specs inchangés.
+   */
+  reveilMs: 15_000,
   intervalleMinMs: 3_000,
   intervalleMaxMs: 12_000,
   plafondMin: 0.8,

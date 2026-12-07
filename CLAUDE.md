@@ -73,6 +73,7 @@ Disponibles à partir de l'étape 1.
 | `npm run captures:planche` | Planche des gabarits section par section, titres en grand, détection des débordements |
 | `npm run captures:album` | Album, fiche recto et verso, fonte et fusion sur une collection préparée ; vérifie la persistance après rechargement |
 | `npm run captures:quiz` | Trois quiz joués (3/4, 4/4, 0/4) avec les bonnes réponses lues dans le JSON, puis contrôle du quota de 3 par jour |
+| `npm run captures:ventes` | Hôtel des ventes en mode démo (ventes de 30 s) : offre du joueur, dernières secondes, marteau, vente d'un doublon |
 | `npm run captures:ouverture` | Déroule la scène d'ouverture et capture les 8 temps ; `-- --reduit` pour le mouvement réduit, `-- --graine=1` pour un pli Holographique sans Légendaire forcée |
 
 ## Méthode de travail
@@ -97,10 +98,10 @@ Défauts proposés à l'étape 0 et acceptés par Guillaume le 7 décembre 2026 
 - **Livraison.** Le code vit dans l'espace de travail cloud, une archive est envoyée à Guillaume à chaque étape.
 - **Démo sur téléphone.** Serveur de dev en HTTPS auto-signé sur le réseau local (`npm run dev:https`). Si l'inclinaison n'est pas disponible ou refusée, le reflet suit le doigt ou la souris.
 
-Questions ouvertes (implémentation provisoire en attendant la réponse de Guillaume) :
+Réglages par défaut appliqués à l'étape 8, faute de réponse (à confirmer par Guillaume) :
 
-- **Prolongation.** Les specs disent « relance le compte à rebours de 10 secondes » (règles) et « rajoute 10 secondes » (prompt). Provisoire : une offre dans les 10 dernières secondes ramène le compte à rebours à 10 secondes.
-- **Salle trop tôt silencieuse.** Avec les paramètres des specs (plafond 0,8 à 1,6 fois la mise à prix, surenchère de 10 %, offre toutes les 3 à 12 s), les enchérisseurs fictifs épuisent leurs plafonds en 11 s en médiane (20 s au 90e centile) sur une vente de 90 s. Provisoire : règle appliquée à la lettre.
+- **Prolongation.** Les specs disent « relance le compte à rebours de 10 secondes » (règles) et « rajoute 10 secondes » (prompt). Retenu : une offre dans les 10 dernières secondes ramène le compte à rebours à 10 secondes (lecture de la section des règles, qui fait foi).
+- **Salle trop tôt silencieuse.** À la lettre, les enchérisseurs fictifs épuisent leurs plafonds en 11 s en médiane sur une vente de 90 s. Retenu : un enchérisseur tiré au sort ouvre la vente, les trois autres n'entrent en jeu que dans les 15 dernières secondes (`ENCHERES.reveilMs`). La fenêtre de 30 s proposée d'abord ne donnait une offre de dernière minute que dans 2 % des ventes ; 15 s en donne 91 %.
 
 Autres faits établis :
 

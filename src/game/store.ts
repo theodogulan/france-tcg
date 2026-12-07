@@ -229,18 +229,24 @@ export function creerMagasin(options: OptionsMagasin = {}) {
               return;
             }
 
+            const avances = etat.ventes.map((lot) => avancer(lot, maintenant));
+            const terminees = avances.filter((l) => l.statut !== "en_cours");
+            // Rien de visible n'a changé : on n'écrit pas. Le déroulé, déterministe, se rejouera à l'identique au prochain appel.
+            const inchange = avances.every((l, i) => {
+              const avant = etat.ventes[i]!;
+              return l.statut === avant.statut && l.offres.length === avant.offres.length && l.fin === avant.fin;
+            });
+            if (terminees.length === 0 && inchange) return;
+
             let { collection, tampons, prochainNumeroLot } = etat;
-            const terminees: Lot[] = [];
             const enCours: Lot[] = [];
             avecRng((rng) => {
-              for (const lot of etat.ventes) {
-                const avance = avancer(lot, maintenant);
+              for (const avance of avances) {
                 if (avance.statut === "en_cours") {
                   enCours.push(avance);
                   continue;
                 }
                 ({ collection, tampons } = reglerLot({ collection, tampons }, avance));
-                terminees.push(avance);
                 if (avance.vendeur === "maison") {
                   // La maison remet en vente un lot de même version.
                   enCours.push(
@@ -254,7 +260,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
               collection,
               tampons,
               prochainNumeroLot,
-              adjudications: [...terminees.reverse(), ...etat.adjudications].slice(0, ENCHERES.historiqueAdjudications),
+              adjudications: [...[...terminees].reverse(), ...etat.adjudications].slice(0, ENCHERES.historiqueAdjudications),
             });
           },
 

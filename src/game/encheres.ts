@@ -55,10 +55,13 @@ export function creerLot(parametres: {
   const { id, titre, vendeur, debut, graine, dureeMs } = parametres;
   const rng = creerRng(graine);
   const miseAPrix = ENCHERES.miseAPrix[titre.version];
-  const encherisseurs = ENCHERISSEURS.map((e) => ({
+  const ouvreur = rng.entier(ENCHERISSEURS.length);
+  // Les enchérisseurs autres que l'ouvreur se réveillent dans les 30 dernières secondes.
+  const reveil = Math.max(debut, debut + dureeMs - ENCHERES.reveilMs);
+  const encherisseurs = ENCHERISSEURS.map((e, i) => ({
     id: e.id,
     plafond: Math.round(miseAPrix * rng.entre(ENCHERES.plafondMin, ENCHERES.plafondMax)),
-    prochaineOffreA: debut + intervalle(rng),
+    prochaineOffreA: (i === ouvreur ? debut : reveil) + intervalle(rng),
   }));
   return {
     id,

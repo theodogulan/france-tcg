@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
 import { collectionActive, COLLECTIONS, definirCollection, type CollectionId } from "../collections/registre";
-import { creerMagasin, type EtatJeu } from "../game/store";
+import { creerMagasin, type EtatJeu, type ResultatOuverture } from "../game/store";
 
 /**
  * Un magasin par collection, chacun persisté sous sa propre clé : changer de collection ne mélange pas les parties.
@@ -34,4 +34,15 @@ export function changerCollection(id: CollectionId) {
 
 export function useJeu<T>(selecteur: (etat: EtatJeu) => T): T {
   return useStore(magasin, selecteur);
+}
+
+/**
+ * Ouvre un booster France TCG. Depuis la collection Panthéon, au moins une des trois cartes est un héros de BD,
+ * rangé dans l'album de la collection Héros de BD.
+ */
+export function ouvrirBooster(): ResultatOuverture {
+  if (collectionActive().id === "pantheon") {
+    return magasin.getState().ouvrirPli({ ids: COLLECTIONS.bd.ids, recevoir: (titres) => magasinDe("bd").getState().recevoirTitres(titres) });
+  }
+  return magasin.getState().ouvrirPli();
 }

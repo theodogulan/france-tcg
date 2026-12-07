@@ -211,4 +211,21 @@ describe("magasin du jeu", () => {
     m.setState({ plisDisponibles: 0 });
     expect(recharger().getState().plisDisponibles).toBe(0);
   });
+
+  it("booster mêlé : au moins une carte de l'autre collection, rangée dans sa partie, mêmes versions", () => {
+    const { m } = magasin();
+    const autre = magasin();
+    const idsAutre = ["x1", "x2", "x3"];
+    m.getState().activerDemo(true);
+    for (let n = 0; n < 20; n++) {
+      m.setState({ plisDisponibles: 1 });
+      const r = m.getState().ouvrirPli({ ids: idsAutre, recevoir: (t) => autre.m.getState().recevoirTitres(t) });
+      expect(r.titres.some((t) => idsAutre.includes(t.personnaliteId))).toBe(true);
+      expect(r.badges).toHaveLength(3);
+      expect(r.titres).toHaveLength(3);
+    }
+    const chez = (c: Record<string, unknown>) => Object.keys(c).filter((k) => idsAutre.includes(k)).length;
+    expect(chez(autre.m.getState().collection)).toBeGreaterThan(0);
+    expect(chez(m.getState().collection)).toBe(0);
+  });
 });

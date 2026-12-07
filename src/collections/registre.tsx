@@ -165,12 +165,19 @@ export function useCollection(): DefCollection {
 
 /** Carte de la collection active (titre du Panthéon ou carte de héros). */
 export function Carte(props: PropsCarte) {
-  const { Carte: C } = useCollection();
+  const active = useCollection();
+  // Un booster peut mêler les collections : la carte se résout par son identifiant.
+  const { Carte: C } = collectionDe(props.id) ?? active;
   return <C {...props} />;
 }
 
+/** Collection qui possède cette carte, s'il y en a une. */
+function collectionDe(id: string): DefCollection | undefined {
+  return Object.values(COLLECTIONS).find((c) => c.ids.includes(id));
+}
+
 export function nomDe(id: string): string {
-  return collectionActive().element(id)?.nom ?? id;
+  return (collectionDe(id) ?? collectionActive()).element(id)?.nom ?? id;
 }
 
 export { libelleFamille };

@@ -65,8 +65,18 @@ export interface DonneesJeu {
   demo: OptionsDemo;
 }
 
+/** Cartes d'une autre collection mêlées au booster : au moins une carte sur trois en vient. */
+export interface MelangeBooster {
+  /** Identifiants de l'autre collection. */
+  ids: readonly string[];
+  /** Range les cartes de l'autre collection dans sa propre partie et renvoie leurs badges, dans l'ordre. */
+  recevoir(titres: TitreTire[]): Badge[];
+}
+
 export interface ActionsJeu {
-  ouvrirPli(): ResultatOuverture;
+  ouvrirPli(melange?: MelangeBooster): ResultatOuverture;
+  /** Reçoit des cartes tirées dans le booster d'une autre collection (pas de booster consommé). */
+  recevoirTitres(titres: TitreTire[]): Badge[];
   fusionner(id: string, version: Version): Version;
   fondre(id: string, version: Version): number;
   enregistrerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
@@ -169,7 +179,13 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         return {
           ...etatInitial(horloge(), options.graine ?? graineAleatoire()),
 
-          ouvrirPli() {
+          recevoirTitres(titres) {
+            const { collection, badges } = ajouterTitres(get().collection, titres);
+            set({ collection });
+            return badges;
+          },
+
+          ouvrirPli(melange) {
             const etat = get();
             const maintenant = horloge();
             const stock = illimite(etat)
@@ -178,11 +194,22 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             const pli = avecRng((rng) =>
               tirerPli(rng, ids, etat.plisDepuisLegendaire, { forcerLegendaire: etat.demo.forcerLegendaire }),
             );
-            const { collection, badges } = ajouterTitres(etat.collection, pli.titres);
+            // Mélange : si aucune carte de l'autre collection n'est sortie, une carte tirée au hasard est remplacée
+            // par une carte de l'autre collection (même version, donc mêmes probabilités de rareté).
+            let titres = pli.titres;
+            if (melange && melange.ids.length > 0 && !titres.some((t) => melange.ids.includes(t.personnaliteId))) {
+              const [rang, choix] = avecRng((rng) => [rng.entier(titres.length), rng.entier(melange.ids.length)] as const);
+              titres = titres.map((t, i) => (i === rang ? { ...t, personnaliteId: melange.ids[choix]! } : t));
+            }
+            const propres = titres.filter((t) => !melange?.ids.includes(t.personnaliteId));
+            const autres = titres.filter((t) => melange?.ids.includes(t.personnaliteId));
+            const { collection, badges: badgesPropres } = ajouterTitres(etat.collection, propres);
+            const badgesAutres = melange && autres.length ? melange.recevoir(autres) : [];
+            const badges = titres.map((t) => (melange?.ids.includes(t.personnaliteId) ? badgesAutres.shift()! : badgesPropres.shift()!));
             const resultat: ResultatOuverture = {
-              titres: pli.titres,
+              titres,
               badges,
-              meilleure: meilleureVersion(pli.titres),
+              meilleure: meilleureVersion(titres),
               garantieDeclenchee: pli.garantieDeclenchee,
               legendaireForcee: pli.legendaireForcee,
             };
@@ -365,7 +392,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         },
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
-          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;
+          const { ouvrirPli, recevoirTitres, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;
           return donnees;
         },
       },

@@ -126,6 +126,7 @@ Autres faits établis :
 - Quiz BD généré à partir des champs des cartes (créateur et année pour les pionniers, signe distinctif et atout pour les héros inventés), `aRelire: true`.
 
 ## France TCG (nom du service)
+- Booster mêlé : depuis la partie Panthéon, au moins une des 3 cartes est un héros de BD (une carte tirée au hasard est remplacée par un héros, même version), rangée dans la partie Héros de BD (`ouvrirBooster` dans `src/state/jeu.ts`, `MelangeBooster` dans `store.ts`). Depuis la partie BD, les 3 cartes sont des héros. `Carte` et `nomDe` du registre retrouvent la collection par l'identifiant de la carte.
 - Le service s'appelle « France TCG » (en-tête, titre de page, pied). Les collections gardent leur nom : Panthéon, Héros de BD.
 - Vocabulaire de l'interface : « booster » (et plus « pli »), « carte » (et plus « titre ») dans les textes génériques. Les identifiants de code (`plisDisponibles`, `ouvrirPli`…) ne changent pas, pour ne pas casser les sauvegardes.
 - Accueil : la partie de la collection active en premier (boosters, tampons, actions), puis « Vos collections » avec la progression de chacune (tuiles qui changent de collection).

@@ -11,7 +11,7 @@ import { LIBELLES_VERSION } from "../game/config";
 import { plisAOuvrir } from "../game/store";
 import { ErreurJeu } from "../game/erreurs";
 import type { ResultatOuverture } from "../game/store";
-import { magasin, useJeu } from "../state/jeu";
+import { magasin, ouvrirBooster, useJeu } from "../state/jeu";
 import "../styles/scene.css";
 
 /**
@@ -104,7 +104,7 @@ export function Ouverture() {
 
   const tirer = (): ResultatOuverture | null => {
     try {
-      return magasin.getState().ouvrirPli();
+      return ouvrirBooster();
     } catch (e) {
       if (e instanceof ErreurJeu) {
         setPhase("vide");

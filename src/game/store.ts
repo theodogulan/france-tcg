@@ -53,6 +53,8 @@ export interface DonneesJeu {
   /** Nombre de plis ouverts : le bouton « Passer » apparaît dès la 2e ouverture. */
   ouvertures: number;
   dernierPli: ResultatOuverture | null;
+  /** Sons de la scène de jeu, coupés par défaut. */
+  sons: boolean;
   demo: OptionsDemo;
 }
 
@@ -65,6 +67,7 @@ export interface ActionsJeu {
   encherir(lotId: string, montant: number): void;
   mettreEnVente(id: string, version: VersionVendable): string;
   reglerDemo(options: Partial<OptionsDemo>): void;
+  basculerSons(): boolean;
   reinitialiser(): void;
 }
 
@@ -84,6 +87,7 @@ export function etatInitial(maintenant: number, graine: number, demo: Partial<Op
     rngEtat: graine >>> 0,
     ouvertures: 0,
     dernierPli: null,
+    sons: false,
     demo: { actif: false, forcerLegendaire: false, encheresAccelerees: false, ...demo },
   };
 }
@@ -266,14 +270,20 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             return lotId;
           },
 
+          basculerSons() {
+            const sons = !get().sons;
+            set({ sons });
+            return sons;
+          },
+
           reglerDemo(changements) {
             set({ demo: { ...get().demo, ...changements } });
           },
 
           reinitialiser() {
-            const { demo } = get();
+            const { demo, sons } = get();
             const graine = demo.actif ? GRAINE_DEMO : graineAleatoire();
-            set(etatInitial(horloge(), graine, { actif: demo.actif, encheresAccelerees: demo.encheresAccelerees }));
+            set({ ...etatInitial(horloge(), graine, { actif: demo.actif, encheresAccelerees: demo.encheresAccelerees }), sons });
           },
         };
       },
@@ -282,7 +292,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         version: 1,
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
-          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, reinitialiser, ...donnees } = etat;
+          const { ouvrirPli, fusionner, fondre, enregistrerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, basculerSons, reinitialiser, ...donnees } = etat;
           return donnees;
         },
       },

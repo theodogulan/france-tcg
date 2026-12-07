@@ -50,14 +50,17 @@ export function Titre({ p, version, face = "recto", reflet = false, className, s
   useReflet(ref, reflet && brillant && face !== "dos");
 
   const couleur = version === "commune" ? undefined : COULEURS_FAMILLE[p.famille];
-  const classes = ["titre", `titre--${version}`, `titre--${face}`, `titre--g-${p.gabarit}`, className].filter(Boolean).join(" ");
+  // Le dos est commun à tous les titres : il ne doit rien laisser deviner de la version.
+  const classes = ["titre", face === "dos" ? null : `titre--${version}`, `titre--${face}`, face === "dos" ? null : `titre--g-${p.gabarit}`, className]
+    .filter(Boolean)
+    .join(" ");
   const libelle =
     face === "dos"
       ? "Titre face cachée, Collection Panthéon"
       : `Titre ${LIBELLES_VERSION[version]} de ${p.nom}, ${face === "recto" ? "recto" : "verso"}. ${BANDEAU}.`;
 
   return (
-    <div ref={ref} className={classes} style={{ ...style, ["--famille" as string]: COULEURS_FAMILLE[p.famille] }} role="img" aria-label={libelle}>
+    <div ref={ref} className={classes} style={face === "dos" ? style : { ...style, ["--famille" as string]: COULEURS_FAMILLE[p.famille] }} role="img" aria-label={libelle}>
       {face === "dos" ? <Dos /> : (
         <div className="titre__carte">
           <div className="titre__bandeau">{BANDEAU}</div>

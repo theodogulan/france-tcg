@@ -1,0 +1,37 @@
+.accueil__chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .accueil__chiffres {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.accueil__chiffres li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-default-grey);
+  background: var(--background-alt-blue-france);
+}
+
+.accueil__valeur {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--text-title-blue-france);
+}
+
+.accueil__libelle {
+  font-size: 0.875rem;
+}
+
+.accueil__rebours {
+  margin-bottom: 1.5rem;
+}

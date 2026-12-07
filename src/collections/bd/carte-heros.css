@@ -1,0 +1,147 @@
+/*
+ * Carte d'identité imaginaire de héros de BD : allure de titre moderne, sans imitation d'un titre réel.
+ * Fond clair à trame de points (clin d'œil à l'impression BD), photo arrondie, champs alignés.
+ */
+
+.ch {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(circle, rgba(30, 30, 47, 0.07) 0.35cqw, transparent 0.4cqw) 0 0 / 2.6cqw 2.6cqw,
+    linear-gradient(165deg, #fdfcf8 30%, color-mix(in srgb, var(--accent) 16%, #fdfcf8));
+}
+
+.ch__corps {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  padding: 2.6cqw 4cqw 2.4cqw;
+}
+
+.ch__entete {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding-bottom: 1.6cqw;
+  border-bottom: 0.5cqw solid var(--accent);
+}
+
+.ch__logo {
+  flex: none;
+  width: 11cqw;
+}
+
+.ch__logo svg {
+  display: block;
+  width: 100%;
+}
+
+.ch__titres {
+  display: flex;
+  flex-direction: column;
+}
+
+.ch__titre {
+  font-family: Bangers, Impact, sans-serif;
+  font-size: 8.4cqw;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.titre--legendaire .ch__titre {
+  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ch__sous-titre {
+  font-family: var(--sans);
+  font-size: 3cqw;
+  letter-spacing: 0.02em;
+}
+
+.ch__haut {
+  display: grid;
+  grid-template-columns: 36cqw 1fr;
+  gap: 3cqw;
+  align-items: start;
+}
+
+.ch__photo svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0.6cqw 0.8cqw 0 rgba(30, 30, 47, 0.25));
+}
+
+.ch__identite,
+.ch__champs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+}
+
+.ch__champ {
+  display: flex;
+  flex-direction: column;
+}
+
+.ch__libelle {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 2.5cqw;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 70%, #1e1e2f);
+}
+
+.ch__valeur {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 3.5cqw;
+  line-height: 1.2;
+}
+
+.ch__nom {
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 7cqw;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ch__devise {
+  position: relative;
+  margin: auto 0 1.8cqw;
+  padding: 1.8cqw 3cqw;
+  border: 0.5cqw solid #1e1e2f;
+  border-radius: 4cqw;
+  background: #fff;
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 3.4cqw;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.ch__devise::after {
+  content: "";
+  position: absolute;
+  left: 14cqw;
+  bottom: -2.6cqw;
+  width: 4cqw;
+  height: 4cqw;
+  border-right: 0.5cqw solid #1e1e2f;
+  border-bottom: 0.5cqw solid #1e1e2f;
+  background: #fff;
+  transform: skewX(-25deg) rotate(45deg);
+}
+
+.ch__pied {
+  background: color-mix(in srgb, var(--accent) 10%, #ffffff);
+}

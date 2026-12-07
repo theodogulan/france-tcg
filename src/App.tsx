@@ -9,6 +9,7 @@ import { HotelDesVentes } from "./pages/HotelDesVentes";
 import { Introuvable } from "./pages/Introuvable";
 import { Ouverture } from "./pages/Ouverture";
 import { Planche } from "./pages/Planche";
+import { PlancheBD } from "./collections/bd/PlancheBD";
 import { Quiz } from "./pages/Quiz";
 
 export function App() {
@@ -27,6 +28,7 @@ export function App() {
         <Route path="ventes" element={<HotelDesVentes />} />
         <Route path="demo" element={<Demo />} />
         <Route path="planche" element={<Planche />} />
+        <Route path="planche-bd" element={<PlancheBD />} />
         <Route path="*" element={<Introuvable />} />
       </Route>
     </Routes>

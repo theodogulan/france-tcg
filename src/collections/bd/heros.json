@@ -1,0 +1,44 @@
+{
+  "avertissement": "Héros entièrement inventés pour la maquette. Aucun personnage existant, aucun emprunt à une série publiée.",
+  "heros": [
+    {
+      "id": "lou-farandole",
+      "prenom": "Lou",
+      "nom": "Farandole",
+      "genre": "Aventure",
+      "premiereApparition": 1934,
+      "origine": "Biarritz",
+      "signeDistinctif": "Une écharpe rouge qui ne se dénoue jamais",
+      "atout": "Pose son hydravion sur n'importe quel lac",
+      "devise": "Plus haut que les nuages !",
+      "couleur": "#d9534f",
+      "numero": "HB-1934-FARANDOLE"
+    },
+    {
+      "id": "barnabe-tambouille",
+      "prenom": "Barnabé",
+      "nom": "Tambouille",
+      "genre": "Humour",
+      "premiereApparition": 1961,
+      "origine": "Lille",
+      "signeDistinctif": "Des lunettes recollées au sparadrap",
+      "atout": "Transforme un grille-pain en fusée, sans le vouloir",
+      "devise": "Ça devait marcher !",
+      "couleur": "#e8a317",
+      "numero": "HB-1961-TAMBOUILLE"
+    },
+    {
+      "id": "zenaide-brume",
+      "prenom": "Zénaïde",
+      "nom": "Brume",
+      "genre": "Polar",
+      "premiereApparition": 1977,
+      "origine": "Marseille",
+      "signeDistinctif": "Un imperméable mauve, par tous les temps",
+      "atout": "Ne lâche jamais une piste",
+      "devise": "La vérité finit toujours par sortir du brouillard.",
+      "couleur": "#7b5ea7",
+      "numero": "HB-1977-BRUME"
+    }
+  ]
+}

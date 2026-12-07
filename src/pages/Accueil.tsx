@@ -107,10 +107,7 @@ export function Accueil() {
     <>
       <h1 className="accueil__titre">Jouez. Ouvrez. Collectionnez.</h1>
       <p className="fr-text--lg accueil__accroche">
-        Gagnez des boosters et collectionnez des cartes d'identité imaginaires.{" "}
-        <span className="accueil__promesse">
-          Tout se gagne en jouant, rien ne s'achète.
-        </span>
+        Gagnez des boosters et collectionnez des cartes d'identité imaginaires.
       </p>
 
       <section className="accueil__action" aria-labelledby="action-titre">

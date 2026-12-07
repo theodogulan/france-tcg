@@ -7,7 +7,17 @@ import { urlActiveDemo } from "../lib/demo";
 import { magasin, useJeu } from "../state/jeu";
 import { BarrePartie } from "./BarrePartie";
 
-const brandTop = (
+// Version hébergée (VITE_HEBERGE=1) : aucun bloc-marque de l'État, pour ne pas passer pour un site officiel.
+export const HEBERGE = import.meta.env.VITE_HEBERGE === "1";
+if (HEBERGE) document.documentElement.classList.add("heberge");
+
+const brandTop = HEBERGE ? (
+  <>
+    Maquette
+    <br />
+    Theodo
+  </>
+) : (
   <>
     République
     <br />

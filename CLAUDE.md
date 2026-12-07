@@ -113,3 +113,7 @@ Collection « Héros de BD » (branche `collection-bd`, prototype du 7 décembre
 Autres faits établis :
 
 - Corpus : l'entrée de Marc et Simonne Bloch (née Vidal, 1894-1944) au Panthéon le 23 juin 2026 est confirmée par des sources officielles (elysee.fr, culture.gouv.fr, paris.fr).
+
+## Version hébergée
+- `npm run build:heberge` produit `dist-heberge/` (chemins relatifs). Sans bloc-marque « République Française » ni Marianne ni favicon de l'État, pour qu'une page en ligne ne passe pas pour un site officiel. Retirer les liens favicon de `index.html` avant publication.
+- Publiée en page privée sur claude.ai (artefact), partage à la main par Guillaume.

@@ -59,3 +59,13 @@
   width: 100%;
   height: 100%;
 }
+
+/* Version hébergée : ni Marianne ni devise, le logo devient un simple libellé. */
+.heberge .fr-logo::before,
+.heberge .fr-logo::after {
+  display: none !important;
+}
+.heberge .fr-logo {
+  padding-top: 0;
+  font-size: 0.9rem;
+}

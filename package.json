@@ -20,7 +20,8 @@
     "captures:album": "node scripts/captures-album.mjs",
     "captures:quiz": "node scripts/captures-quiz.mjs",
     "captures:ventes": "node scripts/captures-ventes.mjs",
-    "recette": "node scripts/recette.mjs"
+    "recette": "node scripts/recette.mjs",
+    "build:heberge": "VITE_HEBERGE=1 vite build --base=./ --outDir dist-heberge"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "^1.36.2",

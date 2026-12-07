@@ -139,3 +139,10 @@ Autres faits établis :
 - Textes des héros de BD : « Créateur », genre et « 1re apparition » séparés, devise jamais présentée comme citation authentique, aucune biographie inventée.
 - L'état de collection n'est jamais sur la carte : étiquette sous la carte, « Nouvelle carte », « Déjà obtenue » ou « Déjà obtenue · ×N » (`libelleEtat` dans `Revelation.tsx`, quantités calculées dans `Ouverture.tsx`).
 
+
+## Permis de conduire (type de document)
+
+- Trois axes distincts : la collection (Panthéon, Héros de BD), le type de document (`TYPES_DOCUMENT` dans `src/data/documents.ts` : carte d'identité, permis de conduire) et la rareté (les 4 versions). Un permis n'est pas une rareté.
+- Composant réutilisable `src/collections/permis/Permis.tsx` (props `collection`, `ref_`, `version`, `miniature`, champs). Même format 63 × 88, bordures de rareté, pied (identifiant `…/P` et rareté) et portrait que les cartes du personnage. Panthéon en rose poudré, BD en à-plats et contours épais.
+- Trois champs fictifs courts (« Véhicule favori », « Destination », « Spécialité au volant »), toujours renseignés, avec la mention « Champs imaginés pour le jeu ». Jamais de permis ni d'habitude de conduite attribués à une personnalité sur la foi d'une source.
+- Aucune règle d'obtention : les permis ne sortent pas des boosters, n'entrent ni dans les totaux ni dans la progression, et les sauvegardes sont inchangées. Seuls des exemples isolés (`PERMIS_DEMO`) sont montrés sur `/#/planche`.

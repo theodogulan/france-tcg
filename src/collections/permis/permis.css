@@ -1,0 +1,287 @@
+/*
+ * Permis de conduire imaginaire. Même format et mêmes bordures de rareté que les cartes d'identité,
+ * composition propre : mention du document, portrait, nom, trois champs fictifs, pictogrammes de véhicules et tampon.
+ * Pastiche : aucune mise en page, aucun logo ni aucune mention d'un permis réel.
+ */
+
+.permis__carte {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.permis__corps {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 2.4cqw 5cqw 1.6cqw;
+}
+
+.permis__titre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  width: 100%;
+  padding-bottom: 1.4cqw;
+  font-size: 5.2cqw;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.permis__roue {
+  flex: none;
+  width: 5.4cqw;
+  height: 5.4cqw;
+  border-radius: 50%;
+  border: 0.9cqw solid currentColor;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 0.8cqw no-repeat,
+    linear-gradient(currentColor, currentColor) center / 0.8cqw 100% no-repeat;
+}
+
+.permis__portrait {
+  flex: 1 1 0;
+  min-height: 14cqw;
+  max-width: 40cqw;
+  aspect-ratio: 100 / 124;
+  position: relative;
+}
+
+.permis__portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.permis__nom {
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+  font-size: 9.6cqw;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.permis__nom--moyen {
+  font-size: 8cqw;
+}
+
+.permis__nom--long {
+  font-size: 6.8cqw;
+}
+
+.permis__champs {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 1cqw;
+}
+
+.permis__champs > div {
+  display: grid;
+  grid-template-columns: 27cqw 1fr;
+  align-items: baseline;
+  gap: 1.6cqw;
+  padding-bottom: 0.7cqw;
+  border-bottom: 0.3cqw dotted rgba(30, 30, 47, 0.45);
+}
+
+.permis__champs dt {
+  margin: 0;
+  font-size: 2.9cqw;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.permis__champs dd {
+  margin: 0;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+  font-size: 3.3cqw;
+  line-height: 1.15;
+}
+
+.permis__bas {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.permis__pictos {
+  display: flex;
+  gap: 2.4cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.permis__pictos li {
+  width: 12.5cqw;
+  color: var(--encre);
+}
+
+.permis__pictos svg,
+.permis__tampon {
+  display: block;
+  width: 100%;
+}
+
+.permis__tampon {
+  flex: none;
+  width: 15.5cqw;
+  rotate: -12deg;
+  mix-blend-mode: multiply;
+}
+
+.permis__note {
+  margin: 0;
+  font-size: 2.6cqw;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* ───── Panthéon : rose poudré, trait gravé ───── */
+
+.permis--pantheon .permis__carte {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.55), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(150, 70, 80, 0.05) 0 0.6cqw, transparent 0.6cqw 2.2cqw),
+    linear-gradient(170deg, #f8e6e2, #edcdc9);
+}
+
+.permis--pantheon .permis__titre {
+  color: #7d3b4a;
+  border-bottom: 0.6cqw double #7d3b4a;
+}
+
+.permis--pantheon .permis__nom {
+  font-weight: 800;
+}
+
+.permis--pantheon .permis__champs dt {
+  color: #7d3b4a;
+}
+
+.permis--pantheon .permis__tampon {
+  color: #a24456;
+}
+
+/* ───── Héros de BD : à-plats, contours épais, trame de points ───── */
+
+.permis--bd .permis__carte {
+  background:
+    radial-gradient(circle, rgba(30, 30, 47, 0.1) 0.4cqw, transparent 0.45cqw) 0 0 / 2.8cqw 2.8cqw,
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 30%, #fff) 0 34%, #fffdf5 34%);
+}
+
+.permis--bd .permis__titre {
+  margin-top: 0.4cqw;
+  padding: 1cqw 3cqw;
+  width: auto;
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 6.6cqw;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--accent);
+  border: 0.8cqw solid var(--encre);
+  border-radius: 1.6cqw;
+  box-shadow: 1.2cqw 1.2cqw 0 var(--encre);
+  rotate: -1.5deg;
+  text-shadow: 0.35cqw 0.35cqw 0 var(--encre);
+}
+
+.permis--bd .permis__portrait {
+  border: 0.8cqw solid var(--encre);
+  border-radius: 3cqw;
+  overflow: hidden;
+  box-shadow: 1cqw 1cqw 0 var(--encre);
+}
+
+.permis--bd .permis__nom {
+  font-family: Bangers, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 10.6cqw;
+  letter-spacing: 0.03em;
+  text-shadow: 0.4cqw 0.4cqw 0 color-mix(in srgb, var(--accent) 45%, #fff);
+}
+
+.permis--bd .permis__nom--moyen {
+  font-size: 9cqw;
+}
+
+.permis--bd .permis__nom--long {
+  font-size: 7.4cqw;
+}
+
+.permis--bd .permis__champs dt {
+  font-style: normal;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 2.6cqw;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--accent) 75%, #000);
+}
+
+.permis--bd .permis__tampon {
+  color: var(--encre);
+  width: 18cqw;
+  rotate: 6deg;
+}
+
+.permis--bd .permis__pictos li {
+  width: 11.5cqw;
+}
+
+/* ───── Miniature : le personnage, le type de document et la rareté ───── */
+
+.permis--mini .permis__corps {
+  gap: 2cqw;
+  padding-top: 3cqw;
+}
+
+.permis--mini .permis__titre {
+  font-size: 5.4cqw;
+}
+
+.permis--mini .permis__portrait {
+  max-width: 50cqw;
+}
+
+.permis--mini .permis__nom {
+  font-size: 11cqw;
+}
+
+.permis--mini .permis__nom--moyen {
+  font-size: 9.4cqw;
+}
+
+.permis--mini .permis__nom--long {
+  font-size: 8cqw;
+}
+
+.permis--bd.permis--mini .permis__titre {
+  font-size: 7cqw;
+}
+
+.permis--bd.permis--mini .permis__nom {
+  font-size: 12cqw;
+}
+
+.permis--bd .permis__champs > div {
+  grid-template-columns: 31cqw 1fr;
+}
+
+.permis--bd .permis__champs dt {
+  font-size: 2.3cqw;
+  letter-spacing: 0.02em;
+}

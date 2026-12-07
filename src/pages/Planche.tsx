@@ -1,5 +1,7 @@
 import { SegmentedControl } from "@codegouvfr/react-dsfr/SegmentedControl";
 import { useState } from "react";
+import { Permis } from "../collections/permis/Permis";
+import { PERMIS_DEMO } from "../collections/permis/permis";
 import { Titre, type Face } from "../components/Titre";
 import { GABARITS, PERSONNALITES, personnalite } from "../data/personnalites";
 import { LIBELLES_VERSION, VERSIONS, type Version } from "../game/config";
@@ -58,6 +60,30 @@ export function Planche() {
             <figure key={id} className="planche__case">
               <Titre p={personnalite(id)!} version="illustree" />
               <figcaption>{personnalite(id)!.nom}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="planche__section">
+        <h2 className="fr-h4">Permis de conduire, exemples de démonstration</h2>
+        <p>Type de document, pas une rareté. Aucun permis n'est obtenable en booster : ces exemples sont isolés et ne comptent pas dans la progression.</p>
+        <div className="planche__grille">
+          {PERMIS_DEMO.flatMap((d) =>
+            VERSIONS.map((v) => (
+              <figure key={`${d.ref}-${v}`} className="planche__case">
+                <Permis {...d} ref_={d.ref} version={v} reflet />
+                <figcaption>{`Permis, ${LIBELLES_VERSION[v]}, ${d.ref}`}</figcaption>
+              </figure>
+            )),
+          )}
+        </div>
+        <h3 className="fr-h6">Miniatures</h3>
+        <div className="planche__grille planche__grille--mini">
+          {PERMIS_DEMO.map((d) => (
+            <figure key={`mini-${d.ref}`} className="planche__case planche__case--mini">
+              <Permis {...d} ref_={d.ref} version="illustree" miniature />
+              <figcaption>{d.ref}</figcaption>
             </figure>
           ))}
         </div>

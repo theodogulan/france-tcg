@@ -22,3 +22,8 @@
   font-size: 0.8125rem;
   text-align: center;
 }
+
+/* Miniatures : la largeur d'une carte dans l'album sur mobile. */
+.planche__grille--mini {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 150px));
+}

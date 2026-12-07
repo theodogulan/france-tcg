@@ -218,7 +218,7 @@ function BulleLogo() {
  * Portrait générique de personnage (pas de ressemblance), fond tramé façon BD, en attendant l'illustration.
  * Tant qu'aucune illustration n'est fournie (`src`), l'emplacement l'annonce : « Portrait à dessiner ».
  */
-function PortraitHeros({ couleur, src, nom }: { couleur?: string; src?: string; nom: string }) {
+export function PortraitHeros({ couleur, src, nom }: { couleur?: string; src?: string; nom: string }) {
   const id = useId().replace(/:/g, "");
   const encre = "#1e1e2f";
   return (

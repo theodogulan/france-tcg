@@ -35,6 +35,18 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     }
   }
 
+  it("garde en miniature le bandeau, le numéro et la délivrance, sans élément interdit", () => {
+    for (const p of PERSONNALITES) {
+      for (const version of VERSIONS) {
+        const texte = sansBalises(renderToStaticMarkup(<Titre p={p} version={version} miniature />)).replace(/\s+/g, " ");
+        expect(texte).toContain("Document fictif Collection Panthéon");
+        expect(texte).toContain(p.numero);
+        expect(texte).toContain("Délivré par le Panthéon");
+        for (const [nom, motif] of INTERDITS) expect(texte, nom).not.toMatch(motif);
+      }
+    }
+  });
+
   it("affiche l'archive et l'anecdote au verso des seules Légendaires", () => {
     const hugo = PERSONNALITES.find((p) => p.id === "victor-hugo")!;
     expect(sansBalises(renderToStaticMarkup(<Titre p={hugo} version="legendaire" face="verso" />))).toContain(hugo.anecdote.texte.slice(0, 30));

@@ -198,6 +198,11 @@
   opacity: 0.35;
 }
 
+/* Au verso, le reflet s'efface derrière le texte pour rester lisible. */
+.titre--verso .titre__holo {
+  opacity: 0.18;
+}
+
 .titre--legendaire .titre__holo-lumiere {
   background: linear-gradient(115deg, #a67c00, #fff3b0 20%, #c9a227 40%, #fff3b0 60%, #8a6d1a 80%, #fff3b0);
 }
@@ -680,4 +685,84 @@
   .titre__eclat {
     transition: none;
   }
+}
+
+/* ---------- Miniature (album, listes) ---------- */
+
+.titre--mini .titre__bandeau {
+  padding: 1.6cqw 2cqw;
+  font-size: 7cqw;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  white-space: normal;
+}
+
+.titre--mini .titre__pied {
+  gap: 0;
+  padding: 1.6cqw 3cqw 2cqw;
+  text-align: center;
+}
+
+.titre--mini .titre__numero {
+  font-size: 6.2cqw;
+  letter-spacing: 0;
+}
+
+.titre--mini .titre__delivrance {
+  font-size: 5.4cqw;
+}
+
+.mini {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  padding: 2cqw 4cqw;
+  text-align: center;
+}
+
+.mini--ancien-regime {
+  background-color: #efe4c8;
+  background-image: repeating-linear-gradient(90deg, rgba(120, 90, 40, 0.1) 0 0.4cqw, transparent 0.4cqw 9cqw);
+}
+
+.mini--passeport-signalement {
+  background-color: #f4ecd6;
+  box-shadow: inset 0 0 0 2cqw #f4ecd6, inset 0 0 0 2.8cqw var(--encre);
+}
+
+.mini--avant-guerre {
+  background-color: #dfe3d3;
+}
+
+.mini--cartonnee {
+  background-color: #f1dfcd;
+}
+
+.mini__entete {
+  font-weight: 900;
+  font-size: 8cqw;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.titre--legendaire .mini__entete {
+  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mini__portrait {
+  width: 44cqw;
+  flex: none;
+}
+
+.mini__nom {
+  font-weight: 900;
+  font-size: 8.6cqw;
+  line-height: 1.08;
 }

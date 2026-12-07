@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "captures": "node scripts/captures.mjs",
     "captures:planche": "node scripts/captures-planche.mjs",
-    "captures:ouverture": "node scripts/captures-ouverture.mjs"
+    "captures:ouverture": "node scripts/captures-ouverture.mjs",
+    "captures:album": "node scripts/captures-album.mjs"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "^1.36.2",

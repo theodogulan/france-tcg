@@ -7,6 +7,7 @@ import { Cartonnee } from "../gabarits/Cartonnee";
 import type { PropsGabarit } from "../gabarits/communs";
 import { PasseportSignalement } from "../gabarits/PasseportSignalement";
 import { Couronne, MOTIF_LAURIER } from "./ornements";
+import { Portrait } from "./Portrait";
 import { useReflet } from "./useReflet";
 import "../styles/titre.css";
 
@@ -36,6 +37,11 @@ export interface PropsTitre {
   face?: Face;
   /** Active le reflet qui suit le doigt, la souris ou l'inclinaison (Holographique, Légendaire). */
   reflet?: boolean;
+  /**
+   * Présentation miniature pour l'album et les listes (titre de moins de 200 px de large) :
+   * bandeau sur deux lignes, en plus gros, et seulement l'en-tête, le portrait, le nom et le numéro.
+   */
+  miniature?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -44,14 +50,15 @@ export interface PropsTitre {
  * Titre d'identité imaginaire, format portrait 63 × 88.
  * Toutes les mesures internes sont en unités de conteneur (cqw) : le titre s'adapte à la largeur que lui donne son parent.
  */
-export function Titre({ p, version, face = "recto", reflet = false, className, style }: PropsTitre) {
+export function Titre({ p, version, face = "recto", reflet = false, miniature = false, className, style }: PropsTitre) {
   const ref = useRef<HTMLDivElement>(null);
   const brillant = version === "holo" || version === "legendaire";
   useReflet(ref, reflet && brillant && face !== "dos");
 
   const couleur = version === "commune" ? undefined : COULEURS_FAMILLE[p.famille];
   // Le dos est commun à tous les titres : il ne doit rien laisser deviner de la version.
-  const classes = ["titre", face === "dos" ? null : `titre--${version}`, `titre--${face}`, face === "dos" ? null : `titre--g-${p.gabarit}`, className]
+  const mini = miniature && face === "recto";
+  const classes = ["titre", face === "dos" ? null : `titre--${version}`, `titre--${face}`, face === "dos" ? null : `titre--g-${p.gabarit}`, mini ? "titre--mini" : null, className]
     .filter(Boolean)
     .join(" ");
   const libelle =
@@ -63,13 +70,25 @@ export function Titre({ p, version, face = "recto", reflet = false, className, s
     <div ref={ref} className={classes} style={face === "dos" ? style : { ...style, ["--famille" as string]: COULEURS_FAMILLE[p.famille] }} role="img" aria-label={libelle}>
       {face === "dos" ? <Dos /> : (
         <div className="titre__carte">
-          <div className="titre__bandeau">{BANDEAU}</div>
+          <div className="titre__bandeau">
+            {mini ? (
+              <>
+                Document fictif
+                <br />
+                Collection Panthéon
+              </>
+            ) : (
+              BANDEAU
+            )}
+          </div>
           <div className="titre__corps">
-            {face === "recto" ? <Recto p={p} version={version} couleur={couleur} /> : <Verso p={p} version={version} />}
+            {mini ? <MiniRecto p={p} couleur={couleur} /> : face === "recto" ? <Recto p={p} version={version} couleur={couleur} /> : <Verso p={p} version={version} />}
           </div>
           <footer className="titre__pied">
             <span className="titre__numero">{p.numero}</span>
-            <span className="titre__delivrance">Délivré par le Panthéon le {dateLongue(p.dateEntree)}</span>
+            <span className="titre__delivrance">
+              {mini ? "Délivré par le Panthéon" : `Délivré par le Panthéon le ${dateLongue(p.dateEntree)}`}
+            </span>
           </footer>
           {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
           {brillant && (
@@ -80,6 +99,24 @@ export function Titre({ p, version, face = "recto", reflet = false, className, s
           {brillant && <div className="titre__eclat" aria-hidden="true" />}
         </div>
       )}
+    </div>
+  );
+}
+
+const ENTETES_MINIATURE: Record<GabaritId, string> = {
+  "ancien-regime": "Passe-port",
+  "passeport-signalement": "Passeport",
+  "avant-guerre": "Carte d'identité",
+  cartonnee: "Carte d'identité",
+};
+
+function MiniRecto({ p, couleur }: { p: Personnalite; couleur?: string }) {
+  const rectangle = p.gabarit === "avant-guerre" || p.gabarit === "cartonnee";
+  return (
+    <div className={`mini mini--${p.gabarit}`}>
+      <span className="mini__entete">{p.variante === "etranger" ? "Carte d'étranger" : ENTETES_MINIATURE[p.gabarit]}</span>
+      <Portrait className="mini__portrait" nom={p.nom} gabarit={p.gabarit} couleur={couleur} forme={rectangle ? "rectangle" : "ovale"} />
+      <span className="mini__nom">{p.nom}</span>
     </div>
   );
 }

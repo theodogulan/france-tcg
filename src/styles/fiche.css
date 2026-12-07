@@ -1,0 +1,63 @@
+.fiche__retour {
+  margin-bottom: 1rem;
+}
+
+.fiche__nom {
+  margin-bottom: 0.25rem;
+}
+
+.fiche__sous-titre {
+  color: var(--text-mention-grey);
+}
+
+.fiche__versions {
+  margin-bottom: 0.5rem;
+}
+
+.fiche__scene {
+  margin: 0.5rem auto 1.5rem;
+  max-width: 340px;
+}
+
+.fiche__carte {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.fiche__carte:focus-visible {
+  outline: 2px solid var(--border-active-blue-france);
+  outline-offset: 4px;
+}
+
+.fiche__pivot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.fiche__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fiche__face--verso {
+  transform: rotateY(180deg);
+}
+
+.fiche__face--fondu {
+  transform: none;
+}
+
+.fiche__astuce {
+  margin-top: 0.75rem;
+  text-align: center;
+}

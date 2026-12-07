@@ -1,0 +1,46 @@
+import { Link } from "react-router-dom";
+import { activerSons } from "../audio/sons";
+import { plisOuvrables } from "../game/economie";
+import { useMaintenant } from "../lib/temps";
+import { magasin, useJeu } from "../state/jeu";
+
+/** Compteurs de la partie sous l'en-tête DSFR : plis à ouvrir, tampons, et le bouton Son. */
+export function BarrePartie() {
+  const maintenant = useMaintenant(5000);
+  const tampons = useJeu((e) => e.tampons);
+  const sons = useJeu((e) => e.sons);
+  const plisDisponibles = useJeu((e) => e.plisDisponibles);
+  const prochainPliGratuit = useJeu((e) => e.prochainPliGratuit);
+  const plis = plisOuvrables({ plisDisponibles, prochainPliGratuit }, maintenant);
+
+  return (
+    <div className="barre-partie">
+      <div className="fr-container barre-partie__contenu">
+        <Link to="/ouverture" className="barre-partie__compteur" title="Ouvrir un pli">
+          <span className="fr-icon-mail-line fr-icon--sm" aria-hidden="true" />
+          <span>
+            <strong>{plis}</strong> {plis > 1 ? "plis" : "pli"}
+          </span>
+        </Link>
+        <span className="barre-partie__compteur">
+          <svg className="barre-partie__tampon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#c9a227" />
+            <text x="12" y="16" textAnchor="middle" fontFamily="Georgia,serif" fontWeight="900" fontSize="10" fill="#5c4509">P</text>
+          </svg>
+          <span>
+            <strong id="compteur-tampons">{tampons}</strong> tampons
+          </span>
+        </span>
+        <button
+          type="button"
+          className={`fr-btn fr-btn--tertiary-no-outline fr-btn--sm ${sons ? "fr-icon-volume-up-line" : "fr-icon-volume-mute-line"}`}
+          aria-pressed={sons}
+          title={sons ? "Couper le son" : "Activer le son"}
+          onClick={() => activerSons(magasin.getState().basculerSons())}
+        >
+          {sons ? "Couper le son" : "Activer le son"}
+        </button>
+      </div>
+    </div>
+  );
+}

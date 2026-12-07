@@ -79,7 +79,9 @@ export function Ouverture() {
     };
   }, []);
 
-  useEffect(() => activerSons(sons), [sons]);
+  useEffect(() => {
+    activerSons(sons);
+  }, [sons]);
 
   useLayoutEffect(() => {
     const r = boutonAlbum.current?.getBoundingClientRect();

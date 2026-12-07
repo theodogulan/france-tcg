@@ -1,7 +1,9 @@
 import { Header } from "@codegouvfr/react-dsfr/Header";
 import { Footer } from "@codegouvfr/react-dsfr/Footer";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { BarrePartie } from "./BarrePartie";
 
 const brandTop = (
   <>
@@ -23,6 +25,10 @@ const rubriques = [
 /** Mise en page DSFR de l'interface. La scène d'ouverture du pli n'en fait pas partie. */
 export function MiseEnPage() {
   const { pathname } = useLocation();
+  // Chaque nouvelle page s'ouvre en haut.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
@@ -44,6 +50,7 @@ export function MiseEnPage() {
           isActive: chemin === "/" ? pathname === "/" : pathname.startsWith(chemin),
         }))}
       />
+      <BarrePartie />
       <main id="contenu" className="interface-principal" tabIndex={-1}>
         <div className="fr-container fr-py-4w">
           <Outlet />

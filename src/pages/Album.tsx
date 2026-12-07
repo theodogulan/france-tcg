@@ -1,10 +1,101 @@
-import { AVenir } from "../components/AVenir";
+import { Select } from "@codegouvfr/react-dsfr/Select";
+import { Link, useSearchParams } from "react-router-dom";
+import { Pastilles } from "../components/Pastilles";
+import { Titre } from "../components/Titre";
+import { FAMILLES, type FamilleId } from "../data/personnalites";
+import { progression } from "../game/collection";
+import { LIBELLES_VERSION, VERSIONS, type Version } from "../game/config";
+import { IDS_PERSONNALITES } from "../game/corpus";
+import { construireAlbum } from "../lib/album";
+import { useJeu } from "../state/jeu";
+import "../styles/album.css";
 
 export function Album() {
+  const collection = useJeu((e) => e.collection);
+  const [parametres, setParametres] = useSearchParams();
+  const famille = (parametres.get("famille") ?? "toutes") as FamilleId | "toutes";
+  const version = (parametres.get("version") ?? "toutes") as Version | "toutes";
+  const sections = construireAlbum(collection, { famille, version });
+  const prog = progression(collection, IDS_PERSONNALITES);
+
+  const regler = (cle: string, valeur: string) => {
+    const suivants = new URLSearchParams(parametres);
+    if (valeur === "toutes") suivants.delete(cle);
+    else suivants.set(cle, valeur);
+    setParametres(suivants, { replace: true });
+  };
+
   return (
     <>
       <h1>Album</h1>
-      <AVenir etape={6} contenu="Grille par famille, silhouettes pour les titres manquants, pastilles des versions possédées, filtres par famille et par version." />
+      <p className="fr-text--lead album__progression">
+        <strong>
+          {prog.personnalites}/{prog.totalPersonnalites}
+        </strong>{" "}
+        personnalités ·{" "}
+        <strong>
+          {prog.versions}/{prog.totalVersions}
+        </strong>{" "}
+        versions
+      </p>
+
+      <div className="album__filtres">
+        <Select
+          label="Famille"
+          nativeSelectProps={{ value: famille, onChange: (e) => regler("famille", e.target.value) }}
+        >
+          <option value="toutes">Toutes</option>
+          {FAMILLES.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.libelle}
+            </option>
+          ))}
+        </Select>
+        <Select
+          label="Version"
+          nativeSelectProps={{ value: version, onChange: (e) => regler("version", e.target.value) }}
+        >
+          <option value="toutes">La meilleure</option>
+          {VERSIONS.map((v) => (
+            <option key={v} value={v}>
+              {LIBELLES_VERSION[v]}
+            </option>
+          ))}
+        </Select>
+      </div>
+
+      {sections.map((s) => (
+        <section key={s.famille} className="album__famille" aria-labelledby={`famille-${s.famille}`}>
+          <h2 id={`famille-${s.famille}`} className="fr-h4">
+            {s.libelle}{" "}
+            <span className="album__compte">
+              {s.possedees}/{s.total}
+            </span>
+          </h2>
+          <ul className="album__grille">
+            {s.entrees.map(({ p, version: v, exemplaires }) => (
+              <li key={p.id} className="album__case">
+                {v ? (
+                  <Link to={`/fiche/${p.id}?v=${v}`} className="album__lien" aria-label={`${p.nom}, ${LIBELLES_VERSION[v]} : ouvrir la fiche`}>
+                    <Titre p={p} version={v} miniature />
+                  </Link>
+                ) : (
+                  <div className="album__silhouette" role="img" aria-label={`${p.nom} : titre${version !== "toutes" ? ` ${LIBELLES_VERSION[version]}` : ""} non obtenu`}>
+                    <svg viewBox="0 0 100 124" aria-hidden="true">
+                      <ellipse cx="50" cy="50" rx="17" ry="20" />
+                      <rect x="43" y="66" width="14" height="18" />
+                      <path d="M14 124 C14 96 30 82 50 82 C70 82 86 96 86 124 Z" />
+                    </svg>
+                    <span className="album__silhouette-nom">{p.nom}</span>
+                    <span className="album__silhouette-statut">{version !== "toutes" ? `${LIBELLES_VERSION[version]} à trouver` : "À trouver"}</span>
+                  </div>
+                )}
+                <Pastilles exemplaires={exemplaires} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

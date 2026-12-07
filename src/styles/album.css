@@ -1,0 +1,134 @@
+.album__progression {
+  margin-bottom: 1rem;
+}
+
+.album__filtres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.75rem;
+}
+
+.album__famille {
+  margin-top: 1.5rem;
+}
+
+.album__compte {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text-mention-grey);
+}
+
+.album__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album__case {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+}
+
+.album__lien {
+  display: block;
+  border-radius: 4.5% / 3.2%;
+  background-image: none;
+}
+
+.album__lien:focus-visible {
+  outline: 2px solid var(--border-active-blue-france);
+  outline-offset: 3px;
+}
+
+.album__silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  aspect-ratio: 63 / 88;
+  padding: 0.75rem;
+  border: 2px dashed var(--border-default-grey);
+  border-radius: 4.5% / 3.2%;
+  background: var(--background-alt-grey);
+  text-align: center;
+}
+
+.album__silhouette svg {
+  width: 55%;
+  fill: var(--background-contrast-grey);
+}
+
+.album__silhouette-nom {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-mention-grey);
+}
+
+.album__silhouette-statut {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--text-mention-grey);
+}
+
+/* Pastilles des versions */
+
+.pastilles {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastille {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: 2px solid var(--border-default-grey);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pastille--possedee {
+  border-color: transparent;
+}
+
+.pastille--commune.pastille--possedee {
+  background: #a8906a;
+}
+
+.pastille--illustree.pastille--possedee {
+  background: #417dc4;
+}
+
+.pastille--holo.pastille--possedee {
+  background: conic-gradient(#ff6ad5, #ad8cff, #94d0ff, #8ff7a7, #fff07a, #ff6ad5);
+}
+
+.pastille--legendaire.pastille--possedee {
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #c9a227 60%, #8a6d1a);
+}
+
+.pastille__nombre {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.6rem;
+  min-width: 1rem;
+  padding: 0 0.2rem;
+  border-radius: 99px;
+  background: var(--background-action-high-blue-france);
+  color: var(--text-inverted-blue-france);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+}

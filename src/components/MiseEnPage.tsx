@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { urlActiveDemo } from "../lib/demo";
 import { magasin, useJeu } from "../state/jeu";
+import logoFranceTCG from "../assets/logo-france-tcg.png";
 import { BarrePartie } from "./BarrePartie";
 
 // Version hébergée (VITE_HEBERGE=1) : aucun bloc-marque de l'État, pour ne pas passer pour un site officiel.
@@ -12,7 +13,7 @@ export const HEBERGE = import.meta.env.VITE_HEBERGE === "1";
 if (HEBERGE) document.documentElement.classList.add("heberge");
 
 const brandTop = HEBERGE ? (
-  <></>
+  <img className="logo-entete" src={logoFranceTCG} alt="France TCG" />
 ) : (
   <>
     République

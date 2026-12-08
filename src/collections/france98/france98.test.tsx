@@ -135,7 +135,7 @@ describe("France 98 : sauvegardes et jeu", () => {
 describe("France 98 : documents", () => {
   it("la carte d'identité porte la mention, les cinq champs et la référence", () => {
     const t = texte(renderToStaticMarkup(<CarteIdentiteF98 j={zidane} version="commune" />));
-    for (const s of ["FRANCE 98", "Carte d'identité de collection", "ZIDANE", "Zinédine", "23 juin 1972", "Milieu", "10", "DOCUMENT FICTIF · COLLECTION FRANCE 98", "F98-CNI-10"]) expect(t).toContain(s);
+    for (const s of ["FRANCE 98", "Carte d'identité de collection", "ZIDANE", "Zinédine", "23 juin 1972", "Milieu", "10", "COLLECTION FRANCE 98", "F98-CNI-10"]) expect(t).toContain(s);
   });
 
   it("le passeport porte rubrique sportive, club en 1998 et marque commémorative", () => {
@@ -146,7 +146,7 @@ describe("France 98 : documents", () => {
   it("la couverture est du texte réel", () => {
     const t = texte(renderToStaticMarkup(<CouverturePasseportF98 j={zidane} />));
     expect(t).toContain("PASSEPORT");
-    expect(t).toContain("DOCUMENT FICTIF · COLLECTION FRANCE 98");
+    expect(t).toContain("COLLECTION FRANCE 98");
   });
 
   it("aucune zone de lecture automatique, aucun code-barres, aucune signature, aucune rareté sur le document", () => {

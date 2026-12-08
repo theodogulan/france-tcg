@@ -28,9 +28,9 @@ const GABARIT: Record<GabaritId, (props: PropsGabarit) => React.JSX.Element> = {
   cartonnee: Cartonnee,
 };
 
-export const BANDEAU = "Document fictif · Collection Panthéon";
+export const BANDEAU = "Collection Panthéon";
 /** Le dos est commun à toutes les collections : bandeau générique. */
-export const BANDEAU_DOS = "Document fictif · France TCG";
+export const BANDEAU_DOS = "France TCG";
 
 export type Face = "recto" | "verso" | "dos";
 
@@ -74,15 +74,7 @@ export function Titre({ p, version, face = "recto", reflet = false, miniature = 
       {face === "dos" ? <Dos /> : (
         <div className="titre__carte">
           <div className="titre__bandeau">
-            {mini ? (
-              <>
-                Document fictif
-                <br />
-                Collection Panthéon
-              </>
-            ) : (
-              BANDEAU
-            )}
+            {BANDEAU}
           </div>
           <div className="titre__corps">
             {mini ? <MiniRecto p={p} couleur={couleur} /> : face === "recto" ? <Recto p={p} version={version} couleur={couleur} /> : <Verso p={p} version={version} />}

@@ -5,7 +5,7 @@ import { LIBELLES_VERSION, type Version } from "../../game/config";
 import { dateNaissance, LIBELLES_POSTE, LIBELLES_TYPE_F98, nomComplet, referenceDocument, type JoueurF98, type TypeDocumentF98 } from "./joueurs";
 import "./france98.css";
 
-export const MENTION_F98 = "Document fictif · Collection France 98";
+export const MENTION_F98 = "Collection France 98";
 
 /** Taille du nom de famille selon sa longueur : les noms longs restent sur une ligne sans devenir minuscules. */
 export function classeNomF98(nom: string): string {

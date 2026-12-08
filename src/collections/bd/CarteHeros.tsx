@@ -42,7 +42,7 @@ export interface Heros {
   portrait?: string;
 }
 
-export const BANDEAU_BD = "Document fictif · Collection Héros de BD";
+export const BANDEAU_BD = "Collection Héros de BD";
 
 export type FaceHeros = "recto" | "verso" | "dos";
 
@@ -84,15 +84,7 @@ export function CarteHeros({
     <div ref={ref} className={classes} style={{ ["--famille" as string]: h.couleur, ["--accent" as string]: h.couleur }} role="img" aria-label={libelle}>
       <div className="titre__carte ch">
         <div className="titre__bandeau">
-          {mini ? (
-            <>
-              Document fictif
-              <br />
-              Héros de BD
-            </>
-          ) : (
-            BANDEAU_BD
-          )}
+          {mini ? "Héros de BD" : BANDEAU_BD}
         </div>
 
         {face === "verso" ? <VersoHeros h={h} /> : <RectoHeros h={h} version={version} mini={mini} />}

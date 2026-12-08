@@ -11,7 +11,7 @@ Maquette web jouable sur mobile, destinée à une démo devant France Titres (ex
 ## Règles non négociables
 
 1. **Pastiche, jamais fac-similé.** Aucun format encore en circulation (CNIe 2021, carte plastifiée 1988-2021, passeport actuel), pas de carte de 1940. Sur un titre : pas de bande MRZ, pas de puce, pas de Marianne, pas de bloc-marque, pas de mention « République française », aucun guillochis, hologramme ou motif copié des titres réels. Format portrait 63 × 88, jamais paysage.
-2. **Bandeau « Document fictif · Collection Panthéon »** visible et lisible sur chaque titre, dans chaque version.
+2. **Bandeau « Collection Panthéon »** (ou Héros de BD, France 98) visible et lisible sur chaque titre, dans chaque version. La mention « Document fictif » a été retirée des cartes à la demande de Guillaume (9 décembre 2026) ; le caractère fictif reste porté par « Adresse fictive », « Autorité fictive » et « Champs imaginés pour le jeu ».
 3. **Portraits stylisés en SVG.** Aucune photo, aucune signature imitée.
 4. **La rareté porte sur la version** (Commune, Illustrée, Holographique, Légendaire), jamais sur la personne. Personnalité tirée uniformément parmi 27.
 5. **Aucun argent réel.** Les tampons se gagnent seulement en jouant (quiz, fonte), servent seulement à enchérir, ne s'achètent pas, ne se convertissent pas, ne sortent pas du jeu. Aucun pli ne s'achète.

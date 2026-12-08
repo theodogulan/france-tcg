@@ -39,7 +39,7 @@ describe("adresses fictives : affichage", () => {
     expect(t).toContain(LIBELLE_ADRESSE);
     expect(t).toContain(p.adresse.voie);
     expect(t).toContain(p.adresse.commune);
-    expect(t).toContain("Document fictif");
+    expect(t).toContain("Collection Panthéon");
   });
 
   it.each(HEROS.flatMap((h) => VERSIONS.map((v) => [h, v] as const)))("Héros de BD : même adresse sur toutes les variantes (%#)", (h, v) => {

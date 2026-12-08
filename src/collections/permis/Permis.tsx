@@ -46,7 +46,7 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
   const adresse = (p ?? h)!.adresse;
   const numero = `${(p ?? h)!.numero}/P`;
   const couleur = p ? COULEURS_FAMILLE[p.famille] : h!.couleur;
-  const bandeau = `Document fictif · Collection ${NOMS_COLLECTION[collection]}`;
+  const bandeau = `Collection ${NOMS_COLLECTION[collection]}`;
   const classes = ["titre", `titre--${version}`, "titre--recto", "permis", `permis--${collection}`, miniature ? "titre--mini permis--mini" : null].filter(Boolean).join(" ");
   const libelle = `${LIBELLES_DOCUMENT.permis} ${LIBELLES_VERSION[version]} de ${nom}. ${bandeau}. Champs imaginés pour le jeu.`;
   const nomFamille = (p ? p.etatCivil.nom : nom).toLocaleUpperCase("fr-FR");
@@ -56,15 +56,7 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
     <div ref={conteneur} className={classes} style={{ ["--famille" as string]: couleur, ["--accent" as string]: couleur }} role="img" aria-label={libelle}>
       <div className="titre__carte permis__carte">
         <div className="titre__bandeau">
-          {miniature ? (
-            <>
-              Document fictif
-              <br />
-              {NOMS_COLLECTION[collection]}
-            </>
-          ) : (
-            bandeau
-          )}
+          {miniature ? NOMS_COLLECTION[collection] : bandeau}
         </div>
 
         {miniature ? (

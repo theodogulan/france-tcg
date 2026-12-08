@@ -47,7 +47,7 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     for (const p of PERSONNALITES) {
       for (const version of VERSIONS) {
         const texte = sansBalises(renderToStaticMarkup(<Titre p={p} version={version} miniature />)).replace(/\s+/g, " ");
-        expect(texte).toContain("Document fictif Collection Panthéon");
+        expect(texte).toContain("Collection Panthéon");
         expect(texte).toContain(p.numero);
         expect(texte).toContain(p.nom);
         expect(texte).not.toContain(LIBELLES_VERSION[version]);

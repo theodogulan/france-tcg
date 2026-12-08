@@ -23,7 +23,7 @@ describe("permis de conduire", () => {
   it.each(PERMIS_DEMO.flatMap((d) => VERSIONS.map((v) => [d, v] as const)))("affiche le nom de famille en capitales, le document, la collection et trois champs pleins, sans rareté (%#)", (d, version) => {
     const t = texte(renderToStaticMarkup(<Permis {...d} ref_={d.ref} version={version} />));
     expect(t).toContain("Permis de conduire");
-    expect(t).toMatch(/Document fictif · Collection (Panthéon|Héros de BD)/);
+    expect(t).toMatch(/Collection (Panthéon|Héros de BD)/);
     for (const champ of ["Véhicule favori", "Destination", "Spécialité au volant"]) expect(t).toContain(champ);
     for (const valeur of [d.vehicule, d.destination, d.specialite]) expect(valeur.trim().length).toBeGreaterThan(2);
     expect(t).toContain("Champs imaginés pour le jeu");

@@ -41,7 +41,16 @@ constat("Panneau démo par ?demo=1", surPanneau && demoActif, `URL ${page.url().
 // 2. 5 appuis sur le logo.
 await page.goto(`${BASE_URL}/#/album`);
 await attendre(300);
-for (let i = 0; i < 5; i++) await page.locator(".fr-header__brand a").first().click();
+// Appui au centre du lien, page en haut : Playwright, lui, fait défiler le lien sous l'en-tête et croit qu'un bloc voisin l'intercepte.
+for (let i = 0; i < 5; i++) {
+  const centre = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const r = document.querySelector(".fr-header__brand a").getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  await page.mouse.click(centre.x, centre.y);
+  await attendre(120);
+}
 await attendre(300);
 constat("Panneau démo par 5 appuis sur le logo", page.url().includes("#/demo"), `URL après 5 appuis : ${page.url().replace(BASE_URL, "")}`);
 

@@ -38,14 +38,12 @@ export function useJeu<T>(selecteur: (etat: EtatJeu) => T): T {
 }
 
 /**
- * Ouvre un booster France TCG. Depuis la collection Panthéon, au moins une des trois cartes est un héros de BD,
- * rangé dans l'album de la collection Héros de BD.
+ * Ouvre un booster France TCG. Le booster est le même quelle que soit la collection affichée : au moins une des trois cartes
+ * vient de l'autre collection (un héros de BD depuis le Panthéon, une personnalité depuis les héros de BD), rangée dans son album.
  */
 export function ouvrirBooster(): ResultatOuverture {
-  if (collectionActive().id === "pantheon") {
-    return magasin.getState().ouvrirPli({ ids: COLLECTIONS.bd.ids, recevoir: (titres) => magasinDe("bd").getState().recevoirTitres(titres) });
-  }
-  return magasin.getState().ouvrirPli();
+  const autre: CollectionId = collectionActive().id === "pantheon" ? "bd" : "pantheon";
+  return magasin.getState().ouvrirPli({ ids: COLLECTIONS[autre].ids, recevoir: (titres) => magasinDe(autre).getState().recevoirTitres(titres) });
 }
 
 /** Exemplaires possédés d'une carte dans cette version, dans la partie de la collection qui la contient. */

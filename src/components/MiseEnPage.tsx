@@ -12,11 +12,7 @@ export const HEBERGE = import.meta.env.VITE_HEBERGE === "1";
 if (HEBERGE) document.documentElement.classList.add("heberge");
 
 const brandTop = HEBERGE ? (
-  <>
-    Maquette
-    <br />
-    Theodo
-  </>
+  <></>
 ) : (
   <>
     République
@@ -97,7 +93,6 @@ export function MiseEnPage() {
       <Footer
         accessibility="non compliant"
         domains={[]}
-        contentDescription={`Maquette de démonstration réalisée par Theodo${HEBERGE ? "" : " pour France Titres"}. Toutes les cartes présentées sont des documents fictifs, sans valeur officielle. Aucune donnée ne quitte votre navigateur.`}
       />
     </>
   );

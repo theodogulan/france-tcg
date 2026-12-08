@@ -126,7 +126,7 @@ Autres faits établis :
 - Quiz BD généré à partir des champs des cartes (créateur et année pour les pionniers, signe distinctif et atout pour les héros inventés), `aRelire: true`.
 
 ## France TCG (nom du service)
-- Booster mêlé, quelle que soit la collection affichée : au moins une des 3 cartes vient de l'autre collection (un héros de BD depuis le Panthéon, une personnalité depuis les héros de BD ; une carte tirée au hasard est remplacée, même version), rangée dans l'album de sa collection (`ouvrirBooster` dans `src/state/jeu.ts`, `MelangeBooster` dans `store.ts`). `Carte` et `nomDe` du registre retrouvent la collection par l'identifiant de la carte.
+- Booster mêlé, quelle que soit la collection affichée : au moins une des 3 cartes vient d'une autre collection (Panthéon, Héros de BD ou France 98, la collection active exclue ; chaque autre collection a la même chance d'être tirée, quelle que soit sa taille ; une carte tirée au hasard est remplacée, même version), rangée dans l'album de sa collection (`ouvrirBooster` dans `src/state/jeu.ts`, `MelangeBooster` dans `store.ts`). `Carte` et `nomDe` du registre retrouvent la collection par l'identifiant de la carte.
 - Le service s'appelle « France TCG » (en-tête, titre de page, pied). Les collections gardent leur nom : Panthéon, Héros de BD.
 - Vocabulaire de l'interface : « booster » (et plus « pli »), « carte » (et plus « titre ») dans les textes génériques. Les identifiants de code (`plisDisponibles`, `ouvrirPli`…) ne changent pas, pour ne pas casser les sauvegardes.
 - Accueil : titre « Jouez. Ouvrez. Collectionnez. », une seule action principale selon l'état (premier booster, booster ouvrable, quiz jouable, sinon « Voir ma collection » avec le prochain booster offert), quotas du quiz en texte hors des boutons, puis « Mes collections » (progression principale en personnages, version en secondaire, un seul bouton « Voir ma collection » par collection, qui ouvre l'album sur celle-ci). Navigation : Accueil, Ma collection (`/album`), Quiz, Enchères (`/ventes`). Les compteurs de la barre sous l'en-tête sont masqués sur l'accueil.
@@ -156,7 +156,7 @@ Autres faits établis :
 - Un identifiant du jeu = un document de base : `f98-<joueur>-cni` ou `f98-<joueur>-passeport` (44). Les variantes sont les 4 raretés existantes. Progression : `progressionF98` (joueurs découverts X/22, documents obtenus Y/44, variantes Z/176 à part). Sauvegarde sous la clé `pantheon-jeu-f98` ; les clés existantes ne changent pas.
 - Composants : `Documents98.tsx` (documents, couverture, pochette portrait pour les emplacements verticaux), `PageFrance98.tsx` (vue `/france-98`, consultation sans changer la collection de jeu, bouton « Choisir cette collection »), `PlancheF98.tsx` (`/planche-f98`, contrôle visuel).
 - Portraits : sans `portrait` (fichier local), emplacement provisoire (silhouette, « photo à venir »). Aucun portrait réel n'est fourni.
-- Obtention : France 98 suit les règles existantes quand elle est la collection choisie (booster = 2 documents de France 98 au moins, plus au moins une carte du Panthéon). Elle n'est pas mêlée aux boosters des autres collections : décision à prendre.
+- Obtention : France 98 suit les règles existantes quand elle est la collection choisie (booster = 2 documents de France 98 au moins, plus au moins une carte du Panthéon). Elle est aussi mêlée aux boosters du Panthéon et des Héros de BD (une carte France 98 peut sortir, rangée dans son album).
 
 ## Adresses fictives
 

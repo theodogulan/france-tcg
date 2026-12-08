@@ -1,5 +1,6 @@
 import { useStore } from "zustand";
-import { collectionActive, COLLECTIONS, definirCollection, type CollectionId } from "../collections/registre";
+import { collectionActive, COLLECTIONS, definirCollection, ORDRE_COLLECTIONS, type CollectionId } from "../collections/registre";
+import type { Badge } from "../game/collection";
 import type { Version } from "../game/config";
 import { creerMagasin, type EtatJeu, type ResultatOuverture } from "../game/store";
 
@@ -47,11 +48,28 @@ export function useJeu<T>(selecteur: (etat: EtatJeu) => T): T {
 
 /**
  * Ouvre un booster France TCG. Le booster est le même quelle que soit la collection affichée : au moins une des trois cartes
- * vient de l'autre collection (un héros de BD depuis le Panthéon, une personnalité depuis les héros de BD), rangée dans son album.
+ * vient d'une autre collection (Panthéon, Héros de BD ou France 98, la collection active exclue), rangée dans son album.
+ * Chaque autre collection a la même chance d'être choisie, quelle que soit sa taille.
  */
 export function ouvrirBooster(): ResultatOuverture {
-  const autre: CollectionId = collectionActive().id === "pantheon" ? "bd" : "pantheon";
-  return magasin.getState().ouvrirPli({ ids: COLLECTIONS[autre].ids, recevoir: (titres) => magasinDe(autre).getState().recevoirTitres(titres) });
+  const active = collectionActive().id;
+  const autres = ORDRE_COLLECTIONS.filter((c) => c !== active);
+  const collectionDe = (id: string) => autres.find((c) => COLLECTIONS[c].ids.includes(id))!;
+  return magasin.getState().ouvrirPli({
+    ids: autres.flatMap((c) => COLLECTIONS[c].ids),
+    groupes: autres.map((c) => COLLECTIONS[c].ids),
+    recevoir: (titres) => {
+      // Chaque carte est rangée dans l'album de sa collection ; les badges reviennent dans l'ordre des cartes.
+      const badges = new Map<number, Badge>();
+      for (const c of autres) {
+        const rangs = titres.flatMap((t, i) => (collectionDe(t.personnaliteId) === c ? [i] : []));
+        if (!rangs.length) continue;
+        const recus = magasinDe(c).getState().recevoirTitres(rangs.map((i) => titres[i]!));
+        rangs.forEach((i, k) => badges.set(i, recus[k]!));
+      }
+      return titres.map((_, i) => badges.get(i)!);
+    },
+  });
 }
 
 /** Exemplaires possédés d'une carte dans cette version, dans la partie de la collection qui la contient. */

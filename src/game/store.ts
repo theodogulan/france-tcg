@@ -67,8 +67,13 @@ export interface DonneesJeu {
 
 /** Cartes d'une autre collection mêlées au booster : au moins une carte sur trois en vient. */
 export interface MelangeBooster {
-  /** Identifiants de l'autre collection. */
+  /** Identifiants des autres collections (réunis). */
   ids: readonly string[];
+  /**
+   * Identifiants regroupés par collection, quand il y a plusieurs autres collections : la carte mêlée est tirée
+   * d'abord par collection (chacune a la même chance), puis dans la collection. Absent : tirage dans `ids`.
+   */
+  groupes?: readonly (readonly string[])[];
   /** Range les cartes de l'autre collection dans sa propre partie et renvoie leurs badges, dans l'ordre. */
   recevoir(titres: TitreTire[]): Badge[];
 }
@@ -198,8 +203,14 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             // par une carte de l'autre collection (même version, donc mêmes probabilités de rareté).
             let titres = pli.titres;
             if (melange && melange.ids.length > 0 && !titres.some((t) => melange.ids.includes(t.personnaliteId))) {
-              const [rang, choix] = avecRng((rng) => [rng.entier(titres.length), rng.entier(melange.ids.length)] as const);
-              titres = titres.map((t, i) => (i === rang ? { ...t, personnaliteId: melange.ids[choix]! } : t));
+              const groupes = melange.groupes?.filter((g) => g.length > 0);
+              const [rang, choix] = avecRng((rng) => {
+                const r = rng.entier(titres.length);
+                if (!groupes || groupes.length < 2) return [r, melange.ids[rng.entier(melange.ids.length)]!] as const;
+                const g = groupes[rng.entier(groupes.length)]!;
+                return [r, g[rng.entier(g.length)]!] as const;
+              });
+              titres = titres.map((t, i) => (i === rang ? { ...t, personnaliteId: choix } : t));
             }
             const propres = titres.filter((t) => !melange?.ids.includes(t.personnaliteId));
             const autres = titres.filter((t) => melange?.ids.includes(t.personnaliteId));

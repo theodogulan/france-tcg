@@ -79,11 +79,6 @@
   --accent-collection: #b3261e;
 }
 
-.accueil__collection--active {
-  border-color: var(--accent-collection);
-  box-shadow: inset 0 0 0 1px var(--accent-collection);
-}
-
 .accueil__collection p {
   margin: 0;
 }
@@ -132,16 +127,4 @@
 }
 
 /* Statut, pas un bouton : pastille pleine avec coche, sans bordure de bouton. */
-.accueil__collection-etat {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  border-radius: 1rem;
-  background: var(--accent-collection);
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
 
-.accueil__collection-etat::before {
-  content: "✓ ";
-}

@@ -1,8 +1,7 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   COLLECTIONS,
-  useCollection,
   type CollectionId,
 } from "../collections/registre";
 import { progression } from "../game/collection";
@@ -33,8 +32,8 @@ const pluriel = (n: number, singulier: string, plur = `${singulier}s`) =>
 type Etat = "premier" | "booster" | "quiz" | "attente";
 
 export function Accueil() {
+  const navigate = useNavigate();
   const maintenant = useMaintenant(5000);
-  const def = useCollection();
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
   const prochainPliGratuit = useJeu((e) => e.prochainPliGratuit);
   const quizDuJour = useJeu((e) => e.quizDuJour);
@@ -196,7 +195,6 @@ export function Accueil() {
       <ul className="accueil__collections">
         {ORDRE.map((id) => {
           const c = COLLECTIONS[id];
-          const active = id === def.id;
           const prog = progression(etatCollection(id).collection, c.ids);
           const part = prog.totalPersonnalites
             ? prog.personnalites / prog.totalPersonnalites
@@ -205,7 +203,7 @@ export function Accueil() {
           return (
             <li
               key={id}
-              className={`accueil__collection accueil__collection--${id}${active ? " accueil__collection--active" : ""}`}
+              className={`accueil__collection accueil__collection--${id}`}
             >
               <h3 className="accueil__collection-nom">{c.nom}</h3>
               <p className="accueil__collection-texte">{DESCRIPTION[id]}</p>
@@ -240,20 +238,19 @@ export function Accueil() {
                   Collection complète, bravo !
                 </p>
               )}
-              {active ? (
-                <p className="accueil__collection-etat">Collection en cours</p>
-              ) : (
-                <Button
-                  size="small"
-                  priority="secondary"
-                  onClick={() => changerCollection(id)}
-                  nativeButtonProps={{
-                    "aria-label": `Choisir cette collection : ${c.nom}`,
-                  }}
-                >
-                  Choisir cette collection
-                </Button>
-              )}
+              <Button
+                size="small"
+                priority="secondary"
+                onClick={() => {
+                  changerCollection(id);
+                  navigate("/album");
+                }}
+                nativeButtonProps={{
+                  "aria-label": `Voir ma collection : ${c.nom}`,
+                }}
+              >
+                Voir ma collection
+              </Button>
             </li>
           );
         })}

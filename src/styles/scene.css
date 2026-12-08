@@ -640,7 +640,10 @@
 
 /* Logo : sur la bande blanche, au centre du sachet. */
 .booster__logo {
-  margin-top: 16%;
+  display: block;
+  width: calc(var(--l) * 0.7);
+  height: auto;
+  margin-top: 9%;
 }
 
 .logo-tcg {

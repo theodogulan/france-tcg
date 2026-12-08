@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { LogoFranceTCG } from "./LogoFranceTCG";
+import logo from "../assets/logo-france-tcg.png";
 
 /**
  * Le booster scellé France TCG en couches pour que les cartes sortent par le haut :
@@ -195,7 +195,7 @@ function Visuel() {
   return (
     <div className="booster__visuel">
       <span className="booster__accroche">Cartes d'identité imaginaires</span>
-      <LogoFranceTCG className="booster__logo" />
+      <img className="booster__logo" src={logo} alt="France TCG" width={760} height={470} decoding="async" />
       <span className="booster__contenu">Booster · 3 cartes</span>
     </div>
   );

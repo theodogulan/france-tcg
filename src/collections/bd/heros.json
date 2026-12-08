@@ -15,6 +15,10 @@
       "devise": "Toujours prête à rendre service !",
       "couleur": "#3d7cc9",
       "numero": "HB-1905-BECASSINE",
+      "adresse": {
+        "voie": "4, chemin des Genêts",
+        "commune": "Kerlann-des-Genêts"
+      },
       "etatCivil": "Annaïk Labornez",
       "domainePublic": "Créée par Jacqueline Rivière et Joseph Pinchon. Joseph Pinchon est mort en 1953 : la série est dans le domaine public depuis le 1er janvier 2024.",
       "aRelire": true
@@ -33,6 +37,10 @@
       "devise": "J'ai une idée géniale, les gars.",
       "couleur": "#2f8f6b",
       "numero": "HB-1908-CROQUIGNOL",
+      "adresse": {
+        "voie": "6, passage des Combines",
+        "commune": "Bas-Pavé"
+      },
       "domainePublic": "Louis Forton est mort en 1934 : ses Pieds Nickelés d'origine sont dans le domaine public. Les reprises plus récentes restent protégées.",
       "aRelire": true
     },
@@ -50,6 +58,10 @@
       "devise": "Un œil suffit pour repérer la bonne affaire.",
       "couleur": "#c0392b",
       "numero": "HB-1908-FILOCHARD",
+      "adresse": {
+        "voie": "8, passage des Combines",
+        "commune": "Bas-Pavé"
+      },
       "domainePublic": "Louis Forton est mort en 1934 : ses Pieds Nickelés d'origine sont dans le domaine public. Les reprises plus récentes restent protégées.",
       "aRelire": true
     },
@@ -67,6 +79,10 @@
       "devise": "On partage tout, surtout le casse-croûte.",
       "couleur": "#8e5a2b",
       "numero": "HB-1908-RIBOULDINGUE",
+      "adresse": {
+        "voie": "10, passage des Combines",
+        "commune": "Bas-Pavé"
+      },
       "domainePublic": "Louis Forton est mort en 1934 : ses Pieds Nickelés d'origine sont dans le domaine public. Les reprises plus récentes restent protégées.",
       "aRelire": true
     },
@@ -84,6 +100,10 @@
       "devise": "Une farce par jour, et le monde est meilleur.",
       "couleur": "#e67e22",
       "numero": "HB-1924-FRICOTIN",
+      "adresse": {
+        "voie": "12, chemin des Farces",
+        "commune": "Pré-Gaillard"
+      },
       "domainePublic": "Louis Forton est mort en 1934 : le Bibi Fricotin d'origine (1924 à 1934) est dans le domaine public. Les reprises de Callaud et de Lacroix restent protégées.",
       "aRelire": true
     },
@@ -101,6 +121,10 @@
       "devise": "En route pour le tour du monde !",
       "couleur": "#16a085",
       "numero": "HB-1889-FENOUILLARD",
+      "adresse": {
+        "voie": "27, rue des Malles Cousues",
+        "commune": "Haut-Passage"
+      },
       "domainePublic": "Christophe (Georges Colomb) est mort le 3 janvier 1945 : son œuvre est dans le domaine public depuis le 1er janvier 2016.",
       "aRelire": true
     },
@@ -118,6 +142,10 @@
       "devise": "La discipline, c'est la discipline.",
       "couleur": "#7f8c8d",
       "numero": "HB-1890-CAMEMBER",
+      "adresse": {
+        "voie": "1, rue du Rempart Carré",
+        "commune": "Garde-Haute"
+      },
       "domainePublic": "Christophe (Georges Colomb) est mort le 3 janvier 1945 : son œuvre est dans le domaine public depuis le 1er janvier 2016.",
       "aRelire": true
     },
@@ -135,6 +163,10 @@
       "devise": "Le train ? Je l'ai encore raté.",
       "couleur": "#8e44ad",
       "numero": "HB-1893-COSINUS",
+      "adresse": {
+        "voie": "13, allée des Équations",
+        "commune": "Val-Tangente"
+      },
       "domainePublic": "Christophe (Georges Colomb) est mort le 3 janvier 1945 : son œuvre est dans le domaine public depuis le 1er janvier 2016.",
       "aRelire": true
     },
@@ -152,6 +184,10 @@
       "devise": "Coin ! Justice sera faite.",
       "couleur": "#f1c40f",
       "numero": "HB-1923-GEDEON",
+      "adresse": {
+        "voie": "2, chemin des Mares",
+        "commune": "Mare-Haute"
+      },
       "domainePublic": "Benjamin Rabier est mort le 10 octobre 1939 : son œuvre est dans le domaine public.",
       "aRelire": true
     },
@@ -169,6 +205,10 @@
       "devise": "Plus haut que les nuages !",
       "couleur": "#d9534f",
       "numero": "HB-1934-FARANDOLE",
+      "adresse": {
+        "voie": "9, promenade des Vagues",
+        "commune": "Baie-des-Planches"
+      },
       "aRelire": true
     },
     {
@@ -185,6 +225,10 @@
       "devise": "Ça devait marcher !",
       "couleur": "#e8a317",
       "numero": "HB-1961-TAMBOUILLE",
+      "adresse": {
+        "voie": "14, rue des Fourneaux",
+        "commune": "Bonnes-Tables"
+      },
       "aRelire": true
     },
     {
@@ -201,6 +245,10 @@
       "devise": "La vérité finit toujours par sortir du brouillard.",
       "couleur": "#7b5ea7",
       "numero": "HB-1977-BRUME",
+      "adresse": {
+        "voie": "7, impasse du Brouillard",
+        "commune": "Cap-Silence"
+      },
       "aRelire": true
     },
     {
@@ -217,6 +265,10 @@
       "devise": "Discrétion, élégance, et un plan B.",
       "couleur": "#b03a5b",
       "numero": "HB-1966-VERMEIL",
+      "adresse": {
+        "voie": "18, rue des Indices",
+        "commune": "Verdelet-la-Nuit"
+      },
       "aRelire": true
     },
     {
@@ -233,6 +285,10 @@
       "devise": "Prochain arrêt : les étoiles.",
       "couleur": "#2c7be5",
       "numero": "HB-1983-COMETE",
+      "adresse": {
+        "voie": "1, avenue des Orbites",
+        "commune": "Astrelle"
+      },
       "aRelire": true
     },
     {
@@ -249,6 +305,10 @@
       "devise": "Ici, c'est moi qui fais la loi. Et les confitures.",
       "couleur": "#c0712b",
       "numero": "HB-1958-MIRABELLE",
+      "adresse": {
+        "voie": "3, grand-rue des Volets Clos",
+        "commune": "Vent-d'Oubli"
+      },
       "aRelire": true
     }
   ]

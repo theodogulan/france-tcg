@@ -54,6 +54,10 @@
       "famille": "lumieres",
       "gabarit": "ancien-regime",
       "numero": "PAN-1791-VOLTAIRE",
+      "adresse": {
+        "voie": "7, rue des Salons Éclairés",
+        "commune": "Mont-Clairet"
+      },
       "etatCivil": {
         "nom": "AROUET",
         "prenoms": "François-Marie",
@@ -126,6 +130,10 @@
       "famille": "lumieres",
       "gabarit": "ancien-regime",
       "numero": "PAN-1794-ROUSSEAU",
+      "adresse": {
+        "voie": "3, sentier des Herbiers",
+        "commune": "Haut-Verger"
+      },
       "etatCivil": {
         "nom": "ROUSSEAU",
         "prenoms": "Jean-Jacques",
@@ -197,6 +205,10 @@
       "famille": "lettres",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1885-HUGO",
+      "adresse": {
+        "voie": "15, rue du Grand Rocher",
+        "commune": "Roche-Houle"
+      },
       "etatCivil": {
         "nom": "HUGO",
         "prenoms": "Victor Marie",
@@ -268,6 +280,10 @@
       "famille": "lettres",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1908-ZOLA",
+      "adresse": {
+        "voie": "9, rue de l'Imprimerie Neuve",
+        "commune": "Pont-des-Presses"
+      },
       "etatCivil": {
         "nom": "ZOLA",
         "prenoms": "Émile",
@@ -339,6 +355,10 @@
       "famille": "lettres",
       "gabarit": "cartonnee",
       "numero": "PAN-1996-MALRAUX",
+      "adresse": {
+        "voie": "14, quai des Antiquaires",
+        "commune": "Port-Lointain"
+      },
       "etatCivil": {
         "nom": "MALRAUX",
         "prenoms": "André",
@@ -404,6 +424,10 @@
       "famille": "lettres",
       "gabarit": "passeport-signalement",
       "numero": "PAN-2002-DUMAS",
+      "adresse": {
+        "voie": "22, rue des Trois Plumes",
+        "commune": "Villers-la-Cape"
+      },
       "etatCivil": {
         "nom": "DUMAS",
         "prenoms": "Alexandre",
@@ -475,6 +499,10 @@
       "famille": "lettres",
       "gabarit": "cartonnee",
       "numero": "PAN-2020-GENEVOIX",
+      "adresse": {
+        "voie": "6, chemin des Rives Sauvages",
+        "commune": "Bords-de-Lisière"
+      },
       "etatCivil": {
         "nom": "GENEVOIX",
         "prenoms": "Maurice",
@@ -540,6 +568,10 @@
       "famille": "sciences",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1952-BRAILLE",
+      "adresse": {
+        "voie": "2, impasse des Mains Sages",
+        "commune": "Clairmesnil"
+      },
       "etatCivil": {
         "nom": "BRAILLE",
         "prenoms": "Louis",
@@ -611,6 +643,10 @@
       "famille": "sciences",
       "gabarit": "avant-guerre",
       "numero": "PAN-1995-CURIE-M",
+      "adresse": {
+        "voie": "11, rue des Cornues",
+        "commune": "Serre-Blanche"
+      },
       "etatCivil": {
         "nom": "CURIE",
         "prenoms": "Marie",
@@ -683,6 +719,10 @@
       "famille": "sciences",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1995-CURIE-P",
+      "adresse": {
+        "voie": "13, rue des Cornues",
+        "commune": "Serre-Blanche"
+      },
       "etatCivil": {
         "nom": "CURIE",
         "prenoms": "Pierre",
@@ -754,6 +794,10 @@
       "famille": "sciences",
       "gabarit": "avant-guerre",
       "numero": "PAN-2026-BLOCH-M",
+      "adresse": {
+        "voie": "8, rue des Archives Vives",
+        "commune": "Val-des-Chartes"
+      },
       "etatCivil": {
         "nom": "BLOCH",
         "prenoms": "Marc",
@@ -819,6 +863,10 @@
       "famille": "republique",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1924-JAURES",
+      "adresse": {
+        "voie": "5, place de la Tribune",
+        "commune": "Castelmorin"
+      },
       "etatCivil": {
         "nom": "JAURÈS",
         "prenoms": "Jean",
@@ -890,6 +938,10 @@
       "famille": "republique",
       "gabarit": "passeport-signalement",
       "numero": "PAN-1949-SCHOELCHER",
+      "adresse": {
+        "voie": "19, quai des Libertés",
+        "commune": "Port-Franc"
+      },
       "etatCivil": {
         "nom": "SCHŒLCHER",
         "prenoms": "Victor",
@@ -961,6 +1013,10 @@
       "famille": "republique",
       "gabarit": "avant-guerre",
       "numero": "PAN-1949-EBOUE",
+      "adresse": {
+        "voie": "16, avenue des Horizons",
+        "commune": "Basse-Rivière"
+      },
       "etatCivil": {
         "nom": "ÉBOUÉ",
         "prenoms": "Félix",
@@ -1026,6 +1082,10 @@
       "famille": "republique",
       "gabarit": "cartonnee",
       "numero": "PAN-1987-CASSIN",
+      "adresse": {
+        "voie": "12, rue du Parchemin",
+        "commune": "Haute-Charte"
+      },
       "etatCivil": {
         "nom": "CASSIN",
         "prenoms": "René",
@@ -1097,6 +1157,10 @@
       "famille": "republique",
       "gabarit": "cartonnee",
       "numero": "PAN-1988-MONNET",
+      "adresse": {
+        "voie": "3, rue des Négociants",
+        "commune": "Saint-Éloi-des-Ponts"
+      },
       "etatCivil": {
         "nom": "MONNET",
         "prenoms": "Jean",
@@ -1168,6 +1232,10 @@
       "famille": "republique",
       "gabarit": "cartonnee",
       "numero": "PAN-2018-VEIL",
+      "adresse": {
+        "voie": "17, rue des Tilleuls",
+        "commune": "Bellevaux"
+      },
       "etatCivil": {
         "nom": "VEIL",
         "prenoms": "Simone",
@@ -1240,6 +1308,10 @@
       "famille": "republique",
       "gabarit": "cartonnee",
       "numero": "PAN-2025-BADINTER",
+      "adresse": {
+        "voie": "20, rue des Assises",
+        "commune": "Clairdroit"
+      },
       "etatCivil": {
         "nom": "BADINTER",
         "prenoms": "Robert",
@@ -1311,6 +1383,10 @@
       "famille": "resistance",
       "gabarit": "avant-guerre",
       "numero": "PAN-1964-MOULIN",
+      "adresse": {
+        "voie": "9, rue des Persiennes",
+        "commune": "Vaux-Discret"
+      },
       "etatCivil": {
         "nom": "MOULIN",
         "prenoms": "Jean",
@@ -1376,6 +1452,10 @@
       "famille": "resistance",
       "gabarit": "avant-guerre",
       "numero": "PAN-2015-BROSSOLETTE",
+      "adresse": {
+        "voie": "24, rue des Ondes Courtes",
+        "commune": "Val-des-Ondes"
+      },
       "etatCivil": {
         "nom": "BROSSOLETTE",
         "prenoms": "Pierre",
@@ -1441,6 +1521,10 @@
       "famille": "resistance",
       "gabarit": "avant-guerre",
       "numero": "PAN-2015-ZAY",
+      "adresse": {
+        "voie": "13, rue de l'École Neuve",
+        "commune": "Orme-Neuf"
+      },
       "etatCivil": {
         "nom": "ZAY",
         "prenoms": "Jean",
@@ -1506,6 +1590,10 @@
       "famille": "resistance",
       "gabarit": "cartonnee",
       "numero": "PAN-2015-TILLION",
+      "adresse": {
+        "voie": "6, rue des Carnets de Route",
+        "commune": "Saint-Martin-des-Horizons"
+      },
       "etatCivil": {
         "nom": "TILLION",
         "prenoms": "Germaine",
@@ -1571,6 +1659,10 @@
       "famille": "resistance",
       "gabarit": "cartonnee",
       "numero": "PAN-2015-ANTHONIOZ",
+      "adresse": {
+        "voie": "4, allée des Lilas Blancs",
+        "commune": "Fontaine-Haute"
+      },
       "etatCivil": {
         "nom": "ANTHONIOZ",
         "prenoms": "Geneviève",
@@ -1637,6 +1729,10 @@
       "famille": "resistance",
       "gabarit": "cartonnee",
       "numero": "PAN-2021-BAKER",
+      "adresse": {
+        "voie": "30, boulevard des Étoiles",
+        "commune": "Rive-Dorée"
+      },
       "etatCivil": {
         "nom": "BAKER",
         "prenoms": "Joséphine",
@@ -1703,6 +1799,10 @@
       "gabarit": "avant-guerre",
       "variante": "etranger",
       "numero": "PAN-2024-MANOUCHIAN-MI",
+      "adresse": {
+        "voie": "8, impasse des Imprimeurs",
+        "commune": "Villeneuve-des-Deux-Rives"
+      },
       "etatCivil": {
         "nom": "MANOUCHIAN",
         "prenoms": "Missak",
@@ -1769,6 +1869,10 @@
       "gabarit": "avant-guerre",
       "variante": "etranger",
       "numero": "PAN-2024-MANOUCHIAN-ME",
+      "adresse": {
+        "voie": "10, impasse des Imprimeurs",
+        "commune": "Villeneuve-des-Deux-Rives"
+      },
       "etatCivil": {
         "nom": "MANOUCHIAN",
         "prenoms": "Mélinée",
@@ -1835,6 +1939,10 @@
       "famille": "resistance",
       "gabarit": "avant-guerre",
       "numero": "PAN-2026-BLOCH-S",
+      "adresse": {
+        "voie": "10, rue des Archives Vives",
+        "commune": "Val-des-Chartes"
+      },
       "etatCivil": {
         "nom": "BLOCH",
         "prenoms": "Simonne",

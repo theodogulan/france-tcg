@@ -1,5 +1,5 @@
 import { CachetCire } from "../components/ornements";
-import { EnteteDoc, EtatCivil, GrilleRubriques, naissance, PhotoIdentite, Rubrique, ZoneSecondaire, type PropsGabarit } from "./communs";
+import { EnteteDoc, EtatCivil, GrilleRubriques, naissance, PhotoIdentite, Rubrique, RubriqueAdresse, ZoneSecondaire, type PropsGabarit } from "./communs";
 
 /** Passe-port d'Ancien Régime : papier vergé, encre brune, cachet de cire. */
 export function AncienRegime({ p, couleur }: PropsGabarit) {
@@ -13,6 +13,7 @@ export function AncienRegime({ p, couleur }: PropsGabarit) {
       <GrilleRubriques>
         <Rubrique libelle="Né à">{naissance(p)}</Rubrique>
         <Rubrique libelle="Qualité">{p.etatCivil.qualite}</Rubrique>
+        <RubriqueAdresse adresse={p.adresse} />
       </GrilleRubriques>
       <CachetCire className="doc__sceau" />
       <ZoneSecondaire p={p} />

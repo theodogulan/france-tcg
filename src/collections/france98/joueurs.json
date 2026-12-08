@@ -33,27 +33,292 @@
     }
   ],
   "joueurs": [
-    { "id": "lama", "prenom": "Bernard", "nom": "Lama", "numero": 1, "poste": "gardien", "naissance": "1963-04-07", "club": "West Ham United", "aVerifier": "Club à confirmer : la fiche FFF indique West Ham jusqu'en juin 1998, le site de West Ham le dit parti au PSG avant le tournoi." },
-    { "id": "candela", "prenom": "Vincent", "nom": "Candela", "numero": 2, "poste": "defenseur", "naissance": "1973-10-24", "club": "AS Roma" },
-    { "id": "lizarazu", "prenom": "Bixente", "nom": "Lizarazu", "numero": 3, "poste": "defenseur", "naissance": "1969-12-09", "club": "Bayern Munich" },
-    { "id": "vieira", "prenom": "Patrick", "nom": "Vieira", "numero": 4, "poste": "milieu", "naissance": "1976-06-23", "club": "Arsenal" },
-    { "id": "blanc", "prenom": "Laurent", "nom": "Blanc", "numero": 5, "poste": "defenseur", "naissance": "1965-11-19", "club": "Olympique de Marseille" },
-    { "id": "djorkaeff", "prenom": "Youri", "nom": "Djorkaeff", "numero": 6, "poste": "milieu", "naissance": "1968-03-09", "club": "Inter Milan" },
-    { "id": "deschamps", "prenom": "Didier", "nom": "Deschamps", "numero": 7, "poste": "milieu", "naissance": "1968-10-15", "club": "Juventus" },
-    { "id": "desailly", "prenom": "Marcel", "nom": "Desailly", "numero": 8, "poste": "defenseur", "naissance": "1968-09-07", "club": "AC Milan" },
-    { "id": "guivarch", "prenom": "Stéphane", "nom": "Guivarc'h", "numero": 9, "poste": "attaquant", "naissance": "1970-09-06", "club": "AJ Auxerre" },
-    { "id": "zidane", "prenom": "Zinédine", "nom": "Zidane", "numero": 10, "poste": "milieu", "naissance": "1972-06-23", "club": "Juventus" },
-    { "id": "pires", "prenom": "Robert", "nom": "Pirès", "numero": 11, "poste": "milieu", "naissance": "1973-10-29", "club": "FC Metz" },
-    { "id": "henry", "prenom": "Thierry", "nom": "Henry", "numero": 12, "poste": "attaquant", "naissance": "1977-08-17", "club": "AS Monaco" },
-    { "id": "diomede", "prenom": "Bernard", "nom": "Diomède", "numero": 13, "poste": "milieu", "naissance": "1974-01-23", "club": "AJ Auxerre" },
-    { "id": "boghossian", "prenom": "Alain", "nom": "Boghossian", "numero": 14, "poste": "milieu", "naissance": "1970-10-27", "club": "Sampdoria" },
-    { "id": "thuram", "prenom": "Lilian", "nom": "Thuram", "numero": 15, "poste": "defenseur", "naissance": "1972-01-01", "club": "Parme" },
-    { "id": "barthez", "prenom": "Fabien", "nom": "Barthez", "numero": 16, "poste": "gardien", "naissance": "1971-06-28", "club": "AS Monaco" },
-    { "id": "petit", "prenom": "Emmanuel", "nom": "Petit", "numero": 17, "poste": "milieu", "naissance": "1970-09-22", "club": "Arsenal" },
-    { "id": "leboeuf", "prenom": "Frank", "nom": "Lebœuf", "numero": 18, "poste": "defenseur", "naissance": "1968-01-22", "club": "Chelsea" },
-    { "id": "karembeu", "prenom": "Christian", "nom": "Karembeu", "numero": 19, "poste": "milieu", "naissance": "1970-12-03", "club": "Real Madrid" },
-    { "id": "trezeguet", "prenom": "David", "nom": "Trezeguet", "numero": 20, "poste": "attaquant", "naissance": "1977-10-15", "club": "AS Monaco" },
-    { "id": "dugarry", "prenom": "Christophe", "nom": "Dugarry", "numero": 21, "poste": "attaquant", "naissance": "1972-03-24", "club": "Olympique de Marseille" },
-    { "id": "charbonnier", "prenom": "Lionel", "nom": "Charbonnier", "numero": 22, "poste": "gardien", "naissance": "1966-10-25", "club": "AJ Auxerre" }
+    {
+      "id": "lama",
+      "prenom": "Bernard",
+      "nom": "Lama",
+      "numero": 1,
+      "poste": "gardien",
+      "naissance": "1963-04-07",
+      "club": "West Ham United",
+      "adresse": {
+        "voie": "5, rue des Genêts d'Or",
+        "commune": "Haute-Garde"
+      },
+      "aVerifier": "Club à confirmer : la fiche FFF indique West Ham jusqu'en juin 1998, le site de West Ham le dit parti au PSG avant le tournoi."
+    },
+    {
+      "id": "candela",
+      "prenom": "Vincent",
+      "nom": "Candela",
+      "numero": 2,
+      "poste": "defenseur",
+      "naissance": "1973-10-24",
+      "club": "AS Roma",
+      "adresse": {
+        "voie": "12, chemin du Vieux Stade",
+        "commune": "Valcombe"
+      }
+    },
+    {
+      "id": "lizarazu",
+      "prenom": "Bixente",
+      "nom": "Lizarazu",
+      "numero": 3,
+      "poste": "defenseur",
+      "naissance": "1969-12-09",
+      "club": "Bayern Munich",
+      "adresse": {
+        "voie": "3, rue du Rivage Vert",
+        "commune": "Pré-Mouette"
+      }
+    },
+    {
+      "id": "vieira",
+      "prenom": "Patrick",
+      "nom": "Vieira",
+      "numero": 4,
+      "poste": "milieu",
+      "naissance": "1976-06-23",
+      "club": "Arsenal",
+      "adresse": {
+        "voie": "21, avenue des Quatre Chemins",
+        "commune": "Centre-Val"
+      }
+    },
+    {
+      "id": "blanc",
+      "prenom": "Laurent",
+      "nom": "Blanc",
+      "numero": 5,
+      "poste": "defenseur",
+      "naissance": "1965-11-19",
+      "club": "Olympique de Marseille",
+      "adresse": {
+        "voie": "8, rue des Remparts Clairs",
+        "commune": "Haut-Rempart"
+      }
+    },
+    {
+      "id": "djorkaeff",
+      "prenom": "Youri",
+      "nom": "Djorkaeff",
+      "numero": 6,
+      "poste": "milieu",
+      "naissance": "1968-03-09",
+      "club": "Inter Milan",
+      "adresse": {
+        "voie": "6, allée des Passeurs",
+        "commune": "Saint-Vallier-des-Prés"
+      }
+    },
+    {
+      "id": "deschamps",
+      "prenom": "Didier",
+      "nom": "Deschamps",
+      "numero": 7,
+      "poste": "milieu",
+      "naissance": "1968-10-15",
+      "club": "Juventus",
+      "adresse": {
+        "voie": "17, place des Capitaines",
+        "commune": "Mont-Pavois"
+      }
+    },
+    {
+      "id": "desailly",
+      "prenom": "Marcel",
+      "nom": "Desailly",
+      "numero": 8,
+      "poste": "defenseur",
+      "naissance": "1968-09-07",
+      "club": "AC Milan",
+      "adresse": {
+        "voie": "9, rue du Roc",
+        "commune": "Fort-Pierre"
+      }
+    },
+    {
+      "id": "guivarch",
+      "prenom": "Stéphane",
+      "nom": "Guivarc'h",
+      "numero": 9,
+      "poste": "attaquant",
+      "naissance": "1970-09-06",
+      "club": "AJ Auxerre",
+      "adresse": {
+        "voie": "2, rue du Dernier Mot",
+        "commune": "Saint-Hilaire-du-Filet"
+      }
+    },
+    {
+      "id": "zidane",
+      "prenom": "Zinédine",
+      "nom": "Zidane",
+      "numero": 10,
+      "poste": "milieu",
+      "naissance": "1972-06-23",
+      "club": "Juventus",
+      "adresse": {
+        "voie": "10, passage des Arcades",
+        "commune": "Belle-Courbe"
+      }
+    },
+    {
+      "id": "pires",
+      "prenom": "Robert",
+      "nom": "Pirès",
+      "numero": 11,
+      "poste": "milieu",
+      "naissance": "1973-10-29",
+      "club": "FC Metz",
+      "adresse": {
+        "voie": "15, rue de l'Aile Claire",
+        "commune": "Lignes-Blanches"
+      }
+    },
+    {
+      "id": "henry",
+      "prenom": "Thierry",
+      "nom": "Henry",
+      "numero": 12,
+      "poste": "attaquant",
+      "naissance": "1977-08-17",
+      "club": "AS Monaco",
+      "adresse": {
+        "voie": "18, avenue du Grand Pas",
+        "commune": "Val-Sprint"
+      }
+    },
+    {
+      "id": "diomede",
+      "prenom": "Bernard",
+      "nom": "Diomède",
+      "numero": 13,
+      "poste": "milieu",
+      "naissance": "1974-01-23",
+      "club": "AJ Auxerre",
+      "adresse": {
+        "voie": "4, impasse du Banc Clair",
+        "commune": "Touche-Sud"
+      }
+    },
+    {
+      "id": "boghossian",
+      "prenom": "Alain",
+      "nom": "Boghossian",
+      "numero": 14,
+      "poste": "milieu",
+      "naissance": "1970-10-27",
+      "club": "Sampdoria",
+      "adresse": {
+        "voie": "7, rue des Platanes",
+        "commune": "Pré-Vert"
+      }
+    },
+    {
+      "id": "thuram",
+      "prenom": "Lilian",
+      "nom": "Thuram",
+      "numero": 15,
+      "poste": "defenseur",
+      "naissance": "1972-01-01",
+      "club": "Parme",
+      "adresse": {
+        "voie": "11, avenue du Grand Chêne",
+        "commune": "Couloir-des-Vents"
+      }
+    },
+    {
+      "id": "barthez",
+      "prenom": "Fabien",
+      "nom": "Barthez",
+      "numero": 16,
+      "poste": "gardien",
+      "naissance": "1971-06-28",
+      "club": "AS Monaco",
+      "adresse": {
+        "voie": "16, impasse des Hirondelles",
+        "commune": "Poteaux-Carrés"
+      }
+    },
+    {
+      "id": "petit",
+      "prenom": "Emmanuel",
+      "nom": "Petit",
+      "numero": 17,
+      "poste": "milieu",
+      "naissance": "1970-09-22",
+      "club": "Arsenal",
+      "adresse": {
+        "voie": "19, rue des Tilleuls Dorés",
+        "commune": "Mi-Temps"
+      }
+    },
+    {
+      "id": "leboeuf",
+      "prenom": "Frank",
+      "nom": "Lebœuf",
+      "numero": 18,
+      "poste": "defenseur",
+      "naissance": "1968-01-22",
+      "club": "Chelsea",
+      "adresse": {
+        "voie": "13, rue des Chênes Bleus",
+        "commune": "Pointe-Blanche"
+      }
+    },
+    {
+      "id": "karembeu",
+      "prenom": "Christian",
+      "nom": "Karembeu",
+      "numero": 19,
+      "poste": "milieu",
+      "naissance": "1970-12-03",
+      "club": "Real Madrid",
+      "adresse": {
+        "voie": "20, quai des Alizés",
+        "commune": "Baie-des-Alizés"
+      }
+    },
+    {
+      "id": "trezeguet",
+      "prenom": "David",
+      "nom": "Trezeguet",
+      "numero": 20,
+      "poste": "attaquant",
+      "naissance": "1977-10-15",
+      "club": "AS Monaco",
+      "adresse": {
+        "voie": "22, allée des Orangers",
+        "commune": "Filet-Doré"
+      }
+    },
+    {
+      "id": "dugarry",
+      "prenom": "Christophe",
+      "nom": "Dugarry",
+      "numero": 21,
+      "poste": "attaquant",
+      "naissance": "1972-03-24",
+      "club": "Olympique de Marseille",
+      "adresse": {
+        "voie": "21, rue des Gradins",
+        "commune": "Neuvechamp"
+      }
+    },
+    {
+      "id": "charbonnier",
+      "prenom": "Lionel",
+      "nom": "Charbonnier",
+      "numero": 22,
+      "poste": "gardien",
+      "naissance": "1966-10-25",
+      "club": "AJ Auxerre",
+      "adresse": {
+        "voie": "23, rue de la Réserve",
+        "commune": "Banc-du-Sud"
+      }
+    }
   ]
 }

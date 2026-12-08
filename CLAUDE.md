@@ -157,3 +157,7 @@ Autres faits établis :
 - Composants : `Documents98.tsx` (documents, couverture, pochette portrait pour les emplacements verticaux), `PageFrance98.tsx` (vue `/france-98`, consultation sans changer la collection de jeu, bouton « Choisir cette collection »), `PlancheF98.tsx` (`/planche-f98`, contrôle visuel).
 - Portraits : sans `portrait` (fichier local), emplacement provisoire (silhouette, « photo à venir »). Aucun portrait réel n'est fourni.
 - Obtention : France 98 suit les règles existantes quand elle est la collection choisie (booster = 2 documents de France 98 au moins, plus au moins une carte du Panthéon). Elle n'est pas mêlée aux boosters des autres collections : décision à prendre.
+
+## Adresses fictives
+
+Chaque personnage (Panthéon, Héros de BD, France 98) porte une `adresse: { voie, commune }` dans ses données (`personnalites.json`, `heros.json`, `joueurs.json`), jamais générée au rendu. Elle est affichée sous le libellé « Adresse fictive », sur deux lignes, sur tous ses documents et variantes (cartes, passeports, permis ; la miniature d'album ne l'affiche pas). Voies et communes sont inventées, sans code postal ni adresse réelle. Ne pas ajouter d'autre donnée personnelle fictive. Les sauvegardes ne contiennent que des identifiants et des versions : aucune migration n'est nécessaire. Type et libellé : `src/data/adresse.ts`.

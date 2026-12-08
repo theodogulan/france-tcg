@@ -1,5 +1,6 @@
 import { useId, useRef } from "react";
 import "@fontsource/bangers/400.css";
+import { LIBELLE_ADRESSE, type AdresseFictive } from "../../data/adresse";
 import { MOTIF_LAURIER } from "../../components/ornements";
 import { BANDEAU_DOS, Dos } from "../../components/Titre";
 import { useReflet } from "../../components/useReflet";
@@ -35,6 +36,8 @@ export interface Heros {
   devise: string;
   couleur: string;
   numero: string;
+  /** Adresse fictive, propre au héros. */
+  adresse: AdresseFictive;
   /** Illustration finale (fichier local), à fournir. Absente : emplacement « Portrait à dessiner ». */
   portrait?: string;
 }
@@ -158,6 +161,10 @@ function RectoHeros({ h, version, mini }: { h: Heros; version: Version; mini: bo
         <Champ libelle="Première apparition">{h.premiereApparition}</Champ>
         <Champ libelle="Créateur">{h.statut === "invente" ? "Inventé pour le jeu" : h.createur}</Champ>
         <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
+        <Champ libelle={LIBELLE_ADRESSE}>
+          <span className="ch__ligne">{h.adresse.voie}</span>
+          <span className="ch__ligne">{h.adresse.commune}</span>
+        </Champ>
       </div>
       <footer className="ch__secondaire">
         <span>Délivré en {h.premiereApparition}</span>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LIBELLE_ADRESSE, type AdresseFictive } from "../data/adresse";
 import { dateLongue, type Personnalite } from "../data/personnalites";
 import type { Version } from "../game/config";
 import { Portrait } from "../components/Portrait";
@@ -24,6 +25,16 @@ export function Rubrique({ libelle, children, className }: { libelle: string; ch
       <span className="rubrique__libelle">{libelle}</span>
       <span className="rubrique__valeur">{children}</span>
     </div>
+  );
+}
+
+/** Rubrique « Adresse fictive » : deux lignes, voie puis commune. Commune à tous les documents du personnage. */
+export function RubriqueAdresse({ adresse }: { adresse: AdresseFictive }) {
+  return (
+    <Rubrique libelle={LIBELLE_ADRESSE} className="rubrique--adresse">
+      <span className="rubrique__ligne">{adresse.voie}</span>
+      <span className="rubrique__ligne">{adresse.commune}</span>
+    </Rubrique>
   );
 }
 

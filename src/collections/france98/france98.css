@@ -109,7 +109,7 @@
   display: grid;
   grid-template-columns: 29cqw 1fr;
   gap: 4cqw;
-  padding: 3.2cqw 4.2cqw 0;
+  padding: 2.6cqw 4.2cqw 0;
   align-items: start;
 }
 
@@ -252,14 +252,14 @@
   display: grid;
   grid-template-columns: 22cqw 1fr;
   gap: 4cqw;
-  padding: 3cqw 4.4cqw 0 5.2cqw;
+  padding: 2.4cqw 4.4cqw 0 5.2cqw;
   align-items: start;
 }
 
 .f98-page__champs {
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 1cqw;
   min-width: 0;
 }
 
@@ -267,12 +267,12 @@
   position: absolute;
   left: 5.2cqw;
   right: 4.4cqw;
-  bottom: 6.4cqw;
+  bottom: 5.8cqw;
   display: grid;
   grid-template-columns: auto auto 1fr auto;
-  gap: 1cqw 3.4cqw;
+  gap: 0.6cqw 3.4cqw;
   align-items: end;
-  padding-top: 1.4cqw;
+  padding-top: 1cqw;
   border-top: 0.3cqw solid rgba(15, 30, 61, 0.25);
 }
 
@@ -737,4 +737,50 @@
 
 .planche-f98--petit {
   grid-template-columns: repeat(auto-fill, minmax(12rem, 16rem));
+}
+
+/* Adresse fictive : deux lignes (voie, commune), sans débordement. */
+.f98-adresse__ligne {
+  display: block;
+  line-height: 1.1;
+}
+
+.f98-champ--adresse .f98-champ__valeur {
+  font-size: 3.2cqw;
+  font-weight: 600;
+}
+
+.f98-cni__adresse {
+  padding-top: 1cqw;
+  border-top: 0.3cqw solid rgba(15, 30, 61, 0.22);
+}
+
+/* Deux champs sur une ligne : le premier prend la place, le second reste à sa taille. */
+.f98-duo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3cqw;
+  align-items: end;
+}
+
+.f98-duo--date .f98-champ__valeur,
+.f98-duo--page .f98-champ__valeur {
+  font-size: 3.7cqw;
+}
+
+.f98-duo--page .f98-prenom {
+  font-size: 4.4cqw;
+}
+
+.f98-doc--cni .f98-numero {
+  font-size: 4.8cqw;
+  line-height: 1;
+}
+
+.f98-doc--cni .f98-cni__champs {
+  gap: 0.7cqw;
+}
+
+.f98-duo--date .f98-champ--poste {
+  text-align: right;
 }

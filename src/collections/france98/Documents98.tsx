@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useReflet } from "../../components/useReflet";
+import { LIBELLE_ADRESSE, type AdresseFictive } from "../../data/adresse";
 import { LIBELLES_VERSION, type Version } from "../../game/config";
 import { dateNaissance, LIBELLES_POSTE, LIBELLES_TYPE_F98, nomComplet, referenceDocument, type JoueurF98, type TypeDocumentF98 } from "./joueurs";
 import "./france98.css";
@@ -34,6 +35,16 @@ function Champ({ libelle, children, className }: { libelle: string; children: Re
       <span className="f98-champ__libelle">{libelle}</span>
       <span className="f98-champ__valeur">{children}</span>
     </div>
+  );
+}
+
+/** Rubrique « Adresse fictive » : deux lignes, voie puis commune. */
+function ChampAdresse({ adresse, className }: { adresse: AdresseFictive; className?: string }) {
+  return (
+    <Champ libelle={LIBELLE_ADRESSE} className={`f98-champ--adresse${className ? ` ${className}` : ""}`}>
+      <span className="f98-adresse__ligne">{adresse.voie}</span>
+      <span className="f98-adresse__ligne">{adresse.commune}</span>
+    </Champ>
   );
 }
 
@@ -78,16 +89,19 @@ export function CarteIdentiteF98({ j, version, reflet = false, className }: Prop
           <Champ libelle="Nom" className="f98-champ--nom">
             <span className={`f98-nom${classeNomF98(j.nom)}`}>{j.nom.toLocaleUpperCase("fr-FR")}</span>
           </Champ>
-          <Champ libelle="Prénom">
-            <span className="f98-prenom">{j.prenom}</span>
-          </Champ>
-          <Champ libelle="Date de naissance">{dateNaissance(j.naissance)}</Champ>
-          <div className="f98-cni__sport">
-            <Champ libelle="Poste au tournoi">{LIBELLES_POSTE[j.poste]}</Champ>
+          <div className="f98-duo">
+            <Champ libelle="Prénom">
+              <span className="f98-prenom">{j.prenom}</span>
+            </Champ>
             <Champ libelle="Maillot 1998" className="f98-champ--numero">
               <span className="f98-numero">{j.numero}</span>
             </Champ>
           </div>
+          <div className="f98-duo f98-duo--date">
+            <Champ libelle="Naissance">{dateNaissance(j.naissance)}</Champ>
+            <Champ libelle="Poste" className="f98-champ--poste">{LIBELLES_POSTE[j.poste]}</Champ>
+          </div>
+          <ChampAdresse adresse={j.adresse} className="f98-cni__adresse" />
         </div>
       </div>
       <footer className="f98-pied">
@@ -116,10 +130,13 @@ export function PagePasseportF98({ j, version, reflet = false, className }: Prop
           <Champ libelle="Nom" className="f98-champ--nom">
             <span className={`f98-nom${classeNomF98(j.nom)}`}>{j.nom.toLocaleUpperCase("fr-FR")}</span>
           </Champ>
-          <Champ libelle="Prénom">
-            <span className="f98-prenom">{j.prenom}</span>
-          </Champ>
-          <Champ libelle="Date de naissance">{dateNaissance(j.naissance)}</Champ>
+          <div className="f98-duo f98-duo--page">
+            <Champ libelle="Prénom">
+              <span className="f98-prenom">{j.prenom}</span>
+            </Champ>
+            <Champ libelle="Naissance">{dateNaissance(j.naissance)}</Champ>
+          </div>
+          <ChampAdresse adresse={j.adresse} />
         </div>
       </div>
       <div className="f98-page__sport">

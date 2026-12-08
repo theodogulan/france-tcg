@@ -1,3 +1,4 @@
+import type { AdresseFictive } from "../../data/adresse";
 import type { QuestionQuiz } from "../../data/personnalites";
 import { nombre, type Collection } from "../../game/collection";
 import { VERSIONS } from "../../game/config";
@@ -23,6 +24,8 @@ export interface JoueurF98 {
   naissance: string;
   /** Club au moment du tournoi. */
   club: string;
+  /** Adresse fictive, propre au joueur et commune à ses deux documents. */
+  adresse: AdresseFictive;
   /** Donnée dont la vérification reste à compléter : signalée, jamais inventée. */
   aVerifier?: string;
   /** Fichier local du portrait de 1998, s'il est fourni. Absent : emplacement provisoire. */

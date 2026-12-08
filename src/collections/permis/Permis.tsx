@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { COULEURS_FAMILLE } from "../../components/Titre";
 import { TamponEncre } from "../../components/ornements";
-import { classeNom, GrilleRubriques, Rubrique } from "../../gabarits/communs";
+import { classeNom, GrilleRubriques, Rubrique, RubriqueAdresse } from "../../gabarits/communs";
 import { MOTIF_LAURIER } from "../../components/ornements";
 import { Portrait } from "../../components/Portrait";
 import { useReflet } from "../../components/useReflet";
@@ -43,6 +43,7 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
   if (!p && !h) return null;
 
   const nom = (p ?? h)!.nom;
+  const adresse = (p ?? h)!.adresse;
   const numero = `${(p ?? h)!.numero}/P`;
   const couleur = p ? COULEURS_FAMILLE[p.famille] : h!.couleur;
   const bandeau = `Document fictif · Collection ${NOMS_COLLECTION[collection]}`;
@@ -108,6 +109,7 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
               <Rubrique libelle="Véhicule favori">{vehicule}</Rubrique>
               <Rubrique libelle="Destination">{destination}</Rubrique>
               <Rubrique libelle="Spécialité au volant">{specialite}</Rubrique>
+              <RubriqueAdresse adresse={adresse} />
             </GrilleRubriques>
 
 

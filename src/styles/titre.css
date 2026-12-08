@@ -606,3 +606,20 @@
 .titre--legendaire > .titre__carte::after {
   border-color: rgba(120, 90, 15, 0.7);
 }
+
+/* Rubrique « Adresse fictive » : deux lignes (voie, commune), valeurs longues à la ligne sans débordement. */
+.rubrique--adresse .rubrique__valeur {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2cqw;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.rubrique__ligne {
+  display: block;
+}
+
+/* Sur les documents à sceau, l'adresse laisse la place du cachet : une commune longue passe à la ligne. */
+.doc .rubrique--adresse .rubrique__valeur {
+  padding-right: 19cqw;
+}

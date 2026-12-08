@@ -1,3 +1,4 @@
+import type { AdresseFictive } from "./adresse";
 import donnees from "./personnalites.json";
 
 /** Contenus du corpus : types et accès. La logique de jeu (src/game) n'en dépend pas, elle ne manipule que les identifiants. */
@@ -30,6 +31,8 @@ export interface Personnalite {
   /** « etranger » : carte d'étranger, pour Missak et Mélinée Manouchian. */
   variante?: "etranger";
   numero: string;
+  /** Adresse fictive, propre au personnage et commune à tous ses documents. */
+  adresse: AdresseFictive;
   /** Illustration finale (SVG ou image locale), à fournir. Absente : emplacement « Effigie à graver ». */
   portrait?: string;
   etatCivil: {

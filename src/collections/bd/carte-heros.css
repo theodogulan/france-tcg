@@ -250,3 +250,8 @@
   font-size: 4.6cqw;
   opacity: 0.8;
 }
+
+/* Adresse fictive : deux lignes (voie, commune), retour à la ligne sans débordement. */
+.ch__ligne {
+  display: block;
+}

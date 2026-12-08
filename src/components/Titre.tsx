@@ -182,3 +182,12 @@ export function Dos() {
     </div>
   );
 }
+
+/** Dos de carte commun à toutes les collections. */
+export function CarteDos({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <div className={`titre titre--dos${className ? ` ${className}` : ""}`} style={style} role="img" aria-label={`Carte face cachée, France TCG. ${BANDEAU_DOS}.`}>
+      <Dos />
+    </div>
+  );
+}

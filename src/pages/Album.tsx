@@ -1,14 +1,13 @@
 import { Select } from "@codegouvfr/react-dsfr/Select";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { Pastilles } from "../components/Pastilles";
-import { Carte, COLLECTIONS, useCollection, type CollectionId } from "../collections/registre";
+import { Carte, COLLECTIONS, ORDRE_COLLECTIONS, useCollection } from "../collections/registre";
+import { progressionF98 } from "../collections/france98/joueurs";
 import { progression } from "../game/collection";
 import { LIBELLES_VERSION, VERSIONS, type Version } from "../game/config";
 import { construireAlbum } from "../lib/album";
 import { changerCollection, etatCollection, useJeu } from "../state/jeu";
 import "../styles/album.css";
-
-const ORDRE: CollectionId[] = ["pantheon", "bd"];
 
 export function Album() {
   const collection = useJeu((e) => e.collection);
@@ -18,6 +17,9 @@ export function Album() {
   const version = (parametres.get("version") ?? "toutes") as Version | "toutes";
   const sections = construireAlbum(collection, { famille, version }, def);
   const prog = progression(collection, def.ids);
+
+  // France 98 a sa propre vue détaillée (documents horizontaux, deux types de documents par joueur).
+  if (def.id === "france98") return <Navigate to="/france-98" replace />;
 
   const regler = (cle: string, valeur: string) => {
     const suivants = new URLSearchParams(parametres);
@@ -31,8 +33,19 @@ export function Album() {
       <h1>Ma collection</h1>
 
       <nav className="album__choix" aria-label="Collection affichée">
-        {ORDRE.map((id) => {
+        {ORDRE_COLLECTIONS.map((id) => {
           const c = COLLECTIONS[id];
+          if (id === "france98") {
+            const f = progressionF98(etatCollection(id).collection);
+            return (
+              <Link key={id} to="/france-98" className="album__onglet album__onglet--france98">
+                <span className="album__onglet-nom">{c.nom}</span>
+                <span className="album__onglet-compte">
+                  {f.joueursDecouverts}/{f.totalJoueurs}
+                </span>
+              </Link>
+            );
+          }
           const p = progression(etatCollection(id).collection, c.ids);
           const actif = id === def.id;
           return (
@@ -59,7 +72,7 @@ export function Album() {
         <strong>
           {prog.versions}/{prog.totalVersions}
         </strong>{" "}
-        versions
+        variantes
       </p>
 
       <div className="album__filtres">
@@ -75,7 +88,7 @@ export function Album() {
           ))}
         </Select>
         <Select
-          label="Version"
+          label="Variante"
           nativeSelectProps={{ value: version, onChange: (e) => regler("version", e.target.value) }}
         >
           <option value="toutes">La meilleure</option>

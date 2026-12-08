@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from "react";
-import { Titre, type Face } from "../components/Titre";
+import { CarteDos, Titre, type Face } from "../components/Titre";
 import { libelleFamille, personnalite, PERSONNALITES, FAMILLES, type QuestionQuiz } from "../data/personnalites";
 import type { Version } from "../game/config";
 import { IDS_PERSONNALITES } from "../game/corpus";
 import { CarteHeros } from "./bd/CarteHeros";
+import { DocumentF98, PochetteF98 } from "./france98/Documents98";
+import { accrocheF98, documentF98, IDS_F98, LIBELLES_TYPE_F98, nomComplet, questionsF98, JOUEURS } from "./france98/joueurs";
 import { accrocheHeros, FAMILLES_HEROS, familleHeros, heros, HEROS, IDS_HEROS, questionsHeros } from "./bd/heros";
 
 /**
@@ -11,7 +13,7 @@ import { accrocheHeros, FAMILLES_HEROS, familleHeros, heros, HEROS, IDS_HEROS, q
  * chaque collection fournit ses noms, ses familles (sections de l'album), sa carte et ses questions.
  */
 
-export type CollectionId = "pantheon" | "bd";
+export type CollectionId = "pantheon" | "bd" | "france98";
 
 export interface Element {
   id: string;
@@ -118,7 +120,53 @@ const BD: DefCollection = {
   },
 };
 
-export const COLLECTIONS: Record<CollectionId, DefCollection> = { pantheon: PANTHEON, bd: BD };
+function elementF98(id: string): Element | undefined {
+  const d = documentF98(id);
+  return d && { id, nom: `${nomComplet(d.joueur)} · ${LIBELLES_TYPE_F98[d.type]}`, famille: d.type };
+}
+
+const FRANCE98: DefCollection = {
+  id: "france98",
+  nom: "France 98",
+  accroche: "Documents fictifs des champions du monde 1998",
+  accueilTitre: "Collectionnez les documents de France 98",
+  accueilTexte: "Ouvrez des boosters et réunissez les cartes d'identité et les passeports fictifs des 22 champions du monde.",
+  quizTitre: "Quiz France 98",
+  quizTexte: "questions sur les 22 joueurs de l'équipe de France championne du monde en 1998.",
+  pluriel: "joueurs",
+  ids: IDS_F98,
+  elements: IDS_F98.map((id) => elementF98(id)!),
+  familles: [
+    { id: "cni", libelle: "Cartes d'identité" },
+    { id: "passeport", libelle: "Passeports" },
+  ],
+  element: elementF98,
+  question(id, index) {
+    const d = documentF98(id);
+    return d ? questionsF98(d)[index] : undefined;
+  },
+  apresQuestion(id) {
+    const d = documentF98(id);
+    return d ? accrocheF98(d) : "";
+  },
+  sousTitre(id) {
+    const d = documentF98(id);
+    return d ? `${LIBELLES_TYPE_F98[d.type]} de collection · n° ${d.joueur.numero} en 1998 · France 98` : "";
+  },
+  Carte({ id, face, version, reflet, miniature }) {
+    if (face === "dos") return <CarteDos />;
+    const d = documentF98(id);
+    if (!d) return null;
+    // Les listes montrent le document à ses proportions ; les scènes verticales l'accueillent dans une pochette.
+    return miniature ? <DocumentF98 j={d.joueur} type={d.type} version={version} /> : <PochetteF98 j={d.joueur} type={d.type} version={version} reflet={reflet} />;
+  },
+};
+
+export const COLLECTIONS: Record<CollectionId, DefCollection> = { pantheon: PANTHEON, bd: BD, france98: FRANCE98 };
+
+/** Ordre d'affichage des collections. */
+export const ORDRE_COLLECTIONS: readonly CollectionId[] = ["pantheon", "bd", "france98"];
+export const NB_JOUEURS_F98 = JOUEURS.length;
 
 /* ---------- Collection active ---------- */
 
@@ -126,7 +174,8 @@ const CLE = "pantheon-collection";
 
 function lire(): CollectionId {
   try {
-    return localStorage.getItem(CLE) === "bd" ? "bd" : "pantheon";
+    const v = localStorage.getItem(CLE);
+    return v === "bd" || v === "france98" ? v : "pantheon";
   } catch {
     return "pantheon";
   }

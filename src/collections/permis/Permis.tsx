@@ -15,11 +15,12 @@ import type { ContenuPermis, Picto } from "./permis";
 import "../../styles/titre.css";
 import "./permis.css";
 
-const NOMS_COLLECTION: Record<CollectionId, string> = { pantheon: "Panthéon", bd: "Héros de BD" };
+type CollectionPermis = Exclude<CollectionId, "france98">;
+const NOMS_COLLECTION: Record<CollectionPermis, string> = { pantheon: "Panthéon", bd: "Héros de BD" };
 const NOMS_PICTO: Record<Picto, string> = { diligence: "diligence", velo: "vélo", auto: "automobile", fusee: "fusée" };
 
 interface PropsPermis extends ContenuPermis {
-  collection: CollectionId;
+  collection: CollectionPermis;
   ref_: string;
   version: Version;
   reflet?: boolean;

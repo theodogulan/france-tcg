@@ -1,0 +1,740 @@
+/*
+ * France 98 : documents horizontaux, sobres. Mesures en cqw (largeur du document = 100cqw).
+ * Palette : bleu nuit, blanc cassé, touches tricolores mesurées (un filet). Pas de dégradé de fantaisie.
+ */
+
+.f98-doc,
+.f98-couverture {
+  flex: none;
+  --nuit: #0f1e3d;
+  --nuit-2: #1b2f5c;
+  --ivoire: #f3efe4;
+  --ivoire-page: #f2e9d2;
+  --encre: #172036;
+  --discret: #566178;
+  --bleu: #1f3f8f;
+  --rouge: #c1272d;
+
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--encre);
+  text-align: left;
+  font-family: Marianne, "Helvetica Neue", Arial, sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+  box-shadow: 0 1px 2px rgba(15, 30, 61, 0.28), 0 4px 12px rgba(15, 30, 61, 0.14);
+}
+
+.f98-doc :where(p, header, footer, strong, span) {
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+  color: inherit;
+}
+
+.f98-doc {
+  border-radius: 3.2cqw;
+  background-color: var(--ivoire);
+}
+
+.f98-doc--cni {
+  aspect-ratio: 856 / 540;
+  /* Motif abstrait fin : lignes parallèles très légères, plus denses vers le coin bas droit. */
+  background-image:
+    repeating-linear-gradient(135deg, rgba(15, 30, 61, 0.035) 0 0.25cqw, transparent 0.25cqw 1.6cqw),
+    radial-gradient(120cqw 80cqw at 100% 100%, rgba(31, 63, 143, 0.08), transparent 60%);
+}
+
+.f98-doc--page {
+  aspect-ratio: 125 / 88;
+  background-color: var(--ivoire-page);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 95, 40, 0.05) 0 0.2cqw, transparent 0.2cqw 1.4cqw),
+    linear-gradient(90deg, rgba(120, 95, 40, 0.12), transparent 4%);
+}
+
+/* En-têtes */
+
+.f98-cni__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 0 4.2cqw;
+  height: 9.6cqw;
+  background: var(--nuit);
+  color: #fff;
+}
+
+.f98-cni__marque {
+  font-size: 4.4cqw;
+  letter-spacing: 0.22em;
+  font-weight: 800;
+}
+
+.f98-cni__titre {
+  font-size: 2.7cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.f98-tricolore {
+  display: flex;
+  height: 0.9cqw;
+}
+
+.f98-tricolore > span {
+  flex: 1;
+}
+
+.f98-tricolore > span:nth-child(1) {
+  background: var(--bleu);
+}
+
+.f98-tricolore > span:nth-child(2) {
+  background: #fff;
+}
+
+.f98-tricolore > span:nth-child(3) {
+  background: var(--rouge);
+}
+
+/* Corps carte d'identité */
+
+.f98-cni__corps {
+  display: grid;
+  grid-template-columns: 29cqw 1fr;
+  gap: 4cqw;
+  padding: 3.2cqw 4.2cqw 0;
+  align-items: start;
+}
+
+.f98-photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: #cfd6e4;
+  border: 0.3cqw solid rgba(15, 30, 61, 0.35);
+  overflow: hidden;
+}
+
+.f98-photo svg,
+.f98-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.f98-cni__champs {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  min-width: 0;
+}
+
+.f98-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+  min-width: 0;
+}
+
+.f98-champ__libelle {
+  font-size: 2.5cqw;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--discret);
+  font-weight: 600;
+}
+
+.f98-champ__valeur {
+  font-size: 4.2cqw;
+  font-weight: 600;
+  color: var(--encre);
+  overflow-wrap: anywhere;
+}
+
+.f98-nom {
+  display: block;
+  font-size: 6.8cqw;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.f98-nom--long {
+  font-size: 6cqw;
+}
+
+.f98-nom--tres-long {
+  font-size: 5.2cqw;
+}
+
+.f98-prenom {
+  font-size: 4.6cqw;
+  font-weight: 500;
+}
+
+.f98-cni__sport {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3cqw;
+  align-items: end;
+  padding-top: 1cqw;
+  border-top: 0.3cqw solid rgba(15, 30, 61, 0.22);
+}
+
+.f98-champ--numero {
+  text-align: right;
+}
+
+.f98-numero {
+  font-size: 5.6cqw;
+  font-weight: 800;
+  color: var(--nuit);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pied */
+
+.f98-pied {
+  position: absolute;
+  left: 4.2cqw;
+  right: 4.2cqw;
+  bottom: 2cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2cqw;
+  font-size: 2.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--discret);
+}
+
+.f98-reference {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--nuit);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Passeport : page d'identité */
+
+.f98-page__entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 3.2cqw 4.4cqw 2cqw 5.2cqw;
+  color: var(--nuit);
+}
+
+.f98-page__titre {
+  font-size: 5cqw;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+}
+
+.f98-page__edition {
+  font-size: 2.7cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.f98-page__corps {
+  display: grid;
+  grid-template-columns: 22cqw 1fr;
+  gap: 4cqw;
+  padding: 3cqw 4.4cqw 0 5.2cqw;
+  align-items: start;
+}
+
+.f98-page__champs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  min-width: 0;
+}
+
+.f98-page__sport {
+  position: absolute;
+  left: 5.2cqw;
+  right: 4.4cqw;
+  bottom: 6.4cqw;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 1cqw 3.4cqw;
+  align-items: end;
+  padding-top: 1.4cqw;
+  border-top: 0.3cqw solid rgba(15, 30, 61, 0.25);
+}
+
+.f98-page__rubrique {
+  grid-column: 1 / 4;
+  font-size: 2.6cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--discret);
+}
+
+.f98-page__cellules {
+  display: contents;
+}
+
+.f98-page__cellules .f98-champ__valeur {
+  font-size: 3.4cqw;
+}
+
+.f98-champ--club .f98-champ__valeur {
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+.f98-page__marque {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 2.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--nuit);
+  border: 0.45cqw solid var(--nuit);
+  border-radius: 0.8cqw;
+  padding: 1.2cqw 1.6cqw;
+  line-height: 1.3;
+  transform: rotate(-3deg);
+}
+
+/* Couverture du passeport */
+
+.f98-couverture {
+  text-align: center;
+  aspect-ratio: 88 / 125;
+  border-radius: 3.6cqw;
+  background-color: var(--nuit);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 0.3cqw, transparent 0.3cqw 2cqw);
+  color: var(--ivoire);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12cqw 6cqw 7cqw;
+  gap: 4cqw;
+}
+
+.f98-couverture__haut {
+  font-size: 5.2cqw;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+}
+
+.f98-couverture__titre {
+  margin-top: 16cqw;
+  font-size: 11.5cqw;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+
+.f98-couverture__edition {
+  font-size: 4.6cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.f98-couverture .f98-tricolore {
+  width: 36cqw;
+  margin-top: 8cqw;
+  height: 1.4cqw;
+}
+
+.f98-couverture__pied {
+  margin-top: auto;
+  font-size: 3.2cqw;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.f98-couverture__ref {
+  font-size: 3.6cqw;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.f98-couverture :where(span, strong) {
+  margin: 0;
+}
+
+/* Finition de rareté : fine, sans nuire au style administratif. */
+
+.f98-doc__finition {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.f98-doc--illustree .f98-doc__finition {
+  box-shadow: inset 0 0 0 0.55cqw rgba(31, 63, 143, 0.55);
+}
+
+.f98-doc--holo .f98-doc__finition {
+  box-shadow: inset 0 0 0 0.55cqw rgba(31, 63, 143, 0.75);
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.34) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--rx, 0) * 40%) 0;
+  mix-blend-mode: soft-light;
+}
+
+.f98-doc--legendaire .f98-doc__finition {
+  box-shadow: inset 0 0 0 0.7cqw #b8912d, inset 0 0 0 1.3cqw rgba(255, 255, 255, 0.5);
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 235, 170, 0.45) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: calc(50% + var(--rx, 0) * 40%) 0;
+  mix-blend-mode: soft-light;
+}
+
+/* Pochette portrait pour les emplacements verticaux (ouverture, fiche, ventes) */
+
+.f98-pochette {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 4cqw;
+  padding: 7cqw 4cqw 6cqw;
+  background: #e9ecf3;
+  color: #0f1e3d;
+  font-family: Marianne, "Helvetica Neue", Arial, sans-serif;
+  border: 0.6cqw solid #fff;
+  border-radius: 4.5% / 3.2%;
+  text-align: center;
+}
+
+.f98-pochette--illustree {
+  border-color: #aebbd8;
+}
+
+.f98-pochette--holo {
+  border-color: #6f86be;
+}
+
+.f98-pochette--legendaire {
+  border-color: #b8912d;
+}
+
+.f98-pochette__haut {
+  font-size: 6cqw;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.f98-pochette__doc {
+  width: 100%;
+}
+
+.f98-pochette__nom {
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  margin: 0;
+}
+
+.f98-pochette__nom span {
+  font-size: 7cqw;
+  font-weight: 500;
+}
+
+.f98-pochette__nom strong {
+  font-size: 10.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.f98-pochette__type {
+  font-size: 4.6cqw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #3d4760;
+}
+
+.f98-pochette .f98-doc {
+  box-shadow: 0 1px 2px rgba(15, 30, 61, 0.3);
+}
+
+/* ---------- Vue détaillée ---------- */
+
+.f98-page-mention {
+  color: var(--text-mention-grey);
+}
+
+.f98-bilan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border-default-grey);
+  border-left: 6px solid #1b2f5c;
+}
+
+.f98-bilan__principal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+}
+
+.f98-bilan__principal strong {
+  font-size: 1.25rem;
+}
+
+.f98-bilan__secondaire {
+  color: var(--text-mention-grey);
+  font-size: 0.875rem;
+}
+
+.f98-bilan__etat {
+  margin: 0;
+  font-weight: 600;
+}
+
+.f98-jeu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-default-grey);
+}
+
+.f98-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.f98-compte {
+  margin: 0.5rem 0 1rem;
+  color: var(--text-mention-grey);
+}
+
+.f98-liste,
+.f98-joueur__cases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f98-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 38rem), 1fr));
+  gap: 1.5rem 1.25rem;
+}
+
+.f98-joueur {
+  padding: 0;
+}
+
+.f98-joueur__nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.f98-joueur__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  background: #0f1e3d;
+  color: #fff;
+  font-weight: 800;
+}
+
+.f98-joueur__statut {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-mention-grey);
+}
+
+.f98-joueur__cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1rem;
+}
+
+.f98-case {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+}
+
+.f98-case__ouvrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.f98-case__ouvrir:focus-visible {
+  outline: 3px solid var(--border-active-blue-france);
+  outline-offset: 3px;
+}
+
+.f98-case__ouvrir .f98-doc {
+  pointer-events: none;
+}
+
+.f98-case__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.f98-case__variante {
+  font-weight: 400;
+  color: var(--text-mention-grey);
+}
+
+/* Emplacement manquant : même format que le document, jamais étiré, trait discontinu. */
+.f98-manquant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0.2rem;
+  border: 2px dashed var(--border-plain-grey);
+  border-radius: 0.6rem;
+  background: var(--background-contrast-grey);
+  color: var(--text-mention-grey);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.f98-manquant--cni {
+  aspect-ratio: 856 / 540;
+}
+
+.f98-manquant--passeport {
+  aspect-ratio: 125 / 88;
+}
+
+.f98-sources {
+  margin: 2rem 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* Consultation agrandie */
+
+.f98-zoom {
+  width: min(44rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  background: var(--background-default-grey);
+  color: var(--text-default-grey);
+}
+
+.f98-zoom::backdrop {
+  background: rgba(15, 30, 61, 0.72);
+}
+
+.f98-zoom__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+.f98-zoom__contenu > h2 {
+  margin: 0;
+}
+
+.f98-zoom__doc {
+  width: 100%;
+}
+
+.f98-livret {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 125 / 88;
+  perspective: 1200px;
+}
+
+.f98-livret__vue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f98-livret__vue--couverture .f98-couverture {
+  height: 100%;
+  width: auto;
+}
+
+.f98-zoom__variantes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.f98-zoom__variantes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f98-zoom__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.planche-f98 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.planche-f98--petit {
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 16rem));
+}

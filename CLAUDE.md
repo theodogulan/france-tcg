@@ -148,3 +148,12 @@ Autres faits établis :
 - Aucune règle d'obtention : les permis ne sortent pas des boosters, n'entrent ni dans les totaux ni dans la progression, et les sauvegardes sont inchangées. Seuls des exemples isolés (`PERMIS_DEMO`) sont montrés sur `/#/planche`.
 - Ma collection : sélecteur Panthéon / Héros de BD avec la progression de chacune (les boosters mêlent les deux collections), filtre « Origine » pour la BD.
 - Logo France TCG fourni par le client : `src/assets/logo-france-tcg.png` (fond détouré), affiché sur la face du booster. L'emblème SVG (`LogoFranceTCG.tsx`) reste dans l'en-tête ; le dos des cartes affiche le logo sur une plaque claire.
+
+## Collection France 98 (22 joueurs, deux documents chacun)
+
+- Exception demandée par Guillaume aux règles 1 (format portrait, pas de bandes tricolores) pour cette collection seulement : carte d'identité de collection horizontale (rapport 856/540) et page d'identité de passeport (125/88), avec un filet tricolore mesuré. Restent interdits : MRZ, puce, Marianne, « République française », guillochis, code-barres, signature, numéro de titre officiel, date de délivrance. Mention « DOCUMENT FICTIF · COLLECTION FRANCE 98 » lisible sur chaque document.
+- Données dans `src/collections/france98/joueurs.json` (sources listées dans le fichier et sur la vue détaillée). Numéros confirmés par les feuilles de match FIFA ; dates, postes et clubs recoupés entre Wikipédia et thesoccerworldcups.com. Club de Bernard Lama à confirmer (champ `aVerifier`). Ne jamais inventer une donnée non vérifiée.
+- Un identifiant du jeu = un document de base : `f98-<joueur>-cni` ou `f98-<joueur>-passeport` (44). Les variantes sont les 4 raretés existantes. Progression : `progressionF98` (joueurs découverts X/22, documents obtenus Y/44, variantes Z/176 à part). Sauvegarde sous la clé `pantheon-jeu-f98` ; les clés existantes ne changent pas.
+- Composants : `Documents98.tsx` (documents, couverture, pochette portrait pour les emplacements verticaux), `PageFrance98.tsx` (vue `/france-98`, consultation sans changer la collection de jeu, bouton « Choisir cette collection »), `PlancheF98.tsx` (`/planche-f98`, contrôle visuel).
+- Portraits : sans `portrait` (fichier local), emplacement provisoire (silhouette, « photo à venir »). Aucun portrait réel n'est fourni.
+- Obtention : France 98 suit les règles existantes quand elle est la collection choisie (booster = 2 documents de France 98 au moins, plus au moins une carte du Panthéon). Elle n'est pas mêlée aux boosters des autres collections : décision à prendre.

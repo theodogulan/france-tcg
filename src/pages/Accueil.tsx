@@ -2,8 +2,12 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Link, useNavigate } from "react-router-dom";
 import {
   COLLECTIONS,
+  ORDRE_COLLECTIONS,
+  useCollection,
   type CollectionId,
 } from "../collections/registre";
+import { DocumentF98 } from "../collections/france98/Documents98";
+import { JOUEURS, progressionF98 } from "../collections/france98/joueurs";
 import { progression } from "../game/collection";
 import { QUIZ } from "../game/config";
 import { pliGratuitDisponible, quizRestants } from "../game/economie";
@@ -12,13 +16,16 @@ import { delaiLisible, useMaintenant } from "../lib/temps";
 import { changerCollection, etatCollection, useJeu } from "../state/jeu";
 import "../styles/accueil.css";
 
-const ORDRE: CollectionId[] = ["pantheon", "bd"];
 
 /** Description d'une ligne de chaque collection, sur sa tuile. */
 const DESCRIPTION: Record<CollectionId, string> = {
   pantheon: "Collectionnez les grandes figures du Panthéon.",
   bd: "Retrouvez les pionniers de la BD et des héros imaginaires.",
+  france98: "Les 22 champions du monde. Une équipe de légende à collectionner.",
 };
+
+/** Joueur montré en aperçu de France 98 : ses deux documents viennent des composants réels. */
+const APERCU_F98 = JOUEURS.find((j) => j.id === "zidane")!;
 
 const pluriel = (n: number, singulier: string, plur = `${singulier}s`) =>
   n > 1 ? plur : singulier;
@@ -42,6 +49,7 @@ export function Accueil() {
   const illimite = useJeu((e) => e.demo.actif && e.demo.illimite);
   // Abonnement à la collection active, pour que sa tuile suive la partie.
   useJeu((e) => e.collection);
+  const active = useCollection().id;
 
   const stock = { plisDisponibles, prochainPliGratuit };
   const ouvrables = plisAOuvrir(
@@ -104,9 +112,10 @@ export function Accueil() {
 
   return (
     <>
-      <h1 className="accueil__titre">Ouvrez. Collectionnez. Échangez.</h1>
+      <h1 className="accueil__titre">Des légendes à collectionner.</h1>
       <p className="fr-text--lg accueil__accroche">
-        Collectionnez des titres d'identité de personnages émérites !
+        Ouvrez des boosters, découvrez vos personnages et collectionnez leurs
+        documents fictifs.
       </p>
 
       <section className="accueil__action" aria-labelledby="action-titre">
@@ -135,17 +144,6 @@ export function Accueil() {
               </Button>
             )}
           </li>
-          {etat !== "attente" && (
-            <li>
-              <Button
-                priority="secondary"
-                iconId="fr-icon-book-2-line"
-                linkProps={{ to: "/album" }}
-              >
-                Voir ma collection
-              </Button>
-            </li>
-          )}
         </ul>
 
         <p className="fr-text--sm accueil__info" aria-live="off">
@@ -190,71 +188,100 @@ export function Accueil() {
 
       <h2 className="fr-h4 accueil__collections-titre">Mes collections</h2>
       <p className="fr-text--sm accueil__legende">
-        Chaque carte existe en 4 versions, de la Commune à la Légendaire.
+        Chaque document existe en 4 variantes, de la Commune à la Légendaire.
       </p>
       <ul className="accueil__collections">
-        {ORDRE.map((id) => {
-          const c = COLLECTIONS[id];
-          const prog = progression(etatCollection(id).collection, c.ids);
-          const part = prog.totalPersonnalites
-            ? prog.personnalites / prog.totalPersonnalites
-            : 0;
-          const complete = prog.personnalites === prog.totalPersonnalites;
-          return (
-            <li
-              key={id}
-              className={`accueil__collection accueil__collection--${id}`}
-            >
-              <h3 className="accueil__collection-nom">{c.nom}</h3>
-              <p className="accueil__collection-texte">{DESCRIPTION[id]}</p>
-              <p className="accueil__collection-chiffres">
-                <strong>
-                  {prog.personnalites}{" "}
-                  {pluriel(prog.personnalites, "personnage")} sur{" "}
-                  {prog.totalPersonnalites}
-                </strong>
-                <span className="accueil__collection-secondaire">
-                  {prog.versions} {pluriel(prog.versions, "version")} sur{" "}
-                  {prog.totalVersions}
-                </span>
-              </p>
-              <span
-                className="accueil__jauge"
-                role="progressbar"
-                aria-label={`Personnages collectionnés, ${c.nom}`}
-                aria-valuemin={0}
-                aria-valuemax={prog.totalPersonnalites}
-                aria-valuenow={prog.personnalites}
-              >
-                <span style={{ transform: `scaleX(${part})` }} />
-              </span>
-              {prog.versions === 0 && (
-                <p className="accueil__collection-vide">
-                  Aucune carte pour l'instant.
-                </p>
-              )}
-              {complete && (
-                <p className="accueil__collection-vide">
-                  Collection complète, bravo !
-                </p>
-              )}
-              <Button
-                size="small"
-                priority="secondary"
-                onClick={() => {
-                  changerCollection(id);
-                  navigate("/album");
-                }}
-                nativeButtonProps={{
-                  "aria-label": `Voir ma collection : ${c.nom}`,
-                }}
-              >
-                Voir ma collection
-              </Button>
-            </li>
-          );
-        })}
+        {ORDRE_COLLECTIONS.map((id) => (
+          <TuileCollection
+            key={id}
+            id={id}
+            enCours={id === active}
+            onVoir={() => {
+              changerCollection(id);
+              navigate("/album");
+            }}
+          />
+        ))}
       </ul>
     </>
+  );
+}
+
+function Jauge({ valeur, max, libelle }: { valeur: number; max: number; libelle: string }) {
+  return (
+    <span className="accueil__jauge" role="progressbar" aria-label={libelle} aria-valuemin={0} aria-valuemax={max} aria-valuenow={valeur}>
+      <span style={{ transform: `scaleX(${max ? valeur / max : 0})` }} />
+    </span>
+  );
+}
+
+function TuileCollection({ id, enCours, onVoir }: { id: CollectionId; enCours: boolean; onVoir: () => void }) {
+  const c = COLLECTIONS[id];
+  const statut = enCours ? <span className="fr-badge fr-badge--sm fr-badge--blue-ecume accueil__statut">Collection en cours</span> : null;
+
+  if (id === "france98") {
+    const prog = progressionF98(etatCollection(id).collection);
+    return (
+      <li className={`accueil__collection accueil__collection--${id}`}>
+        <div className="accueil__apercu accueil__apercu--f98" aria-hidden="true">
+          <DocumentF98 j={APERCU_F98} type="cni" version="commune" />
+          <DocumentF98 j={APERCU_F98} type="passeport" version="commune" />
+        </div>
+        <div className="accueil__collection-corps">
+          <h3 className="accueil__collection-nom">{c.nom}</h3>
+          {statut}
+          <p className="accueil__collection-texte">{DESCRIPTION[id]}</p>
+          <p className="accueil__collection-info">
+            {prog.totalJoueurs} joueurs · {prog.totalDocuments} documents à collectionner
+          </p>
+          <p className="accueil__collection-chiffres">
+            <strong>
+              {prog.joueursDecouverts} {pluriel(prog.joueursDecouverts, "joueur découvert", "joueurs découverts")} sur {prog.totalJoueurs}
+            </strong>
+            <span className="accueil__collection-secondaire">
+              {prog.documentsObtenus} {pluriel(prog.documentsObtenus, "document obtenu", "documents obtenus")} sur {prog.totalDocuments}
+            </span>
+          </p>
+          <Jauge valeur={prog.joueursDecouverts} max={prog.totalJoueurs} libelle="Joueurs découverts, France 98" />
+          {prog.etat === "vide" && <p className="accueil__collection-vide">Votre équipe commence ici.</p>}
+          {prog.etat === "joueurs" && <p className="accueil__collection-vide">Tous les joueurs découverts</p>}
+          {prog.etat === "documents" && <p className="accueil__collection-vide">Tous les documents réunis</p>}
+          <Link className="fr-btn fr-btn--sm fr-btn--secondary" to="/france-98">
+            {prog.etat === "vide" ? "Découvrir la collection" : "Voir la collection"}
+            <span className="fr-sr-only"> : {c.nom}</span>
+          </Link>
+        </div>
+      </li>
+    );
+  }
+
+  const prog = progression(etatCollection(id).collection, c.ids);
+  const complete = prog.personnalites === prog.totalPersonnalites;
+  const premier = c.ids[0]!;
+  return (
+    <li className={`accueil__collection accueil__collection--${id}`}>
+      <div className="accueil__apercu" aria-hidden="true">
+        <c.Carte id={premier} version="commune" miniature />
+      </div>
+      <div className="accueil__collection-corps">
+        <h3 className="accueil__collection-nom">{c.nom}</h3>
+        {statut}
+        <p className="accueil__collection-texte">{DESCRIPTION[id]}</p>
+        <p className="accueil__collection-chiffres">
+          <strong>
+            {prog.personnalites} {pluriel(prog.personnalites, "personnage")} sur {prog.totalPersonnalites}
+          </strong>
+          <span className="accueil__collection-secondaire">
+            {prog.versions} {pluriel(prog.versions, "variante")} sur {prog.totalVersions}
+          </span>
+        </p>
+        <Jauge valeur={prog.personnalites} max={prog.totalPersonnalites} libelle={`Personnages collectionnés, ${c.nom}`} />
+        {prog.versions === 0 && <p className="accueil__collection-vide">Aucune carte pour l'instant.</p>}
+        {complete && <p className="accueil__collection-vide">Collection complète, bravo !</p>}
+        <Button size="small" priority="secondary" onClick={onVoir} nativeButtonProps={{ "aria-label": `Voir ma collection : ${c.nom}` }}>
+          Voir ma collection
+        </Button>
+      </div>
+    </li>
   );
 }

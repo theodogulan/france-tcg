@@ -11,7 +11,7 @@ const texte = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 
 describe("permis de conduire", () => {
   it("distingue le type de document de la rareté", () => {
-    expect(TYPES_DOCUMENT).toEqual(["identite", "permis"]);
+    expect(TYPES_DOCUMENT).toEqual(["identite", "permis", "passeport"]);
     expect(LIBELLES_DOCUMENT.permis).toBe("Permis de conduire");
     expect(VERSIONS).not.toContain("permis");
   });

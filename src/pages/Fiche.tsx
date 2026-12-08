@@ -102,7 +102,7 @@ export function Fiche() {
       </p>
 
       {possedees.length > 1 && (
-        <ul className="fr-tags-group fiche__versions" aria-label="Version affichée">
+        <ul className="fr-tags-group fiche__versions" aria-label="Variante affichée">
           {possedees.map((v) => (
             <li key={v}>
               <Tag

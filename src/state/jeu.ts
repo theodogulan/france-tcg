@@ -10,8 +10,11 @@ import { creerMagasin, type EtatJeu, type ResultatOuverture } from "../game/stor
 type Magasin = ReturnType<typeof creerMagasin>;
 const magasins: Partial<Record<CollectionId, Magasin>> = {};
 
+/** Clé de sauvegarde de chaque collection. Les clés existantes ne changent pas : une ancienne sauvegarde se recharge telle quelle, France 98 démarre vide. */
+export const NOMS_SAUVEGARDE: Record<CollectionId, string> = { pantheon: "pantheon-jeu", bd: "pantheon-jeu-bd", france98: "pantheon-jeu-f98" };
+
 function magasinDe(id: CollectionId): Magasin {
-  return (magasins[id] ??= creerMagasin({ ids: COLLECTIONS[id].ids, nom: id === "pantheon" ? "pantheon-jeu" : "pantheon-jeu-bd" }));
+  return (magasins[id] ??= creerMagasin({ ids: COLLECTIONS[id].ids, nom: NOMS_SAUVEGARDE[id] }));
 }
 
 /** État de la partie d'une collection, active ou non (lecture seule : progression affichée sur l'accueil). */
@@ -31,6 +34,11 @@ export function changerCollection(id: CollectionId) {
   if (suivant.getState().sons !== magasin.getState().sons) suivant.getState().basculerSons();
   magasin = suivant;
   definirCollection(id);
+}
+
+/** État de la partie d'une collection précise, active ou non : la consultation ne change pas la collection de jeu. */
+export function useJeuDe<T>(id: CollectionId, selecteur: (etat: EtatJeu) => T): T {
+  return useStore(magasinDe(id), selecteur);
 }
 
 export function useJeu<T>(selecteur: (etat: EtatJeu) => T): T {

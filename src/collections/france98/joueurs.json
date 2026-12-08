@@ -1,0 +1,59 @@
+{
+  "avertissement": "Réinterprétation contemporaine : documents fictifs, jamais présentés comme délivrés en 1998. Données sportives de la Coupe du monde 1998.",
+  "sources": [
+    {
+      "id": "fifa-feuilles",
+      "libelle": "FIFA, feuilles de match France-Afrique du Sud (12 juin 1998) et finale Brésil-France (12 juillet 1998)",
+      "url": "https://www.fifa.com/fr/tournaments/mens/worldcup/1998france/match-center/8730",
+      "pour": "Effectif de 22 joueurs, numéros de maillot, orthographe des noms"
+    },
+    {
+      "id": "wikipedia-effectifs",
+      "libelle": "Wikipédia, 1998 FIFA World Cup squads (France)",
+      "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+      "pour": "Dates de naissance, postes, clubs au moment du tournoi"
+    },
+    {
+      "id": "swc",
+      "libelle": "thesoccerworldcups.com, France 1998 players",
+      "url": "https://www.thesoccerworldcups.com/rosters/1998_france_players.php",
+      "pour": "Recoupement des numéros, dates de naissance et postes"
+    },
+    {
+      "id": "fff-lama",
+      "libelle": "FFF, fiche de Bernard Lama",
+      "url": "https://www.fff.fr/equipe-nationale/joueur/8581-lama-bernard/fiche.html",
+      "pour": "Clubs successifs de Bernard Lama"
+    },
+    {
+      "id": "fff-dugarry",
+      "libelle": "FFF, fiche de Christophe Dugarry",
+      "url": "https://www.fff.fr/equipe-nationale/joueur/8626-dugarry-christophe/fiche.html",
+      "pour": "Parcours de Christophe Dugarry"
+    }
+  ],
+  "joueurs": [
+    { "id": "lama", "prenom": "Bernard", "nom": "Lama", "numero": 1, "poste": "gardien", "naissance": "1963-04-07", "club": "West Ham United", "aVerifier": "Club à confirmer : la fiche FFF indique West Ham jusqu'en juin 1998, le site de West Ham le dit parti au PSG avant le tournoi." },
+    { "id": "candela", "prenom": "Vincent", "nom": "Candela", "numero": 2, "poste": "defenseur", "naissance": "1973-10-24", "club": "AS Roma" },
+    { "id": "lizarazu", "prenom": "Bixente", "nom": "Lizarazu", "numero": 3, "poste": "defenseur", "naissance": "1969-12-09", "club": "Bayern Munich" },
+    { "id": "vieira", "prenom": "Patrick", "nom": "Vieira", "numero": 4, "poste": "milieu", "naissance": "1976-06-23", "club": "Arsenal" },
+    { "id": "blanc", "prenom": "Laurent", "nom": "Blanc", "numero": 5, "poste": "defenseur", "naissance": "1965-11-19", "club": "Olympique de Marseille" },
+    { "id": "djorkaeff", "prenom": "Youri", "nom": "Djorkaeff", "numero": 6, "poste": "milieu", "naissance": "1968-03-09", "club": "Inter Milan" },
+    { "id": "deschamps", "prenom": "Didier", "nom": "Deschamps", "numero": 7, "poste": "milieu", "naissance": "1968-10-15", "club": "Juventus" },
+    { "id": "desailly", "prenom": "Marcel", "nom": "Desailly", "numero": 8, "poste": "defenseur", "naissance": "1968-09-07", "club": "AC Milan" },
+    { "id": "guivarch", "prenom": "Stéphane", "nom": "Guivarc'h", "numero": 9, "poste": "attaquant", "naissance": "1970-09-06", "club": "AJ Auxerre" },
+    { "id": "zidane", "prenom": "Zinédine", "nom": "Zidane", "numero": 10, "poste": "milieu", "naissance": "1972-06-23", "club": "Juventus" },
+    { "id": "pires", "prenom": "Robert", "nom": "Pirès", "numero": 11, "poste": "milieu", "naissance": "1973-10-29", "club": "FC Metz" },
+    { "id": "henry", "prenom": "Thierry", "nom": "Henry", "numero": 12, "poste": "attaquant", "naissance": "1977-08-17", "club": "AS Monaco" },
+    { "id": "diomede", "prenom": "Bernard", "nom": "Diomède", "numero": 13, "poste": "milieu", "naissance": "1974-01-23", "club": "AJ Auxerre" },
+    { "id": "boghossian", "prenom": "Alain", "nom": "Boghossian", "numero": 14, "poste": "milieu", "naissance": "1970-10-27", "club": "Sampdoria" },
+    { "id": "thuram", "prenom": "Lilian", "nom": "Thuram", "numero": 15, "poste": "defenseur", "naissance": "1972-01-01", "club": "Parme" },
+    { "id": "barthez", "prenom": "Fabien", "nom": "Barthez", "numero": 16, "poste": "gardien", "naissance": "1971-06-28", "club": "AS Monaco" },
+    { "id": "petit", "prenom": "Emmanuel", "nom": "Petit", "numero": 17, "poste": "milieu", "naissance": "1970-09-22", "club": "Arsenal" },
+    { "id": "leboeuf", "prenom": "Frank", "nom": "Lebœuf", "numero": 18, "poste": "defenseur", "naissance": "1968-01-22", "club": "Chelsea" },
+    { "id": "karembeu", "prenom": "Christian", "nom": "Karembeu", "numero": 19, "poste": "milieu", "naissance": "1970-12-03", "club": "Real Madrid" },
+    { "id": "trezeguet", "prenom": "David", "nom": "Trezeguet", "numero": 20, "poste": "attaquant", "naissance": "1977-10-15", "club": "AS Monaco" },
+    { "id": "dugarry", "prenom": "Christophe", "nom": "Dugarry", "numero": 21, "poste": "attaquant", "naissance": "1972-03-24", "club": "Olympique de Marseille" },
+    { "id": "charbonnier", "prenom": "Lionel", "nom": "Charbonnier", "numero": 22, "poste": "gardien", "naissance": "1966-10-25", "club": "AJ Auxerre" }
+  ]
+}

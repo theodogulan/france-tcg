@@ -20,7 +20,7 @@ export interface ContenuPermis {
  * ils n'entrent ni dans les totaux ni dans la progression des collections.
  */
 export interface PermisDemo extends ContenuPermis {
-  collection: CollectionId;
+  collection: Exclude<CollectionId, "france98">;
   /** Identifiant de la personnalité ou du héros, dont on réutilise le portrait, le numéro et la couleur. */
   ref: string;
 }

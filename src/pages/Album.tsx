@@ -113,6 +113,7 @@ export function Album() {
                     <span className="album__silhouette-statut">{version !== "toutes" ? `${LIBELLES_VERSION[version]} à trouver` : "À trouver"}</span>
                   </div>
                 )}
+                {v && <span className="album__version">{LIBELLES_VERSION[v]}</span>}
                 <Pastilles exemplaires={exemplaires} />
               </li>
             ))}

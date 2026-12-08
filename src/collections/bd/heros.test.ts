@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import donnees from "./heros.json";
-import { enLigne } from "./mrz";
 
 const heros = donnees.heros;
 
@@ -24,10 +23,6 @@ describe("collection Héros de BD", () => {
   it("ne contient aucun personnage sous droits connu", () => {
     const interdits = /ast[ée]rix|ob[ée]lix|tintin|milou|spirou|fantasio|gaston|lucky luke|largo|titeuf|blueberry|corto|val[ée]rian|schtroumpf|marsupilami|iznogoud|boule et bill|blake|mortimer|achille talon|razibus/i;
     for (const h of heros) expect(JSON.stringify(h), h.id).not.toMatch(interdits);
-  });
-
-  it("garde des blagues qui tiennent sur une ligne de 28 caractères sans être coupées", () => {
-    for (const h of heros) expect(enLigne(h.blagueMrz).replace(/<+$/, "").length, h.id).toBeLessThanOrEqual(28);
   });
 
   it("marque tous les textes à relire et n'emploie aucun tiret long", () => {

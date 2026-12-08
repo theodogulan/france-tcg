@@ -178,3 +178,13 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* Rareté de la carte affichée : hors du document, sous la carte. */
+.album__version {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-title-grey);
+}

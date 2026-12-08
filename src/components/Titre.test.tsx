@@ -28,7 +28,14 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
           const texte = sansBalises(html);
           expect(texte).toContain(BANDEAU);
           expect(texte).toContain(p.numero);
-          expect(texte).toMatch(/Délivré par le Panthéon le \d/);
+          if (face === "recto") {
+            expect(texte).toMatch(/Délivré le \d/);
+            expect(texte).toContain("Autorité fictive : Panthéon");
+            expect(texte).toContain(p.etatCivil.nom.toLocaleUpperCase("fr-FR"));
+            expect(texte).toContain(p.etatCivil.prenoms);
+            expect(texte, "pas de signalement vide").not.toContain("non renseigné");
+            for (const v of VERSIONS) expect(texte, `rareté ${v} hors du document`).not.toContain(LIBELLES_VERSION[v]);
+          }
           for (const [nom, motif] of INTERDITS) expect(texte, nom).not.toMatch(motif);
           expect(html, "photo").not.toMatch(/<img\b/i);
         });
@@ -36,13 +43,14 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
     }
   }
 
-  it("garde en miniature le bandeau, le numéro et la rareté, sans élément interdit", () => {
+  it("garde en miniature le bandeau, le nom et la référence, sans rareté ni élément interdit", () => {
     for (const p of PERSONNALITES) {
       for (const version of VERSIONS) {
         const texte = sansBalises(renderToStaticMarkup(<Titre p={p} version={version} miniature />)).replace(/\s+/g, " ");
         expect(texte).toContain("Document fictif Collection Panthéon");
         expect(texte).toContain(p.numero);
-        expect(texte).toContain(LIBELLES_VERSION[version]);
+        expect(texte).toContain(p.nom);
+        expect(texte).not.toContain(LIBELLES_VERSION[version]);
         for (const [nom, motif] of INTERDITS) expect(texte, nom).not.toMatch(motif);
       }
     }
@@ -56,12 +64,6 @@ describe("titres : 27 personnalités × 4 versions × recto et verso", () => {
 
   it("porte aussi le bandeau générique France TCG sur le dos commun", () => {
     expect(sansBalises(renderToStaticMarkup(<Titre p={PERSONNALITES[0]!} version="commune" face="dos" />))).toContain(BANDEAU_DOS);
-  });
-
-  it("n'affiche qu'une seule mention de signalement, jamais inventée", () => {
-    const hugo = PERSONNALITES.find((p) => p.id === "victor-hugo")!;
-    const texte = sansBalises(renderToStaticMarkup(<Titre p={hugo} version="illustree" />));
-    expect(texte.match(/non renseigné/g)?.length).toBe(1);
   });
 });
 

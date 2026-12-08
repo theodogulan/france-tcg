@@ -1,24 +1,23 @@
 import { TimbreStylise } from "../components/ornements";
-import { Portrait } from "../components/Portrait";
-import { Champ, Identite, naissance, type PropsGabarit } from "./communs";
+import { EnteteDoc, EtatCivil, GrilleRubriques, naissance, PhotoIdentite, Rubrique, ZoneSecondaire, type PropsGabarit } from "./communs";
 
 /** Carte cartonnée (1955 à 1988) : champs dactylographiés, timbre stylisé. */
 export function Cartonnee({ p, couleur }: PropsGabarit) {
   const { nomNaissance, qualite } = p.etatCivil;
   return (
     <div className="doc doc--cartonnee">
-      <header className="ca__entete">Carte d'identité</header>
-      <div className="ca__haut">
-        <Portrait className="ca__portrait" nom={p.nom} gabarit={p.gabarit} couleur={couleur} forme="rectangle" src={p.portrait} />
-        <TimbreStylise className="ca__timbre" />
+      <EnteteDoc>Carte d'identité</EnteteDoc>
+      <div className="doc__tete">
+        <PhotoIdentite p={p} couleur={couleur} />
+        <EtatCivil p={p} />
       </div>
-      <Identite p={p} />
-      <div className="ca__champs">
-        {nomNaissance ? <Champ libelle="Nom de naissance">{nomNaissance}</Champ> : null}
-        <Champ libelle="Naissance">{naissance(p)}</Champ>
-        <Champ libelle="Profession">{qualite}</Champ>
-        <Champ libelle="Signalement">non renseigné</Champ>
-      </div>
+      <GrilleRubriques>
+        {nomNaissance ? <Rubrique libelle="Nom de naissance">{nomNaissance}</Rubrique> : null}
+        <Rubrique libelle="Naissance">{naissance(p)}</Rubrique>
+        <Rubrique libelle="Profession">{qualite}</Rubrique>
+      </GrilleRubriques>
+      <TimbreStylise className="doc__sceau doc__sceau--timbre" />
+      <ZoneSecondaire p={p} />
     </div>
   );
 }

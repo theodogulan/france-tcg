@@ -1,14 +1,27 @@
 /*
- * Carte d'identité imaginaire de héros de BD : allure de titre moderne, sans imitation d'un titre réel.
- * Fond clair à trame de points (clin d'œil à l'impression BD), portrait arrondi, nom en lettres de bande dessinée.
- * Mêmes repères que la collection Panthéon : mention du document, portrait, nom, informations, identifiant et rareté.
+ * Carte d'identité imaginaire de héros de BD : titre contemporain sobre, sans imitation d'un titre réel.
+ * Fond clair légèrement teinté, typographie sans empattement, champs compacts alignés, motif abstrait très discret,
+ * léger reflet de support plastifié. Même grille que les cartes du Panthéon : photo d'identité à gauche, état civil à droite.
+ * Bulles et devise sont au verso, pas sur le titre.
  */
 
 .ch {
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --trait: rgba(30, 30, 47, 0.22);
+  font-family: var(--sans);
   background:
-    radial-gradient(circle, rgba(30, 30, 47, 0.045) 0.35cqw, transparent 0.4cqw) 0 0 / 2.6cqw 2.6cqw,
-    linear-gradient(165deg, #fdfcf8 30%, color-mix(in srgb, var(--accent) 14%, #fdfcf8));
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--accent) 7%, transparent) 0 0.5cqw, transparent 0.5cqw 4.5cqw),
+    linear-gradient(165deg, #f7f9fb 30%, color-mix(in srgb, var(--accent) 12%, #f4f7fa));
+}
+
+/* Reflet de plastification, très léger. */
+.ch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.28) 0 22%, transparent 22.5% 100%);
 }
 
 .ch__corps {
@@ -17,23 +30,21 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.8cqw;
-  padding: 2.6cqw 5cqw 2cqw;
+  gap: 4.2cqw;
+  padding: 3cqw 4.6cqw 0;
 }
 
 .ch__entete {
   display: flex;
   align-items: center;
   gap: 2cqw;
-  width: 100%;
-  padding-bottom: 1.4cqw;
-  border-bottom: 0.5cqw solid var(--accent);
+  padding-bottom: 1.3cqw;
+  border-bottom: 0.25cqw solid var(--trait);
 }
 
 .ch__logo {
   flex: none;
-  width: 8cqw;
+  width: 7cqw;
 }
 
 .ch__logo svg {
@@ -41,152 +52,111 @@
   width: 100%;
 }
 
-/* Mention du type de document : secondaire, dans la police de lecture. */
 .ch__kicker {
-  font-family: var(--sans);
   font-weight: 700;
-  font-size: 3.2cqw;
-  letter-spacing: 0.08em;
+  font-size: 3.5cqw;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.ch__tete {
+  display: grid;
+  grid-template-columns: 37cqw 1fr;
+  gap: 4.2cqw;
+  align-items: start;
 }
 
 .ch__photo {
-  flex: none;
-  width: 36cqw;
+  width: 37cqw;
+  aspect-ratio: 100 / 120;
 }
 
 .ch__photo svg {
   display: block;
   width: 100%;
-  filter: drop-shadow(0.6cqw 0.8cqw 0 rgba(30, 30, 47, 0.25));
+  height: 100%;
 }
 
-/* Le nom, en lettres de BD, domine la carte. */
-.ch__nom {
-  margin: 0;
-  max-width: 100%;
-  font-family: Bangers, Impact, sans-serif;
-  font-weight: 400;
-  font-size: 10.6cqw;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.ch__nom--long {
-  font-size: 8.4cqw;
-}
-
-.titre--legendaire .ch__nom {
-  background: linear-gradient(100deg, #7a5c0f, #c9a227 30%, #f5d76e 50%, #a67c00 70%, #7a5c0f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.ch__reperes {
+.ch__etat {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.2cqw;
-  margin: 0;
-}
-
-.ch__repere {
-  padding: 0.5cqw 2.4cqw;
-  border: 0.4cqw solid color-mix(in srgb, var(--accent) 60%, #1e1e2f);
-  border-radius: 3cqw;
-  background: #fff;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 3.1cqw;
-  line-height: 1.3;
+  flex-direction: column;
+  gap: 3cqw;
+  min-width: 0;
 }
 
 .ch__champs {
   display: flex;
   flex-direction: column;
-  gap: 1.1cqw;
-  width: 100%;
 }
 
 .ch__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3cqw;
+  min-width: 0;
+}
+
+.ch__champs .ch__champ {
   display: grid;
   grid-template-columns: 27cqw 1fr;
   column-gap: 2cqw;
   align-items: baseline;
+  padding: 2cqw 0;
+  border-bottom: 0.2cqw solid var(--trait);
+}
+
+.ch__champs .ch__champ:first-child {
+  border-top: 0.2cqw solid var(--trait);
 }
 
 .ch__libelle {
-  font-family: var(--sans);
-  font-weight: 700;
   font-size: 2.5cqw;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent) 65%, #1e1e2f);
+  opacity: 0.68;
 }
 
 .ch__valeur {
-  font-family: var(--sans);
+  font-size: 3.7cqw;
   font-weight: 600;
-  font-size: 3.6cqw;
-  line-height: 1.22;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
-/* La bulle apporte la touche de personnalité. */
-.ch__devise {
-  position: relative;
-  margin: auto 0 3.6cqw;
-  padding: 1.3cqw 3cqw;
-  border: 0.5cqw solid #1e1e2f;
-  border-radius: 4cqw;
-  background: #fff;
-  font-family: var(--sans);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 3.5cqw;
-  line-height: 1.25;
-  text-align: center;
-}
-
-.ch__devise::after {
-  content: "";
-  position: absolute;
-  left: 14cqw;
-  bottom: -2.6cqw;
-  width: 4cqw;
-  height: 4cqw;
-  border-right: 0.5cqw solid #1e1e2f;
-  border-bottom: 0.5cqw solid #1e1e2f;
-  background: #fff;
-  transform: skewX(-25deg) rotate(45deg);
-}
-
-.ch__pied {
-  padding-top: 1.2cqw;
-  padding-bottom: 1.6cqw;
-  background: color-mix(in srgb, var(--accent) 10%, #ffffff);
-}
-
-/* Bande humoristique façon MRZ : discrète, deux lignes de 28 caractères, hors de tout format officiel. */
-.ch__mrz {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1cqw 3cqw 0.9cqw;
-  border-top: 0.3cqw dashed rgba(30, 30, 47, 0.3);
-  background: rgba(255, 255, 255, 0.55);
-  font-family: "Courier Prime", "Courier New", monospace;
-  font-weight: 700;
-  font-size: 3.5cqw;
-  line-height: 1.1;
+/* Le nom : lisible, en capitales, sans devenir un titre publicitaire. */
+.ch__nom {
+  display: block;
+  font-weight: 800;
+  font-size: 6.2cqw;
+  line-height: 1.05;
   letter-spacing: 0.01em;
-  white-space: pre;
-  color: rgba(43, 43, 58, 0.75);
+}
+
+.ch__nom--long {
+  font-size: 4.9cqw;
+}
+
+.ch__nom--tres-long {
+  font-size: 3.9cqw;
+}
+
+.ch__secondaire {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6cqw 3cqw;
+  padding: 2cqw 0 2.4cqw;
+  border-top: 0.25cqw solid var(--trait);
+  font-size: 2.7cqw;
+  line-height: 1.25;
+  opacity: 0.9;
+}
+
+.ch__ref {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: right;
 }
 
 /* ---------- Verso ---------- */
@@ -195,9 +165,34 @@
   gap: 2.4cqw;
 }
 
+.ch__verso .ch__champs .ch__champ {
+  display: flex;
+  border: 0;
+  padding: 0;
+}
+
+.ch__devise {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  margin: 0;
+  padding: 2.4cqw 3cqw;
+  border-left: 0.8cqw solid var(--accent);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 4cqw;
+  font-style: italic;
+}
+
+.ch__devise-libelle {
+  font-size: 2.5cqw;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
 .ch__note {
   margin: 0;
-  font-family: var(--sans);
   font-size: 3.5cqw;
   line-height: 1.3;
 }
@@ -210,27 +205,48 @@
 
 /* ---------- Miniature ---------- */
 
-.ch--mini .ch__corps {
+.ch__mini {
+  align-items: center;
   justify-content: center;
-  gap: 2cqw;
+  gap: 3cqw;
+  padding: 4cqw 5cqw 3cqw;
 }
 
-.ch--mini .ch__photo {
-  width: 54cqw;
+.ch__mini .ch__entete {
+  align-self: stretch;
+  justify-content: center;
 }
 
-.ch--mini .ch__nom {
-  font-size: 12cqw;
+.ch__mini .ch__kicker {
+  font-size: 5.4cqw;
 }
 
-.ch--mini .ch__nom--long {
-  font-size: 9.4cqw;
+.ch__mini .ch__logo {
+  width: 10cqw;
 }
 
-.ch--mini .ch__kicker {
-  font-size: 5.2cqw;
+.ch__mini .ch__photo {
+  flex: 1 1 0;
+  min-height: 0;
+  width: auto;
+  max-width: 54cqw;
+  aspect-ratio: 100 / 120;
 }
 
-.ch--mini .ch__logo {
-  width: 11cqw;
+.ch__mini-nom {
+  max-width: 100%;
+  text-align: center;
+  font-weight: 800;
+  font-size: 10.5cqw;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.ch__mini-nom--long {
+  font-size: 8cqw;
+}
+
+.ch__mini-ref {
+  font-size: 4.6cqw;
+  opacity: 0.8;
 }

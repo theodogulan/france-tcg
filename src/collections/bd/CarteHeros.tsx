@@ -1,11 +1,9 @@
 import { useId, useRef } from "react";
 import "@fontsource/bangers/400.css";
 import { MOTIF_LAURIER } from "../../components/ornements";
-import { Rarete } from "../../components/Rarete";
 import { BANDEAU_DOS, Dos } from "../../components/Titre";
 import { useReflet } from "../../components/useReflet";
 import { LIBELLES_VERSION, type Version } from "../../game/config";
-import { bandeHumoristique } from "./mrz";
 import "../../styles/titre.css";
 import "./carte-heros.css";
 
@@ -37,7 +35,6 @@ export interface Heros {
   devise: string;
   couleur: string;
   numero: string;
-  blagueMrz: string;
   /** Illustration finale (fichier local), à fournir. Absente : emplacement « Portrait à dessiner ». */
   portrait?: string;
 }
@@ -97,21 +94,11 @@ export function CarteHeros({
 
         {face === "verso" ? <VersoHeros h={h} /> : <RectoHeros h={h} version={version} mini={mini} />}
 
-        {!mini && face === "recto" && (
-          <div className="ch__mrz" aria-label={`Bande humoristique : ${h.blagueMrz.toLowerCase()}`}>
-            {bandeHumoristique(h).map((ligne, i) => (
-              <span key={i}>{ligne}</span>
-            ))}
-          </div>
-        )}
-
-        <footer className="titre__pied ch__pied">
-          <div className="titre__pied-ligne">
+        {face === "verso" && (
+          <footer className="titre__pied ch__pied">
             <span className="titre__numero">{h.numero}</span>
-            <Rarete version={version} />
-          </div>
-          {!mini && <span className="titre__delivrance">Délivré par le Bureau des bulles en {h.premiereApparition}</span>}
-        </footer>
+          </footer>
+        )}
 
         {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
         {brillant && (
@@ -131,36 +118,52 @@ function Entete({ sousTitre }: { sousTitre: string }) {
       <span className="ch__logo" aria-hidden="true">
         <BulleLogo />
       </span>
-      <span className="ch__kicker">
-        Carte d'identité · {sousTitre}
-      </span>
+      <span className="ch__kicker">{sousTitre}</span>
     </header>
   );
 }
 
+/**
+ * Recto : mise en page administrative sobre autour du portrait illustré. Bulles, devise et anecdotes sont au verso.
+ * Les héros n'ont ni prénom ni état civil : le nom est la seule identité, en capitales comme sur un titre.
+ */
 function RectoHeros({ h, version, mini }: { h: Heros; version: Version; mini: boolean }) {
+  if (mini) {
+    return (
+      <div className="ch__corps ch__mini">
+        <Entete sousTitre="Carte d'identité" />
+        <div className="ch__photo">
+          <PortraitHeros couleur={version === "commune" ? undefined : h.couleur} src={h.portrait} nom={h.nom} />
+        </div>
+        <span className={`ch__mini-nom${h.nom.length > 17 ? " ch__mini-nom--long" : ""}`}>{h.nom}</span>
+        <span className="ch__mini-ref">{h.numero}</span>
+      </div>
+    );
+  }
   return (
     <div className="ch__corps">
-      <Entete sousTitre="héros de BD" />
-      <div className="ch__photo">
-        <PortraitHeros couleur={version === "commune" ? undefined : h.couleur} src={h.portrait} nom={h.nom} />
+      <Entete sousTitre="Carte d'identité" />
+      <div className="ch__tete">
+        <div className="ch__photo">
+          <PortraitHeros couleur={version === "commune" ? undefined : h.couleur} src={h.portrait} nom={h.nom} />
+        </div>
+        <div className="ch__etat">
+          <Champ libelle="Nom" nom>
+            <span className={`ch__nom${h.nom.length > 16 ? " ch__nom--tres-long" : h.nom.length > 8 ? " ch__nom--long" : ""}`}>{h.nom.toLocaleUpperCase("fr-FR")}</span>
+          </Champ>
+          <Champ libelle="Genre">{h.genre}</Champ>
+        </div>
       </div>
-      <h3 className={`ch__nom${h.nom.length > 17 ? " ch__nom--long" : ""}`}>{h.nom}</h3>
-      {!mini && (
-        <>
-          <p className="ch__reperes">
-            <span className="ch__repere">{h.genre}</span>
-            <span className="ch__repere">1re apparition {h.premiereApparition}</span>
-          </p>
-          <div className="ch__champs">
-            <Champ libelle="Créateur">{h.statut === "invente" ? "Inventé pour la maquette" : h.createur}</Champ>
-            <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
-          </div>
-          <p className="ch__devise">
-            <span>{h.devise}</span>
-          </p>
-        </>
-      )}
+      <div className="ch__champs">
+        <Champ libelle="Première apparition">{h.premiereApparition}</Champ>
+        <Champ libelle="Créateur">{h.statut === "invente" ? "Inventé pour le jeu" : h.createur}</Champ>
+        <Champ libelle="Signe distinctif">{h.signeDistinctif}</Champ>
+      </div>
+      <footer className="ch__secondaire">
+        <span>Délivré en {h.premiereApparition}</span>
+        <span className="ch__ref">{h.numero}</span>
+        <span>Autorité fictive : Bureau des bulles</span>
+      </footer>
     </div>
   );
 }
@@ -182,20 +185,24 @@ function VersoHeros({ h }: { h: Heros }) {
         </div>
       ) : (
         <div className="ch__champs">
-          <Champ libelle="Créateur">Inventé pour la maquette</Champ>
+          <Champ libelle="Créateur">Inventé pour le jeu</Champ>
           <Champ libelle="Genre">{h.genre}</Champ>
           <Champ libelle="Origine">{h.origine}</Champ>
           <p className="ch__note">Ce héros n'existe dans aucune série : son nom, sa carte et ses aventures ont été imaginés pour la démonstration.</p>
         </div>
       )}
-      <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit. La devise de la carte est imaginée pour le jeu.</p>
+      <p className="ch__devise">
+        <span className="ch__devise-libelle">Devise imaginée pour le jeu</span>
+        <span>{h.devise}</span>
+      </p>
+      <p className="ch__note ch__note--discret">Portrait générique : aucun dessin d'origine n'est reproduit.</p>
     </div>
   );
 }
 
-function Champ({ libelle, children }: { libelle: string; children: React.ReactNode }) {
+function Champ({ libelle, children, nom = false }: { libelle: string; children: React.ReactNode; nom?: boolean }) {
   return (
-    <div className="ch__champ">
+    <div className={`ch__champ${nom ? " ch__champ--nom" : ""}`}>
       <span className="ch__libelle">{libelle}</span>
       <span className="ch__valeur">{children}</span>
     </div>

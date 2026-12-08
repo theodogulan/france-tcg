@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { dateLongue, type Personnalite } from "../data/personnalites";
 import type { Version } from "../game/config";
+import { Portrait } from "../components/Portrait";
 
 export interface PropsGabarit {
   p: Personnalite;
@@ -9,39 +10,72 @@ export interface PropsGabarit {
   couleur?: string;
 }
 
-/** Rubrique de formulaire : libellé imprimé, valeur dactylographiée. */
-export function Champ({ libelle, children, className }: { libelle: string; children: ReactNode; className?: string }) {
+/*
+ * Composition administrative commune : titre du document, photo d'identité dans un emplacement fixe, état civil
+ * (nom de famille en capitales, prénoms sur une ligne distincte), grille de rubriques, zone secondaire.
+ * Les gabarits ne diffèrent que par leur époque (papier, typographie, cachets), pas par la place des éléments.
+ */
+
+/** Rubrique : petit libellé, valeur plus lisible. Une information absente n'est pas affichée : pas de rubrique vide. */
+export function Rubrique({ libelle, children, className }: { libelle: string; children: ReactNode; className?: string }) {
+  if (children === "non renseigné" || children === "" || children == null) return null;
   return (
-    <div className={`champ ${className ?? ""}`}>
-      <span className="champ__libelle">{libelle}</span>
-      <span className="champ__valeur">{children}</span>
+    <div className={`rubrique ${className ?? ""}`}>
+      <span className="rubrique__libelle">{libelle}</span>
+      <span className="rubrique__valeur">{children}</span>
     </div>
   );
 }
 
-export function prenomsNom(p: Personnalite): string {
-  return `${p.etatCivil.prenoms} ${p.etatCivil.nom}`;
+/** Titre du document : discret, identifiable. */
+export function EnteteDoc({ children }: { children: ReactNode }) {
+  return <header className="doc__entete">{children}</header>;
+}
+
+/** Photo d'identité : même emplacement, même format sur tous les documents. */
+export function PhotoIdentite({ p, couleur }: { p: Personnalite; couleur?: string }) {
+  return (
+    <div className="doc__photo">
+      <Portrait className="doc__portrait" nom={p.nom} gabarit={p.gabarit} couleur={couleur} forme="rectangle" src={p.portrait} />
+    </div>
+  );
+}
+
+/** Taille du nom selon sa longueur, pour que les noms composés tiennent sur la colonne. */
+export function classeNom(nom: string): string {
+  return nom.length > 16 ? " rubrique__valeur--tres-long" : nom.length > 8 ? " rubrique__valeur--long" : "";
+}
+
+/** État civil : nom de famille en capitales, prénoms à part, nom d'usage s'il existe. Rien n'est inventé. */
+export function EtatCivil({ p }: { p: Personnalite }) {
+  const { nom, prenoms, dit } = p.etatCivil;
+  return (
+    <div className="doc__etat">
+      <Rubrique libelle="Nom" className="rubrique--nom">
+        <span className={`doc__nom${classeNom(nom)}`}>{nom.toLocaleUpperCase("fr-FR")}</span>
+      </Rubrique>
+      <Rubrique libelle={prenoms.includes(",") || prenoms.includes(" ") ? "Prénoms" : "Prénom"}>{prenoms}</Rubrique>
+      {dit ? <Rubrique libelle="Dit">{dit}</Rubrique> : null}
+    </div>
+  );
+}
+
+export function GrilleRubriques({ children }: { children: ReactNode }) {
+  return <div className="doc__grille">{children}</div>;
 }
 
 export function naissance(p: Personnalite): string {
   return `${dateLongue(p.etatCivil.naissance.date)}, ${p.etatCivil.naissance.lieu}`;
 }
 
-/** Rubriques de signalement : jamais inventées, toutes « non renseigné » dans le corpus. */
-export const RUBRIQUES_SIGNALEMENT: { cle: keyof Personnalite["signalement"]; libelle: string }[] = [
-  { cle: "taille", libelle: "Taille" },
-  { cle: "cheveux", libelle: "Cheveux" },
-  { cle: "yeux", libelle: "Yeux" },
-  { cle: "nez", libelle: "Nez" },
-  { cle: "visage", libelle: "Visage" },
-];
-
-/** Nom du personnage en titre principal, avec ses dates : même place sur tous les gabarits. */
-export function Identite({ p }: { p: Personnalite }) {
+/** Zone secondaire : délivrance, autorité fictive et référence de collection, regroupées. */
+export function ZoneSecondaire({ p }: { p: Personnalite }) {
   return (
-    <div className="identite">
-      <h3 className={`identite__nom${p.nom.length > 22 ? " identite__nom--long" : p.nom.length > 13 ? " identite__nom--moyen" : ""}`}>{p.nom}</h3>
-      <p className="identite__vie">{p.vie}</p>
-    </div>
+    <footer className="doc__secondaire">
+      <span>Délivré le {dateLongue(p.dateEntree)}</span>
+      <span className="doc__reference">{p.numero}</span>
+      <span>Autorité fictive : Panthéon</span>
+      <span className="doc__vie">{p.vie}</span>
+    </footer>
   );
 }

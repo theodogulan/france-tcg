@@ -1,9 +1,9 @@
-import { useId, useRef } from "react";
-import "@fontsource/bangers/400.css";
+import { useRef } from "react";
 import { COULEURS_FAMILLE } from "../../components/Titre";
+import { TamponEncre } from "../../components/ornements";
+import { classeNom, GrilleRubriques, Rubrique } from "../../gabarits/communs";
 import { MOTIF_LAURIER } from "../../components/ornements";
 import { Portrait } from "../../components/Portrait";
-import { Rarete } from "../../components/Rarete";
 import { useReflet } from "../../components/useReflet";
 import { personnalite } from "../../data/personnalites";
 import { LIBELLES_DOCUMENT } from "../../data/documents";
@@ -29,8 +29,8 @@ interface PropsPermis extends ContenuPermis {
 
 /**
  * Permis de conduire imaginaire, réutilisable pour toute collection. Même format que les cartes d'identité (63 × 88),
- * mêmes bordures de rareté, même pied de carte (identifiant et rareté), même portrait que la carte du personnage.
- * Le permis est un type de document, pas une rareté : la rareté se lit au pied et dans la bordure, comme ailleurs.
+ * mais composition propre : état civil à gauche, photo à droite, catégories illustrées, rubriques fictives.
+ * Le permis est un type de document, pas une rareté : la rareté et l'état de collection sont affichés hors du document.
  */
 export function Permis({ collection, ref_, version, reflet = false, miniature = false, vehicule, destination, specialite, pictos }: PropsPermis) {
   const conteneur = useRef<HTMLDivElement>(null);
@@ -47,6 +47,8 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
   const bandeau = `Document fictif · Collection ${NOMS_COLLECTION[collection]}`;
   const classes = ["titre", `titre--${version}`, "titre--recto", "permis", `permis--${collection}`, miniature ? "titre--mini permis--mini" : null].filter(Boolean).join(" ");
   const libelle = `${LIBELLES_DOCUMENT.permis} ${LIBELLES_VERSION[version]} de ${nom}. ${bandeau}. Champs imaginés pour le jeu.`;
+  const nomFamille = (p ? p.etatCivil.nom : nom).toLocaleUpperCase("fr-FR");
+  const portrait = p ? <Portrait nom={p.nom} gabarit={p.gabarit} couleur={version === "commune" ? undefined : couleur} forme="rectangle" src={p.portrait} /> : <PortraitHeros couleur={version === "commune" ? undefined : couleur} src={h!.portrait} nom={h!.nom} />;
 
   return (
     <div ref={conteneur} className={classes} style={{ ["--famille" as string]: couleur, ["--accent" as string]: couleur }} role="img" aria-label={libelle}>
@@ -63,55 +65,58 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
           )}
         </div>
 
-        <div className="permis__corps">
-          <div className="permis__titre">
-            <span className="permis__roue" aria-hidden="true" />
-            {LIBELLES_DOCUMENT.permis}
+        {miniature ? (
+          <div className="permis__mini">
+            <span className="permis__titre">{LIBELLES_DOCUMENT.permis}</span>
+            <div className="permis__photo permis__photo--mini">{portrait}</div>
+            <span className={`permis__mini-nom${nom.length > 22 ? " permis__mini-nom--long" : nom.length > 13 ? " permis__mini-nom--moyen" : ""}`}>{nom}</span>
+            <span className="permis__mini-ref">{numero}</span>
           </div>
+        ) : (
+          <div className="permis__corps">
+            <div className="permis__titre">
+              <span className="permis__roue" aria-hidden="true" />
+              {LIBELLES_DOCUMENT.permis}
+            </div>
 
-          <div className="permis__portrait">
-            {p ? <Portrait nom={p.nom} gabarit={p.gabarit} couleur={version === "commune" ? undefined : couleur} forme="rectangle" src={p.portrait} /> : <PortraitHeros couleur={couleur} src={h!.portrait} nom={h!.nom} />}
-          </div>
-
-          <h3 className={`permis__nom${nom.length > 22 ? " permis__nom--long" : nom.length > 13 ? " permis__nom--moyen" : ""}`}>{nom}</h3>
-
-          {!miniature && (
-            <>
-              <dl className="permis__champs">
-                <div>
-                  <dt>Véhicule favori</dt>
-                  <dd>{vehicule}</dd>
-                </div>
-                <div>
-                  <dt>Destination</dt>
-                  <dd>{destination}</dd>
-                </div>
-                <div>
-                  <dt>Spécialité au volant</dt>
-                  <dd>{specialite}</dd>
-                </div>
-              </dl>
-              <div className="permis__bas">
-                <ul className="permis__pictos" aria-label={`Véhicules : ${pictos.map((v) => NOMS_PICTO[v]).join(", ")}`}>
-                  {pictos.map((v) => (
-                    <li key={v}>
-                      <PictoVehicule type={v} />
-                    </li>
-                  ))}
-                </ul>
-                <Tampon collection={collection} />
+            <div className="permis__tete">
+              <div className="permis__etat">
+                <Rubrique libelle="Nom" className="rubrique--nom">
+                  <span className={`doc__nom${classeNom(nomFamille)}`}>{nomFamille}</span>
+                </Rubrique>
+                {p ? <Rubrique libelle={p.etatCivil.prenoms.includes(" ") || p.etatCivil.prenoms.includes(",") ? "Prénoms" : "Prénom"}>{p.etatCivil.prenoms}</Rubrique> : null}
+                {p?.etatCivil.dit ? <Rubrique libelle="Dit">{p.etatCivil.dit}</Rubrique> : null}
               </div>
-              <p className="permis__note">Champs imaginés pour le jeu, sans lien avec la vie réelle.</p>
-            </>
-          )}
-        </div>
+              <div className="permis__photo">{portrait}</div>
+            </div>
 
-        <footer className="titre__pied">
-          <div className="titre__pied-ligne">
-            <span className="titre__numero">{numero}</span>
-            <Rarete version={version} />
+            <div className="permis__categories">
+              <span className="permis__sous-titre">Véhicules</span>
+              <ul aria-label={`Véhicules : ${pictos.map((v) => NOMS_PICTO[v]).join(", ")}`}>
+                {pictos.map((v) => (
+                  <li key={v}>
+                    <PictoVehicule type={v} />
+                    <span>{NOMS_PICTO[v]}</span>
+                  </li>
+                ))}
+              </ul>
+              <TamponEncre className="doc__sceau permis__sceau" texte={collection === "bd" ? "ROUTES IMAGINAIRES · BULLES ·" : "ROUTES IMAGINAIRES · PANTHÉON ·"} centre={collection === "bd" ? "B" : "P"} couleur="#a24456" />
+            </div>
+
+            <GrilleRubriques>
+              <Rubrique libelle="Véhicule favori">{vehicule}</Rubrique>
+              <Rubrique libelle="Destination">{destination}</Rubrique>
+              <Rubrique libelle="Spécialité au volant">{specialite}</Rubrique>
+            </GrilleRubriques>
+
+
+            <footer className="doc__secondaire">
+              <span>Champs imaginés pour le jeu</span>
+              <span className="doc__reference">{numero}</span>
+              <span>Autorité fictive : Bureau des routes</span>
+            </footer>
           </div>
-        </footer>
+        )}
 
         {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
         {brillant && (
@@ -122,38 +127,6 @@ export function Permis({ collection, ref_, version, reflet = false, miniature = 
         {brillant && <div className="titre__eclat" aria-hidden="true" />}
       </div>
     </div>
-  );
-}
-
-/** Tampon propre à l'univers : rond et gravé pour le Panthéon, bulle de bande dessinée pour les héros. */
-function Tampon({ collection }: { collection: CollectionId }) {
-  const id = useId().replace(/:/g, "");
-  if (collection === "bd") {
-    return (
-      <svg className="permis__tampon permis__tampon--bd" viewBox="0 0 60 40" aria-hidden="true">
-        <path d="M6 5h48a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H30l-9 8 1-8H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z" fill="#fff" stroke="currentColor" strokeWidth="2.4" />
-        <text x="30" y="24" textAnchor="middle" fontFamily="Bangers, Impact, sans-serif" fontSize="14" fill="currentColor">
-          VROUM !
-        </text>
-      </svg>
-    );
-  }
-  return (
-    <svg className="permis__tampon permis__tampon--pantheon" viewBox="0 0 60 60" aria-hidden="true">
-      <defs>
-        <path id={`arc-${id}`} d="M30 30 m-22 0 a22 22 0 1 1 44 0 a22 22 0 1 1 -44 0" />
-      </defs>
-      <circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="30" cy="30" r="14" fill="none" stroke="currentColor" strokeWidth="1" />
-      <text fontFamily="Courier Prime, monospace" fontSize="6.4" fontWeight="700" fill="currentColor" letterSpacing="0.6">
-        <textPath href={`#arc-${id}`} startOffset="2">
-          BUREAU DES ROUTES IMAGINAIRES
-        </textPath>
-      </text>
-      <text x="30" y="35" textAnchor="middle" fontFamily="Spectral, Georgia, serif" fontSize="15" fontWeight="800" fill="currentColor">
-        P
-      </text>
-    </svg>
   );
 }
 

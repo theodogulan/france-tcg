@@ -249,6 +249,7 @@ export function Revelation({ phase, titres, badges, quantites, courant, dimensio
 
             {auCentre && effetEnCours === "fini" && (
               <motion.div className="carte__etiquettes" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+                <span className={`etiquette etiquette--version etiquette--${t.version}`}>{LIBELLES_VERSION[t.version]}</span>
                 <span className={`etiquette etiquette--${badges[i]}`}>{libelleEtat(badges[i]!, quantites[i] ?? 0)}</span>
               </motion.div>
             )}

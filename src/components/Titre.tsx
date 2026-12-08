@@ -9,7 +9,6 @@ import type { PropsGabarit } from "../gabarits/communs";
 import { PasseportSignalement } from "../gabarits/PasseportSignalement";
 import { MOTIF_LAURIER } from "./ornements";
 import { Portrait } from "./Portrait";
-import { Rarete } from "./Rarete";
 import { useReflet } from "./useReflet";
 import "../styles/titre.css";
 
@@ -88,13 +87,11 @@ export function Titre({ p, version, face = "recto", reflet = false, miniature = 
           <div className="titre__corps">
             {mini ? <MiniRecto p={p} couleur={couleur} /> : face === "recto" ? <Recto p={p} version={version} couleur={couleur} /> : <Verso p={p} version={version} />}
           </div>
-          <footer className="titre__pied">
-            <div className="titre__pied-ligne">
+          {face !== "recto" && (
+            <footer className="titre__pied">
               <span className="titre__numero">{p.numero}</span>
-              <Rarete version={version} />
-            </div>
-            {!mini && <span className="titre__delivrance">Délivré par le Panthéon le {dateLongue(p.dateEntree)}</span>}
-          </footer>
+            </footer>
+          )}
           {version === "commune" && <div className="titre__usure" aria-hidden="true" />}
           {brillant && (
             <div className="titre__holo" aria-hidden="true" style={{ maskImage: MOTIF_LAURIER, WebkitMaskImage: MOTIF_LAURIER }}>
@@ -117,12 +114,12 @@ const ENTETES_MINIATURE: Record<GabaritId, string> = {
 
 /** Miniature : le personnage (portrait et nom) et sa collection (bandeau), rien d'autre. */
 function MiniRecto({ p, couleur }: { p: Personnalite; couleur?: string }) {
-  const rectangle = p.gabarit === "avant-guerre" || p.gabarit === "cartonnee";
   return (
     <div className={`mini mini--${p.gabarit}`}>
       <span className="mini__entete">{p.variante === "etranger" ? "Carte d'étranger" : ENTETES_MINIATURE[p.gabarit]}</span>
-      <Portrait className="mini__portrait" nom={p.nom} gabarit={p.gabarit} couleur={couleur} forme={rectangle ? "rectangle" : "ovale"} src={p.portrait} />
+      <Portrait className="mini__portrait" nom={p.nom} gabarit={p.gabarit} couleur={couleur} forme="rectangle" src={p.portrait} />
       <span className={`mini__nom${p.nom.length > 22 ? " mini__nom--long" : p.nom.length > 13 ? " mini__nom--moyen" : ""}`}>{p.nom}</span>
+      <span className="mini__reference">{p.numero}</span>
     </div>
   );
 }

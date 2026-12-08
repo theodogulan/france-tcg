@@ -108,7 +108,7 @@ Collection « Héros de BD » (branche `collection-bd`, prototype du 7 décembre
 
 - 15 héros : 9 personnages du domaine public dans leur version d'origine (Bécassine, Croquignol, Filochard, Ribouldingue, Bibi Fricotin, Agénor Fenouillard, le sapeur Camember, le savant Cosinus, Gédéon), auteurs crédités et statut justifié dans `heros.json`, et 6 héros inventés. Aucun personnage sous droits, aucune reprise récente, aucun dessin d'origine reproduit (portraits génériques).
 - Carte qui s'inspire de l'allure d'un titre moderne sans en reprendre aucun élément (portrait, pas de bandes tricolores, de Marianne, de « République française », de puce, de portrait fantôme ni de libellés bilingues).
-- Exception à la règle « pas de bande MRZ », pour cette collection seulement, à la demande de Guillaume : une bande humoristique façon MRZ, hors de tout format officiel (pas de type de document ni de code pays, pas de chiffres de contrôle, lignes de 28 caractères). Testée dans `src/collections/bd/mrz.test.ts`.
+- La bande pseudo-MRZ humoristique a été retirée (réorientation « documents fictifs plus crédibles ») : plus aucune bande MRZ, y compris pour les Héros de BD. La devise du héros figure au verso.
 
 Autres faits établis :
 
@@ -134,7 +134,7 @@ Autres faits établis :
 
 ## Cartes : hiérarchie et états
 
-- Sur chaque carte : le nom en titre principal, un grand portrait, la collection (bandeau), la rareté (libellé et losanges au pied, `Rarete.tsx`) et l'identifiant. La rareté se lit aussi dans la bordure (famille, double filet, or et lueur).
+- Direction « documents fictifs crédibles » : le recto est un document administratif sobre (composition de `src/gabarits/communs.tsx` : en-tête « DOCUMENT FICTIF · COLLECTION … » lisible, photo d'identité, rubriques via `Rubrique` qui masque toute information absente, sceau, numéro). Pas de bulles, pas de grands titres expressifs, ni dates, signatures ou biographies inventées. La rareté et les états (« Nouvelle carte », « Déjà obtenue ») sont hors du document (étiquettes sous la carte, légende d'album), la rareté ne se lisant sur la carte que par une finition de cadre discrète. Texte sélectionnable.
 - Sans portrait fourni, la carte montre un emplacement provisoire (« Effigie à graver » pour le Panthéon, « Portrait à dessiner » pour les héros de BD). Pour intégrer un vrai portrait : renseigner `portrait` (fichier local, SVG ou image) sur la personnalité ou le héros. Aucune image externe.
 - Textes des héros de BD : « Créateur », genre et « 1re apparition » séparés, devise jamais présentée comme citation authentique, aucune biographie inventée.
 - L'état de collection n'est jamais sur la carte : étiquette sous la carte, « Nouvelle carte », « Déjà obtenue » ou « Déjà obtenue · ×N » (`libelleEtat` dans `Revelation.tsx`, quantités calculées dans `Ouverture.tsx`).
@@ -143,7 +143,7 @@ Autres faits établis :
 ## Permis de conduire (type de document)
 
 - Trois axes distincts : la collection (Panthéon, Héros de BD), le type de document (`TYPES_DOCUMENT` dans `src/data/documents.ts` : carte d'identité, permis de conduire) et la rareté (les 4 versions). Un permis n'est pas une rareté.
-- Composant réutilisable `src/collections/permis/Permis.tsx` (props `collection`, `ref_`, `version`, `miniature`, champs). Même format 63 × 88, bordures de rareté, pied (identifiant `…/P` et rareté) et portrait que les cartes du personnage. Panthéon en rose poudré, BD en à-plats et contours épais.
+- Composant réutilisable `src/collections/permis/Permis.tsx` (props `collection`, `ref_`, `version`, `miniature`, champs). Même format 63 × 88, finition de rareté discrète, numéro (`…/P`) et portrait que les cartes du personnage ; la rareté n'est pas écrite sur le document. Panthéon en rose poudré, BD en à-plats et contours épais.
 - Trois champs fictifs courts (« Véhicule favori », « Destination », « Spécialité au volant »), toujours renseignés, avec la mention « Champs imaginés pour le jeu ». Jamais de permis ni d'habitude de conduite attribués à une personnalité sur la foi d'une source.
 - Aucune règle d'obtention : les permis ne sortent pas des boosters, n'entrent ni dans les totaux ni dans la progression, et les sauvegardes sont inchangées. Seuls des exemples isolés (`PERMIS_DEMO`) sont montrés sur `/#/planche`.
 - Ma collection : sélecteur Panthéon / Héros de BD avec la progression de chacune (les boosters mêlent les deux collections), filtre « Origine » pour la BD.

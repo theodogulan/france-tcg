@@ -1,287 +1,189 @@
 /*
- * Permis de conduire imaginaire. Même format et mêmes bordures de rareté que les cartes d'identité,
- * composition propre : mention du document, portrait, nom, trois champs fictifs, pictogrammes de véhicules et tampon.
+ * Permis de conduire imaginaire : rose poudré rétro, rubriques structurées, catégories de véhicules en pictogrammes.
+ * Composition propre au permis (état civil à gauche, photo à droite), distincte de celle des cartes d'identité.
  * Pastiche : aucune mise en page, aucun logo ni aucune mention d'un permis réel.
  */
 
-.permis__carte {
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+.permis .titre__carte {
+  background:
+    repeating-linear-gradient(135deg, rgba(150, 70, 80, 0.045) 0 0.5cqw, transparent 0.5cqw 2.4cqw),
+    linear-gradient(170deg, #f8e7e3, #eed0cc);
+  font-family: Spectral, Georgia, serif;
 }
 
 .permis__corps {
+  --trait: rgba(125, 59, 74, 0.35);
   position: relative;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.8cqw;
-  padding: 2.4cqw 5cqw 1.6cqw;
+  gap: 3.6cqw;
+  padding: 3cqw 4.6cqw 0;
+  color: #3a2230;
 }
 
 .permis__titre {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 2cqw;
-  width: 100%;
-  padding-bottom: 1.4cqw;
-  font-size: 5.2cqw;
+  padding-bottom: 1.3cqw;
+  border-bottom: 0.5cqw double #7d3b4a;
+  font-variant: small-caps;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.1;
+  font-size: 4.2cqw;
+  letter-spacing: 0.12em;
+  color: #7d3b4a;
 }
 
 .permis__roue {
   flex: none;
-  width: 5.4cqw;
-  height: 5.4cqw;
+  width: 4.6cqw;
+  height: 4.6cqw;
   border-radius: 50%;
-  border: 0.9cqw solid currentColor;
+  border: 0.7cqw solid currentColor;
   background:
-    linear-gradient(currentColor, currentColor) center / 100% 0.8cqw no-repeat,
-    linear-gradient(currentColor, currentColor) center / 0.8cqw 100% no-repeat;
+    linear-gradient(currentColor, currentColor) center / 100% 0.6cqw no-repeat,
+    linear-gradient(currentColor, currentColor) center / 0.6cqw 100% no-repeat;
 }
 
-.permis__portrait {
-  flex: 1 1 0;
-  min-height: 14cqw;
-  max-width: 40cqw;
+.permis__tete {
+  display: grid;
+  grid-template-columns: 1fr 37cqw;
+  gap: 4.2cqw;
+  align-items: start;
+}
+
+.permis__etat {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  min-width: 0;
+}
+
+.permis__photo {
+  width: 37cqw;
   aspect-ratio: 100 / 124;
-  position: relative;
 }
 
-.permis__portrait svg {
+.permis__photo svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.permis__nom {
-  margin: 0;
-  max-width: 100%;
-  text-align: center;
-  font-size: 9.6cqw;
-  line-height: 1.05;
-  text-wrap: balance;
+.permis .rubrique__libelle {
+  color: #7d3b4a;
+  opacity: 0.9;
 }
 
-.permis__nom--moyen {
-  font-size: 8cqw;
-}
-
-.permis__nom--long {
-  font-size: 6.8cqw;
-}
-
-.permis__champs {
-  width: 100%;
-  margin: 0;
-  display: grid;
-  gap: 1cqw;
-}
-
-.permis__champs > div {
-  display: grid;
-  grid-template-columns: 27cqw 1fr;
-  align-items: baseline;
-  gap: 1.6cqw;
-  padding-bottom: 0.7cqw;
-  border-bottom: 0.3cqw dotted rgba(30, 30, 47, 0.45);
-}
-
-.permis__champs dt {
-  margin: 0;
-  font-size: 2.9cqw;
-  font-style: italic;
-  line-height: 1.15;
-}
-
-.permis__champs dd {
-  margin: 0;
-  font-family: "Courier Prime", "Courier New", monospace;
-  font-weight: 700;
-  font-size: 3.3cqw;
-  line-height: 1.15;
-}
-
-.permis__bas {
-  width: 100%;
+.permis__categories {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.permis__sous-titre {
+  font-size: 2.5cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7d3b4a;
+}
+
+.permis__categories ul {
+  display: grid;
+  grid-template-columns: repeat(2, 19cqw);
   gap: 2cqw;
-}
-
-.permis__pictos {
-  display: flex;
-  gap: 2.4cqw;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.permis__pictos li {
-  width: 12.5cqw;
-  color: var(--encre);
-}
-
-.permis__pictos svg,
-.permis__tampon {
-  display: block;
-  width: 100%;
-}
-
-.permis__tampon {
-  flex: none;
-  width: 15.5cqw;
-  rotate: -12deg;
-  mix-blend-mode: multiply;
-}
-
-.permis__note {
-  margin: 0;
+.permis__categories li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 1.4cqw 1cqw;
+  border: 0.3cqw solid var(--trait);
+  border-radius: 1.2cqw;
+  background: rgba(255, 255, 255, 0.4);
   font-size: 2.6cqw;
-  font-style: italic;
-  line-height: 1.2;
-  text-align: center;
-  opacity: 0.8;
-}
-
-/* ───── Panthéon : rose poudré, trait gravé ───── */
-
-.permis--pantheon .permis__carte {
-  background:
-    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.55), transparent 62%),
-    repeating-linear-gradient(135deg, rgba(150, 70, 80, 0.05) 0 0.6cqw, transparent 0.6cqw 2.2cqw),
-    linear-gradient(170deg, #f8e6e2, #edcdc9);
-}
-
-.permis--pantheon .permis__titre {
-  color: #7d3b4a;
-  border-bottom: 0.6cqw double #7d3b4a;
-}
-
-.permis--pantheon .permis__nom {
-  font-weight: 800;
-}
-
-.permis--pantheon .permis__champs dt {
   color: #7d3b4a;
 }
 
-.permis--pantheon .permis__tampon {
-  color: #a24456;
+.permis__categories svg {
+  display: block;
+  width: 11cqw;
 }
 
-/* ───── Héros de BD : à-plats, contours épais, trame de points ───── */
-
-.permis--bd .permis__carte {
-  background:
-    radial-gradient(circle, rgba(30, 30, 47, 0.1) 0.4cqw, transparent 0.45cqw) 0 0 / 2.8cqw 2.8cqw,
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 30%, #fff) 0 34%, #fffdf5 34%);
+.permis .doc__grille .rubrique {
+  grid-template-columns: 30cqw 1fr;
+  padding: 1.7cqw 0;
 }
 
-.permis--bd .permis__titre {
-  margin-top: 0.4cqw;
-  padding: 1cqw 3cqw;
+.permis .doc__grille .rubrique__valeur {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-weight: 700;
+}
+
+.permis .doc__secondaire {
+  color: #5a2e3c;
+}
+
+.permis__sceau {
+  top: auto;
+  bottom: -1cqw;
+  right: 0;
+  width: 21cqw;
+}
+
+/* ---------- Miniature ---------- */
+
+.permis__mini {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+  padding: 4cqw 5cqw 3cqw;
+  color: #3a2230;
+}
+
+.permis__mini .permis__titre {
+  width: 100%;
+  justify-content: center;
+  font-size: 6cqw;
+}
+
+.permis__photo--mini {
+  flex: 1 1 0;
+  min-height: 0;
   width: auto;
-  font-family: Bangers, Impact, sans-serif;
-  font-weight: 400;
-  font-size: 6.6cqw;
-  letter-spacing: 0.06em;
-  color: #fff;
-  background: var(--accent);
-  border: 0.8cqw solid var(--encre);
-  border-radius: 1.6cqw;
-  box-shadow: 1.2cqw 1.2cqw 0 var(--encre);
-  rotate: -1.5deg;
-  text-shadow: 0.35cqw 0.35cqw 0 var(--encre);
+  max-width: 54cqw;
 }
 
-.permis--bd .permis__portrait {
-  border: 0.8cqw solid var(--encre);
-  border-radius: 3cqw;
-  overflow: hidden;
-  box-shadow: 1cqw 1cqw 0 var(--encre);
+.permis__mini-nom {
+  max-width: 100%;
+  text-align: center;
+  font-weight: 800;
+  font-size: 10.5cqw;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
-.permis--bd .permis__nom {
-  font-family: Bangers, Impact, sans-serif;
-  font-weight: 400;
-  font-size: 10.6cqw;
-  letter-spacing: 0.03em;
-  text-shadow: 0.4cqw 0.4cqw 0 color-mix(in srgb, var(--accent) 45%, #fff);
-}
-
-.permis--bd .permis__nom--moyen {
+.permis__mini-nom--moyen {
   font-size: 9cqw;
 }
 
-.permis--bd .permis__nom--long {
-  font-size: 7.4cqw;
+.permis__mini-nom--long {
+  font-size: 7.6cqw;
 }
 
-.permis--bd .permis__champs dt {
-  font-style: normal;
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 2.6cqw;
-  letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--accent) 75%, #000);
-}
-
-.permis--bd .permis__tampon {
-  color: var(--encre);
-  width: 18cqw;
-  rotate: 6deg;
-}
-
-.permis--bd .permis__pictos li {
-  width: 11.5cqw;
-}
-
-/* ───── Miniature : le personnage, le type de document et la rareté ───── */
-
-.permis--mini .permis__corps {
-  gap: 2cqw;
-  padding-top: 3cqw;
-}
-
-.permis--mini .permis__titre {
-  font-size: 5.4cqw;
-}
-
-.permis--mini .permis__portrait {
-  max-width: 50cqw;
-}
-
-.permis--mini .permis__nom {
-  font-size: 11cqw;
-}
-
-.permis--mini .permis__nom--moyen {
-  font-size: 9.4cqw;
-}
-
-.permis--mini .permis__nom--long {
-  font-size: 8cqw;
-}
-
-.permis--bd.permis--mini .permis__titre {
-  font-size: 7cqw;
-}
-
-.permis--bd.permis--mini .permis__nom {
-  font-size: 12cqw;
-}
-
-.permis--bd .permis__champs > div {
-  grid-template-columns: 31cqw 1fr;
-}
-
-.permis--bd .permis__champs dt {
-  font-size: 2.3cqw;
-  letter-spacing: 0.02em;
+.permis__mini-ref {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 4.6cqw;
+  opacity: 0.8;
 }

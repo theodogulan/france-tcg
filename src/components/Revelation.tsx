@@ -1,6 +1,5 @@
 import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { sonEtincelles, sonHolo, sonLegendaire, sonPapier, sonTampon } from "../audio/sons";
 import { Carte } from "../collections/registre";
 import type { Badge } from "../game/collection";
 import { LIBELLES_VERSION, type Version } from "../game/config";
@@ -125,18 +124,13 @@ export function Revelation({ phase, titres, badges, quantites, courant, dimensio
     setEffet({ index: courant, etape: "approche" });
     plus(debut, () => {
       setEffet({ index: courant, etape: "retourne" });
-      if (v === "commune") sonPapier();
-      if (v === "legendaire") sonLegendaire();
     });
     plus(debut + duree, () => {
       setEffet({ index: courant, etape: "fini" });
       if (v === "illustree") {
-        sonEtincelles();
         if (!reduit) particules.current?.etincelles(centre().x, centre().y, "#9fc3ff", 18);
       }
-      if (v === "holo") sonHolo();
       if (v === "legendaire") {
-        sonTampon();
         if (!reduit) particules.current?.paillettes();
       }
       onEffetTermine();

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { activerSons, sonDechirure, vibrer } from "../audio/sons";
+import { vibrer } from "../audio/sons";
 import { Particules, type ApiParticules } from "../components/Particules";
 import { Booster, type Lumiere, type PhaseBooster } from "../components/Booster";
 import { demanderInclinaison } from "../components/useReflet";
@@ -58,7 +58,6 @@ function formaterDuree(ms: number): string {
 export function Ouverture() {
   const naviguer = useNavigate();
   const reduit = useReducedMotion() ?? false;
-  const sons = useJeu((e) => e.sons);
   const plisDisponibles = useJeu((e) => e.plisDisponibles);
   const prochainPliGratuit = useJeu((e) => e.prochainPliGratuit);
   const [ouverturesAvant] = useState(() => magasin.getState().ouvertures);
@@ -86,10 +85,6 @@ export function Ouverture() {
       minuteurs.current.forEach(clearTimeout);
     };
   }, []);
-
-  useEffect(() => {
-    activerSons(sons);
-  }, [sons]);
 
   useLayoutEffect(() => {
     const r = boutonAlbum.current?.getBoundingClientRect();
@@ -129,7 +124,6 @@ export function Ouverture() {
     setResultat(r);
     setPhase("rupture");
     setFlash((n) => n + 1);
-    sonDechirure();
     vibrer([20, 30, 40]);
     if (!reduit) particules.current?.eclats(centre.x, centre.y, ["#1d2bb8", "#fffdf6", "#e1102f", "#e8c95a"]);
     plus(DUREES.rupture, () => setPhase("ouverture"));
@@ -198,18 +192,6 @@ export function Ouverture() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </Link>
         <div className="scene__outils">
-          <button
-            type="button"
-            className="scene__bouton-rond"
-            aria-pressed={sons}
-            aria-label={sons ? "Couper le son" : "Activer le son"}
-            onClick={() => activerSons(magasin.getState().basculerSons())}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 9h4l5-4v14l-5-4H4z" className="plein" />
-              {sons ? <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /> : <path d="M16 9l5 6M21 9l-5 6" />}
-            </svg>
-          </button>
           <Link ref={boutonAlbum} to="/album" className="scene__bouton-rond" aria-label="Aller à l'album">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11" /></svg>
           </Link>
@@ -243,7 +225,6 @@ export function Ouverture() {
         <div className="scene__centre">
           {phasePli !== "fini" && (
             <Booster key={tirage} phase={phasePli} largeur={dimensions.largeurPli} lumiere={lumiere} onRupture={surRupture} onAppui={() => {
-                activerSons(sons);
                 // iPhone : l'inclinaison du téléphone (reflet Holographique) s'autorise sur un geste.
                 void demanderInclinaison();
               }} />

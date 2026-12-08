@@ -58,7 +58,7 @@ export function MiseEnPage() {
       naviguer("/demo");
     }
   };
-  const homeLinkProps = { to: "/", title: "Accueil, France TCG (maquette)", onClick: surAppuiLogo };
+  const homeLinkProps = { to: "/", title: "Accueil, France TCG", onClick: surAppuiLogo };
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -71,10 +71,7 @@ export function MiseEnPage() {
         homeLinkProps={homeLinkProps}
         serviceTitle={
           <>
-            France TCG{" "}
-            <Badge as="span" noIcon severity="new" small>
-              Maquette
-            </Badge>
+            France TCG
             {demo ? (
               <>
                 {" "}

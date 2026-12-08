@@ -1,4 +1,4 @@
-import { EmblemeFranceTCG } from "./LogoFranceTCG";
+import logo from "../assets/logo-france-tcg.png";
 import { useRef, type CSSProperties } from "react";
 import { dateLongue, GABARITS, type FamilleId, type GabaritId, type Personnalite } from "../data/personnalites";
 import { LIBELLES_VERSION, type Version } from "../game/config";
@@ -178,9 +178,8 @@ export function Dos() {
     <div className="titre__carte titre__carte--dos">
       <div className="dos__trame" aria-hidden="true" />
       <div className="dos__cadre" aria-hidden="true" />
-      <EmblemeFranceTCG className="dos__embleme" />
-      <div className="dos__collection">
-        France <span>TCG</span>
+      <div className="dos__plaque">
+        <img className="dos__logo" src={logo} alt="France TCG" width={760} height={470} decoding="async" />
       </div>
       <div className="titre__bandeau titre__bandeau--dos">{BANDEAU_DOS}</div>
     </div>

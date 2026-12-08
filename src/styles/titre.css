@@ -590,25 +590,21 @@
   box-shadow: inset 0 0 0 1.4cqw #0c1240, inset 0 0 0 1.8cqw rgba(232, 201, 90, 0.7);
 }
 
-.dos__embleme {
+/* Le logo est bleu nuit : il se pose sur une plaque claire, au centre du cadre doré. */
+.dos__plaque {
   position: relative;
-  width: 30cqw;
-  margin-top: -10cqw;
-  filter: drop-shadow(0 1cqw 1.6cqw rgba(0, 0, 0, 0.45));
+  width: 62cqw;
+  margin-top: -9cqw;
+  padding: 4cqw 3cqw 3.4cqw;
+  border-radius: 3cqw;
+  background: #fffdf6;
+  box-shadow: 0 1cqw 2.4cqw rgba(0, 0, 0, 0.5), 0 0 0 0.7cqw rgba(232, 201, 90, 0.9);
 }
 
-.dos__collection {
-  position: relative;
-  margin-top: 4cqw;
-  font-weight: 700;
-  font-size: 7cqw;
-  letter-spacing: 0.04em;
-  color: #fffdf6;
-}
-
-.dos__collection span {
-  color: #e8c95a;
-  font-weight: 900;
+.dos__logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .titre__bandeau--dos {

@@ -147,4 +147,4 @@ Autres faits établis :
 - Trois champs fictifs courts (« Véhicule favori », « Destination », « Spécialité au volant »), toujours renseignés, avec la mention « Champs imaginés pour le jeu ». Jamais de permis ni d'habitude de conduite attribués à une personnalité sur la foi d'une source.
 - Aucune règle d'obtention : les permis ne sortent pas des boosters, n'entrent ni dans les totaux ni dans la progression, et les sauvegardes sont inchangées. Seuls des exemples isolés (`PERMIS_DEMO`) sont montrés sur `/#/planche`.
 - Ma collection : sélecteur Panthéon / Héros de BD avec la progression de chacune (les boosters mêlent les deux collections), filtre « Origine » pour la BD.
-- Logo France TCG fourni par le client : `src/assets/logo-france-tcg.png` (fond détouré), affiché sur la face du booster. L'emblème SVG (`LogoFranceTCG.tsx`) reste utilisé sur le dos des cartes.
+- Logo France TCG fourni par le client : `src/assets/logo-france-tcg.png` (fond détouré), affiché sur la face du booster. L'emblème SVG (`LogoFranceTCG.tsx`) reste dans l'en-tête ; le dos des cartes affiche le logo sur une plaque claire.

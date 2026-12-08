@@ -1,12 +1,14 @@
 import { Select } from "@codegouvfr/react-dsfr/Select";
 import { Link, useSearchParams } from "react-router-dom";
 import { Pastilles } from "../components/Pastilles";
-import { Carte, useCollection } from "../collections/registre";
+import { Carte, COLLECTIONS, useCollection, type CollectionId } from "../collections/registre";
 import { progression } from "../game/collection";
 import { LIBELLES_VERSION, VERSIONS, type Version } from "../game/config";
 import { construireAlbum } from "../lib/album";
-import { useJeu } from "../state/jeu";
+import { changerCollection, etatCollection, useJeu } from "../state/jeu";
 import "../styles/album.css";
+
+const ORDRE: CollectionId[] = ["pantheon", "bd"];
 
 export function Album() {
   const collection = useJeu((e) => e.collection);
@@ -27,6 +29,28 @@ export function Album() {
   return (
     <>
       <h1>Ma collection</h1>
+
+      <nav className="album__choix" aria-label="Collection affichée">
+        {ORDRE.map((id) => {
+          const c = COLLECTIONS[id];
+          const p = progression(etatCollection(id).collection, c.ids);
+          const actif = id === def.id;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={`album__onglet album__onglet--${id}`}
+              aria-pressed={actif}
+              onClick={() => changerCollection(id)}
+            >
+              <span className="album__onglet-nom">{c.nom}</span>
+              <span className="album__onglet-compte">
+                {p.personnalites}/{p.totalPersonnalites}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
       <p className="fr-text--lead album__progression">
         <strong>
           {prog.personnalites}/{prog.totalPersonnalites}
@@ -40,7 +64,7 @@ export function Album() {
 
       <div className="album__filtres">
         <Select
-          label="Famille"
+          label={def.id === "bd" ? "Origine" : "Famille"}
           nativeSelectProps={{ value: famille, onChange: (e) => regler("famille", e.target.value) }}
         >
           <option value="toutes">Toutes</option>

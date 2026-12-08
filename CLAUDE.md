@@ -146,3 +146,4 @@ Autres faits établis :
 - Composant réutilisable `src/collections/permis/Permis.tsx` (props `collection`, `ref_`, `version`, `miniature`, champs). Même format 63 × 88, bordures de rareté, pied (identifiant `…/P` et rareté) et portrait que les cartes du personnage. Panthéon en rose poudré, BD en à-plats et contours épais.
 - Trois champs fictifs courts (« Véhicule favori », « Destination », « Spécialité au volant »), toujours renseignés, avec la mention « Champs imaginés pour le jeu ». Jamais de permis ni d'habitude de conduite attribués à une personnalité sur la foi d'une source.
 - Aucune règle d'obtention : les permis ne sortent pas des boosters, n'entrent ni dans les totaux ni dans la progression, et les sauvegardes sont inchangées. Seuls des exemples isolés (`PERMIS_DEMO`) sont montrés sur `/#/planche`.
+- Ma collection : sélecteur Panthéon / Héros de BD avec la progression de chacune (les boosters mêlent les deux collections), filtre « Origine » pour la BD.

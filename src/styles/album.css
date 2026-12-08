@@ -132,3 +132,49 @@
   line-height: 1rem;
   text-align: center;
 }
+
+/* Choix de la collection affichée : Panthéon et Héros de BD, avec leur progression. */
+.album__choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.album__onglet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--border-default-grey);
+  border-radius: 0.5rem;
+  background: var(--background-default-grey);
+  color: var(--text-title-grey);
+  text-align: left;
+  cursor: pointer;
+}
+
+.album__onglet-nom {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.album__onglet-compte {
+  font-size: 0.875rem;
+  color: var(--text-mention-grey);
+}
+
+.album__onglet[aria-pressed="true"] {
+  border-color: var(--border-action-high-blue-france);
+  background: var(--background-alt-blue-france);
+}
+
+.album__onglet[aria-pressed="true"] .album__onglet-nom {
+  color: var(--text-action-high-blue-france);
+}
+
+.album__onglet:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

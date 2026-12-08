@@ -104,7 +104,7 @@ export function Accueil() {
 
   return (
     <>
-      <h1 className="accueil__titre">Jouez. Ouvrez. Collectionnez.</h1>
+      <h1 className="accueil__titre">Ouvrez. Collectionnez. Échangez.</h1>
       <p className="fr-text--lg accueil__accroche">
         Collectionnez des titres d'identité de personnages émérites !
       </p>

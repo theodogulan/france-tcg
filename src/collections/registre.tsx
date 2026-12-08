@@ -221,7 +221,7 @@ export function Carte(props: PropsCarte) {
 }
 
 /** Collection qui possède cette carte, s'il y en a une. */
-function collectionDe(id: string): DefCollection | undefined {
+export function collectionDe(id: string): DefCollection | undefined {
   return Object.values(COLLECTIONS).find((c) => c.ids.includes(id));
 }
 

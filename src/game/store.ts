@@ -86,7 +86,7 @@ export interface ActionsJeu {
   fondre(id: string, version: Version): number;
   enregistrerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
   /** Commence un quiz (ou reprend celui en cours) et renvoie ses questions. Refusé si le quota du jour est atteint. */
-  commencerQuiz(): string[];
+  commencerQuiz(groupes?: readonly (readonly string[])[]): string[];
   /** Termine le quiz en cours avec le nombre de bonnes réponses : crédite tampons et pli, décompte le quota. */
   terminerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
   actualiserVentes(): void;
@@ -256,13 +256,13 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             return gain;
           },
 
-          commencerQuiz() {
+          commencerQuiz(groupes) {
             const etat = get();
             if (etat.quizEnCours) return etat.quizEnCours.questions;
             if (quizRestants(etat.quizDuJour, horloge(), etat.demo.actif) <= 0) {
               throw new ErreurJeu("Vous avez joué vos 3 quiz du jour. Revenez demain.");
             }
-            const questions = avecRng((rng) => tirerQuestions(rng, ids, etat.questionsVues));
+            const questions = avecRng((rng) => tirerQuestions(rng, ids, etat.questionsVues, undefined, groupes));
             set({ quizEnCours: { questions }, questionsVues: [...etat.questionsVues, ...questions].slice(-MEMOIRE_QUESTIONS) });
             return questions;
           },

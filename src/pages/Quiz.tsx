@@ -3,19 +3,19 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Stepper } from "@codegouvfr/react-dsfr/Stepper";
 import { useEffect, useRef, useState } from "react";
 import { sonEtincelles, sonPapier } from "../audio/sons";
-import { collectionActive, useCollection } from "../collections/registre";
+import { collectionActive, collectionDe } from "../collections/registre";
 import { QUIZ } from "../game/config";
 import { quizRestants } from "../game/economie";
 import { ErreurJeu } from "../game/erreurs";
 import { decomposer } from "../game/quiz";
 import { envolTampons } from "../lib/envol";
 import { useMaintenant } from "../lib/temps";
-import { magasin, useJeu } from "../state/jeu";
+import { commencerQuiz, magasin, useJeu } from "../state/jeu";
 import "../styles/quiz.css";
 
 function contenu(id: string) {
   const { personnaliteId, index } = decomposer(id);
-  const def = collectionActive();
+  const def = collectionDe(personnaliteId) ?? collectionActive();
   const p = def.element(personnaliteId)!;
   return { p, q: def.question(personnaliteId, index)!, apres: def.apresQuestion(personnaliteId) };
 }
@@ -24,7 +24,6 @@ type Etape = { type: "accueil" } | { type: "question"; index: number; choix: num
 
 export function Quiz() {
   const maintenant = useMaintenant(10_000);
-  const def = useCollection();
   const quizDuJour = useJeu((e) => e.quizDuJour);
   const demo = useJeu((e) => e.demo.actif);
   const quizEnCours = useJeu((e) => e.quizEnCours);
@@ -43,7 +42,7 @@ export function Quiz() {
 
   const commencer = () => {
     try {
-      magasin.getState().commencerQuiz();
+      commencerQuiz();
       setReponses([]);
       setErreur(null);
       setEtape({ type: "question", index: 0, choix: null });
@@ -171,9 +170,9 @@ export function Quiz() {
   return (
     <div className="quiz">
       <h1 ref={titre} tabIndex={-1}>
-        {def.quizTitre}
+        Quiz France TCG
       </h1>
-      <p className="fr-text--lead">{QUIZ.questions} {def.quizTexte}</p>
+      <p className="fr-text--lead">{QUIZ.questions} questions sur les personnages des trois collections : le Panthéon, les héros de BD et les champions du monde 1998.</p>
       <ul className="quiz__regles">
         <li>
           <strong>3 bonnes réponses</strong> : un booster et 20 tampons.

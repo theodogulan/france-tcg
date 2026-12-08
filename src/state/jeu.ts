@@ -77,3 +77,11 @@ export function exemplairesPossedes(id: string, version: Version): number {
   const c = (Object.keys(COLLECTIONS) as CollectionId[]).find((cid) => COLLECTIONS[cid].ids.includes(id));
   return c ? (etatCollection(c).collection[id]?.[version] ?? 0) : 0;
 }
+
+/**
+ * Commence un quiz (ou reprend celui en cours). Le quiz est le même quelle que soit la collection affichée : ses questions
+ * portent sur le Panthéon, les héros de BD et France 98, chaque collection ayant la même chance d'être interrogée.
+ */
+export function commencerQuiz(): string[] {
+  return magasin.getState().commencerQuiz(ORDRE_COLLECTIONS.map((c) => COLLECTIONS[c].ids));
+}

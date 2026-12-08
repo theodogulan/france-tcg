@@ -123,6 +123,7 @@ Autres faits établis :
 - Deux collections : Panthéon et Héros de BD, choisies sur l'accueil (SegmentedControl). Le choix est gardé sous `pantheon-collection`.
 - `src/collections/registre.tsx` décrit chaque collection (identifiants, noms, familles d'album, carte, questions, textes). Les pages passent par `Carte`, `useCollection`, `collectionActive` et ne lisent plus le corpus Panthéon en direct.
 - Un magasin par collection (`pantheon-jeu`, `pantheon-jeu-bd`) : les parties ne se mélangent pas. Le mode démo et le son suivent d'une collection à l'autre. Changer de collection remonte l'application (`key`).
+- Quiz mêlé, quelle que soit la collection affichée : les 4 questions portent sur les trois collections (Panthéon, Héros de BD, France 98), chacune ayant la même chance d'être interrogée, sur 4 personnages différents (un joueur de France 98 compte une fois malgré ses deux documents). `commencerQuiz` dans `src/state/jeu.ts`, `tirerQuestions(..., groupes)` dans `src/game/quiz.ts`. Récompenses, quota et mémoire des questions vues restent ceux de la partie active.
 - Quiz BD généré à partir des champs des cartes (créateur et année pour les pionniers, signe distinctif et atout pour les héros inventés), `aRelire: true`.
 
 ## France TCG (nom du service)

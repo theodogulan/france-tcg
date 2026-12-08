@@ -189,8 +189,11 @@ export function creerLotMaison(
   id: string,
   debut: number,
   dureeMs: number,
+  groupes?: readonly (readonly string[])[],
 ): Lot {
-  const personnaliteId = ids[rng.entier(ids.length)]!;
+  // Plusieurs collections : on tire d'abord la collection (même chance pour chacune), puis la carte.
+  const source = groupes && groupes.length > 1 ? groupes[rng.entier(groupes.length)]! : ids;
+  const personnaliteId = source[rng.entier(source.length)]!;
   return creerLot({ id, titre: { personnaliteId, version }, vendeur: "maison", debut, graine: deriverGraine(rng), dureeMs });
 }
 
@@ -204,11 +207,12 @@ export function creerSalle(
   maintenant: number,
   dureeMs: number,
   numeroDepart: number,
+  groupes?: readonly (readonly string[])[],
 ): { lots: Lot[]; prochainNumero: number } {
   const n = ENCHERES.lotsMaison.length;
   const lots = ENCHERES.lotsMaison.map((version, i) => {
     const debut = maintenant - Math.round((i * dureeMs) / n);
-    return avancer(creerLotMaison(rng, ids, version, `lot-${numeroDepart + i}`, debut, dureeMs), maintenant);
+    return avancer(creerLotMaison(rng, ids, version, `lot-${numeroDepart + i}`, debut, dureeMs, groupes), maintenant);
   });
   return { lots, prochainNumero: numeroDepart + n };
 }

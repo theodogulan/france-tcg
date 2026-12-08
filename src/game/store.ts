@@ -11,6 +11,8 @@ import {
   creerLotMaison,
   creerSalle,
   encherirJoueur,
+  JOUEUR,
+  meilleureOffre,
   reglerLot,
   tamponsEngages,
   type Lot,
@@ -82,6 +84,8 @@ export interface ActionsJeu {
   ouvrirPli(melange?: MelangeBooster): ResultatOuverture;
   /** Reçoit des cartes tirées dans le booster d'une autre collection (pas de booster consommé). */
   recevoirTitres(titres: TitreTire[]): Badge[];
+  /** Retire un exemplaire de la collection (carte mise en vente depuis une autre partie). */
+  retirerTitre(id: string, version: Version): void;
   fusionner(id: string, version: Version): Version;
   fondre(id: string, version: Version): number;
   enregistrerQuiz(bonnesReponses: number): { tampons: number; pli: boolean };
@@ -138,7 +142,24 @@ export function dureeVente(demo: OptionsDemo): number {
   return demo.actif && demo.encheresAccelerees ? ENCHERES.dureeDemoMs : ENCHERES.dureeMs;
 }
 
+/**
+ * Passerelle vers les autres collections pour l'hôtel des ventes : les lots peuvent porter sur n'importe quelle collection,
+ * mais chaque carte gagnée, rendue ou mise en vente vit dans l'album de sa propre collection.
+ */
+export interface AutresCollectionsVentes {
+  /** Identifiants des autres collections, regroupés par collection. */
+  groupes: readonly (readonly string[])[];
+  /** Doublons possédés d'une carte d'une autre collection. */
+  doublons(id: string, version: Version): number;
+  /** Retire un exemplaire de l'album de sa collection (mise en vente). */
+  retirer(id: string, version: Version): void;
+  /** Range un exemplaire dans l'album de sa collection (lot gagné, lot invendu rendu). */
+  recevoir(id: string, version: Version): void;
+}
+
 export interface OptionsMagasin {
+  /** Hôtel des ventes mêlé : absent, les ventes ne portent que sur `ids`. */
+  ailleurs?: AutresCollectionsVentes;
   stockage?: StateStorage;
   horloge?: () => number;
   ids?: readonly string[];
@@ -169,6 +190,26 @@ function stockageParDefaut(): StateStorage {
 export function creerMagasin(options: OptionsMagasin = {}) {
   const horloge = options.horloge ?? (() => Date.now());
   const ids = options.ids ?? IDS_PERSONNALITES;
+  const ailleurs = options.ailleurs;
+  const propres = new Set(ids);
+  const idsSalle = ailleurs ? [...ids, ...ailleurs.groupes.flat()] : ids;
+  const groupesSalle = ailleurs ? [ids, ...ailleurs.groupes] : undefined;
+  /** Règle un lot terminé : la carte d'une autre collection est rangée dans son propre album. */
+  const regler = (e: { collection: Collection; tampons: number }, lot: Lot) => {
+    if (propres.has(lot.titre.personnaliteId) || !ailleurs) return reglerLot(e, lot);
+    const { personnaliteId, version } = lot.titre;
+    const gagnante = meilleureOffre(lot);
+    if (lot.vendeur === "maison") {
+      if (lot.statut === "adjuge" && gagnante?.auteur === JOUEUR) {
+        ailleurs.recevoir(personnaliteId, version);
+        return { ...e, tampons: e.tampons - gagnante.montant };
+      }
+      return e;
+    }
+    if (lot.statut === "adjuge" && gagnante) return { ...e, tampons: e.tampons + gagnante.montant };
+    ailleurs.recevoir(personnaliteId, version);
+    return e;
+  };
 
   return createStore<EtatJeu>()(
     persist(
@@ -188,6 +229,10 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             const { collection, badges } = ajouterTitres(get().collection, titres);
             set({ collection });
             return badges;
+          },
+
+          retirerTitre(id, version) {
+            set({ collection: avecDelta(get().collection, id, version, -1) });
           },
 
           ouvrirPli(melange) {
@@ -280,7 +325,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             const duree = dureeVente(etat.demo);
 
             if (etat.ventes.length === 0) {
-              const salle = avecRng((rng) => creerSalle(rng, ids, maintenant, duree, etat.prochainNumeroLot));
+              const salle = avecRng((rng) => creerSalle(rng, idsSalle, maintenant, duree, etat.prochainNumeroLot, groupesSalle));
               set({ ventes: salle.lots, prochainNumeroLot: salle.prochainNumero });
               return;
             }
@@ -303,13 +348,13 @@ export function creerMagasin(options: OptionsMagasin = {}) {
                   continue;
                 }
                 const avantReglement = tampons;
-                ({ collection, tampons } = reglerLot({ collection, tampons }, avance));
+                ({ collection, tampons } = regler({ collection, tampons }, avance));
                 // Démo illimitée : un lot gagné ne coûte rien.
                 if (illimite(etat) && avance.vendeur === "maison") tampons = Math.max(tampons, avantReglement);
                 if (avance.vendeur === "maison") {
                   // La maison remet en vente un lot de même version.
                   enCours.push(
-                    creerLotMaison(rng, ids, avance.titre.version, `lot-${prochainNumeroLot++}`, maintenant, duree),
+                    creerLotMaison(rng, idsSalle, avance.titre.version, `lot-${prochainNumeroLot++}`, maintenant, duree, groupesSalle),
                   );
                 }
               }
@@ -342,7 +387,8 @@ export function creerMagasin(options: OptionsMagasin = {}) {
             if (version !== "holo" && version !== "legendaire") {
               throw new ErreurJeu("Seuls les titres Holographiques et Légendaires se vendent.");
             }
-            if (doublons(etat.collection, id, version) < 1) {
+            const propre = propres.has(id);
+            if ((propre ? doublons(etat.collection, id, version) : (ailleurs?.doublons(id, version) ?? 0)) < 1) {
               throw new ErreurJeu("Seuls les doublons peuvent être mis en vente.");
             }
             const lotId = `lot-${etat.prochainNumeroLot}`;
@@ -356,8 +402,9 @@ export function creerMagasin(options: OptionsMagasin = {}) {
                 dureeMs: dureeVente(etat.demo),
               }),
             );
+            if (!propre) ailleurs!.retirer(id, version);
             set({
-              collection: avecDelta(etat.collection, id, version, -1),
+              collection: propre ? avecDelta(etat.collection, id, version, -1) : etat.collection,
               ventes: [...etat.ventes, lot],
               prochainNumeroLot: etat.prochainNumeroLot + 1,
             });
@@ -403,7 +450,7 @@ export function creerMagasin(options: OptionsMagasin = {}) {
         },
         storage: createJSONStorage(() => options.stockage ?? stockageParDefaut()),
         partialize: (etat): DonneesJeu => {
-          const { ouvrirPli, recevoirTitres, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;
+          const { ouvrirPli, recevoirTitres, retirerTitre, fusionner, fondre, enregistrerQuiz, commencerQuiz, terminerQuiz, actualiserVentes, encherir, mettreEnVente, reglerDemo, activerDemo, relancerSalle, basculerSons, reinitialiser, ...donnees } = etat;
           return donnees;
         },
       },

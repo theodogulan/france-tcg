@@ -3,14 +3,14 @@ import { Button } from "@codegouvfr/react-dsfr/Button";
 import { useEffect, useRef, useState } from "react";
 import { sonEtincelles, sonTampon, vibrer } from "../audio/sons";
 import { Lot } from "../components/Lot";
-import { useCollection } from "../collections/registre";
+import { collectionDe, COLLECTIONS, ORDRE_COLLECTIONS, type CollectionId } from "../collections/registre";
 import { ENCHERES, LIBELLES_VERSION, type VersionVendable } from "../game/config";
 import { JOUEUR, meilleureOffre, pseudo, tamponsEngages, type Lot as LotJeu } from "../game/encheres";
 import { ErreurJeu } from "../game/erreurs";
 import { doublons } from "../game/fusion";
 import { dureeVente } from "../game/store";
 import { envolTampons } from "../lib/envol";
-import { magasin, useJeu } from "../state/jeu";
+import { magasin, useJeu, useJeuDe } from "../state/jeu";
 import "../styles/ventes.css";
 
 /** Durée pendant laquelle une vente terminée reste affichée à sa place, avec son coup de marteau. */
@@ -98,10 +98,21 @@ export function HotelDesVentes() {
   };
 
   const affiches = [...ventes, ...adjudications.filter((l) => maintenant - l.fin < AFFICHAGE_ADJUDICATION_MS)].sort((a, b) => numero(a) - numero(b));
-  const def = useCollection();
-  const aVendre = def.elements.flatMap((p) =>
-    (["holo", "legendaire"] as const).filter((v) => doublons(collection, p.id, v) > 0).map((v) => ({ p, v, n: doublons(collection, p.id, v) })),
+  // Doublons de toutes les collections : chaque carte se vend depuis son propre album.
+  const albums: Record<CollectionId, ReturnType<typeof useJeuDe<typeof collection>>> = {
+    pantheon: useJeuDe("pantheon", (e) => e.collection),
+    bd: useJeuDe("bd", (e) => e.collection),
+    france98: useJeuDe("france98", (e) => e.collection),
+  };
+  const aVendre = ORDRE_COLLECTIONS.flatMap((c) =>
+    COLLECTIONS[c].elements.flatMap((p) =>
+      (["holo", "legendaire"] as const)
+        .filter((v) => doublons(albums[c], p.id, v) > 0)
+        .map((v) => ({ c, p, v, n: doublons(albums[c], p.id, v) })),
+    ),
   );
+  const [filtre, setFiltre] = useState<CollectionId | "toutes">("toutes");
+  const visibles = affiches.filter((l) => filtre === "toutes" || collectionDe(l.titre.personnaliteId)?.nom === COLLECTIONS[filtre].nom);
 
   return (
     <div className="ventes">
@@ -132,8 +143,19 @@ export function HotelDesVentes() {
         {annonce}
       </p>
 
+      <ul className="ventes__filtres fr-tags-group" aria-label="Filtrer les lots par collection">
+        {(["toutes", ...ORDRE_COLLECTIONS] as const).map((c) => (
+          <li key={c}>
+            <button type="button" className="fr-tag" aria-pressed={filtre === c} onClick={() => setFiltre(c)}>
+              {c === "toutes" ? "Toutes les collections" : COLLECTIONS[c].nom}
+            </button>
+          </li>
+        ))}
+      </ul>
+
       <div className="ventes__lots">
-        {affiches.map((lot) => (
+        {visibles.length === 0 && <p>Aucun lot de cette collection pour le moment : la salle se renouvelle à chaque adjudication.</p>}
+        {visibles.map((lot) => (
           <div key={lot.id} id={lot.id}>
             <Lot lot={lot} maintenant={maintenant} disponibles={sansLimite ? Infinity : tampons - tamponsEngages(ventes, lot.id)} onEnchere={(montant) => encherir(lot.id, montant)} />
           </div>
@@ -148,10 +170,10 @@ export function HotelDesVentes() {
           <p>Vous n'avez aucun doublon Holographique ou Légendaire à vendre pour le moment.</p>
         ) : (
           <ul className="ventes__doublons">
-            {aVendre.map(({ p, v, n }) => (
+            {aVendre.map(({ c, p, v, n }) => (
               <li key={`${p.id}-${v}`}>
                 <span>
-                  {p.nom}, {LIBELLES_VERSION[v]} ({n} doublon{n > 1 ? "s" : ""}), mise à prix {ENCHERES.miseAPrix[v]} tampons
+                  {p.nom} ({COLLECTIONS[c].nom}), {LIBELLES_VERSION[v]} ({n} doublon{n > 1 ? "s" : ""}), mise à prix {ENCHERES.miseAPrix[v]} tampons
                 </span>
                 <Button size="small" priority="secondary" iconId="ri-auction-line" onClick={() => vendre(p.id, v)}>
                   Mettre en vente

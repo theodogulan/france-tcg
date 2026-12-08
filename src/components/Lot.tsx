@@ -1,7 +1,7 @@
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Carte, collectionActive } from "../collections/registre";
+import { Carte, collectionActive, collectionDe } from "../collections/registre";
 import { ENCHERES, LIBELLES_VERSION } from "../game/config";
 import { JOUEUR, meilleureOffre, offreMinimale, pseudo, type Lot as LotJeu } from "../game/encheres";
 
@@ -26,7 +26,10 @@ interface PropsLot {
 
 export function Lot({ lot, maintenant, disponibles, onEnchere }: PropsLot) {
   const reduit = useReducedMotion() ?? false;
-  const p = collectionActive().element(lot.titre.personnaliteId)!;
+  const def = collectionDe(lot.titre.personnaliteId) ?? collectionActive();
+  const p = def.element(lot.titre.personnaliteId)!;
+  // La fiche ne s'ouvre que pour une carte de la collection affichée.
+  const dansCollectionActive = def === collectionActive();
   const meilleure = meilleureOffre(lot);
   const minimum = offreMinimale(lot);
   const restant = lot.fin - maintenant;
@@ -46,14 +49,21 @@ export function Lot({ lot, maintenant, disponibles, onEnchere }: PropsLot) {
   return (
     <article className={`lot${urgent ? " lot--urgent" : ""}${termine ? " lot--termine" : ""}${sonLot ? " lot--joueur" : ""}`} aria-labelledby={`${lot.id}-titre`}>
       <div className="lot__visuel">
-        <Link to={`/fiche/${p.id}?v=${lot.titre.version}`} tabIndex={-1} aria-hidden="true" className="lot__lien-visuel">
-          <Carte id={p.id} version={lot.titre.version} miniature />
-        </Link>
+        {dansCollectionActive ? (
+          <Link to={`/fiche/${p.id}?v=${lot.titre.version}`} tabIndex={-1} aria-hidden="true" className="lot__lien-visuel">
+            <Carte id={p.id} version={lot.titre.version} miniature />
+          </Link>
+        ) : (
+          <div className="lot__lien-visuel" aria-hidden="true">
+            <Carte id={p.id} version={lot.titre.version} miniature />
+          </div>
+        )}
       </div>
       <div className="lot__infos">
         <h2 id={`${lot.id}-titre`} className="lot__titre">
           {p.nom}
         </h2>
+        <p className="lot__collection">{def.nom} · {def.familles.find((f) => f.id === p.famille)?.libelle ?? ""}</p>
         <p className="lot__sous-titre">
           <span className={`lot__version lot__version--${lot.titre.version}`}>{LIBELLES_VERSION[lot.titre.version]}</span>
           {sonLot ? <span className="lot__vendeur">Votre lot</span> : null}

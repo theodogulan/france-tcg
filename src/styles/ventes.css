@@ -244,3 +244,15 @@
     animation: none;
   }
 }
+
+.ventes__filtres {
+  margin: 0.5rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lot__collection {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-mention-grey);
+}

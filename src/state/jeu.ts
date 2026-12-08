@@ -2,7 +2,8 @@ import { useStore } from "zustand";
 import { collectionActive, COLLECTIONS, definirCollection, ORDRE_COLLECTIONS, type CollectionId } from "../collections/registre";
 import type { Badge } from "../game/collection";
 import type { Version } from "../game/config";
-import { creerMagasin, type EtatJeu, type ResultatOuverture } from "../game/store";
+import { doublons } from "../game/fusion";
+import { creerMagasin, type AutresCollectionsVentes, type EtatJeu, type ResultatOuverture } from "../game/store";
 
 /**
  * Un magasin par collection, chacun persisté sous sa propre clé : changer de collection ne mélange pas les parties.
@@ -14,8 +15,23 @@ const magasins: Partial<Record<CollectionId, Magasin>> = {};
 /** Clé de sauvegarde de chaque collection. Les clés existantes ne changent pas : une ancienne sauvegarde se recharge telle quelle, France 98 démarre vide. */
 export const NOMS_SAUVEGARDE: Record<CollectionId, string> = { pantheon: "pantheon-jeu", bd: "pantheon-jeu-bd", france98: "pantheon-jeu-f98" };
 
+/**
+ * Hôtel des ventes mêlé : les lots portent sur les trois collections. Chaque carte gagnée, rendue ou mise en vente
+ * passe par l'album de sa propre collection (les autres magasins sont résolus à l'appel, pas à la création).
+ */
+function ventesMelees(id: CollectionId): AutresCollectionsVentes {
+  const autres = ORDRE_COLLECTIONS.filter((c) => c !== id);
+  const de = (carte: string) => autres.find((c) => COLLECTIONS[c].ids.includes(carte))!;
+  return {
+    groupes: autres.map((c) => COLLECTIONS[c].ids),
+    doublons: (carte, version) => doublons(magasinDe(de(carte)).getState().collection, carte, version),
+    retirer: (carte, version) => magasinDe(de(carte)).getState().retirerTitre(carte, version),
+    recevoir: (carte, version) => void magasinDe(de(carte)).getState().recevoirTitres([{ personnaliteId: carte, version, emplacement: 1 }]),
+  };
+}
+
 function magasinDe(id: CollectionId): Magasin {
-  return (magasins[id] ??= creerMagasin({ ids: COLLECTIONS[id].ids, nom: NOMS_SAUVEGARDE[id] }));
+  return (magasins[id] ??= creerMagasin({ ids: COLLECTIONS[id].ids, nom: NOMS_SAUVEGARDE[id], ailleurs: ventesMelees(id) }));
 }
 
 /** État de la partie d'une collection, active ou non (lecture seule : progression affichée sur l'accueil). */
